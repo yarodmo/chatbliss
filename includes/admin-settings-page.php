@@ -48,8 +48,8 @@ function chatbliss_render_settings_page($admin_instance) {
                 <div class="chatbliss-mobile-nav-section">
                     <div class="chatbliss-mobile-nav-section-title"><?php esc_html_e('Configuration', 'chatbliss'); ?></div>
                     <button class="chatbliss-mobile-nav-link" data-parent="chatbot">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
-                        <span><?php esc_html_e('Chatbot', 'chatbliss'); ?></span>
+                        <img src="<?php echo esc_url($plugin_url . 'logochat.png'); ?>" alt="ChatBliss Logo" style="width: 18px; height: 18px; object-fit: contain; margin-right: 8px;">
+                        <span><?php esc_html_e('ChatBliss', 'chatbliss'); ?></span>
                         <svg class="chatbliss-mobile-nav-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                     <div class="chatbliss-mobile-nav-sub" data-parent="chatbot">
@@ -128,9 +128,9 @@ function chatbliss_render_settings_page($admin_instance) {
                     <div class="chatbliss-nav-item expanded" data-section="chatbot">
                         <button class="chatbliss-nav-link active">
                             <span class="chatbliss-nav-link-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                                <img src="<?php echo esc_url($plugin_url . 'logochat.png'); ?>" alt="ChatBliss Logo" style="width: 24px; height: 24px; object-fit: contain;">
                             </span>
-                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Chatbot', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('ChatBliss', 'chatbliss'); ?></span>
                             <svg class="chatbliss-nav-link-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                         <div class="chatbliss-nav-sub">
