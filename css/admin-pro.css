@@ -6,17 +6,17 @@
 /* ==========================================================================
    License Section in Sidebar (Simplified)
    ========================================================================== */
-.mxch-license-section {
-    margin-bottom: var(--mxch-spacing-xs);
+.chatbliss-license-section {
+    margin-bottom: var(--chatbliss-spacing-xs);
 }
 
-.mxch-sidebar-license-status {
-    padding: 0 var(--mxch-spacing-lg) var(--mxch-spacing-sm);
+.chatbliss-sidebar-license-status {
+    padding: 0 var(--chatbliss-spacing-lg) var(--chatbliss-spacing-sm);
     position: relative;
     z-index: 1;
 }
 
-.mxch-license-badge {
+.chatbliss-license-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -28,12 +28,12 @@
     letter-spacing: 0.5px;
 }
 
-.mxch-license-badge.active {
+.chatbliss-license-badge.active {
     background: rgba(16, 185, 129, 0.2);
     color: #10b981;
 }
 
-.mxch-license-badge.active::before {
+.chatbliss-license-badge.active::before {
     content: '';
     width: 6px;
     height: 6px;
@@ -41,12 +41,12 @@
     background: #10b981;
 }
 
-.mxch-license-badge.inactive {
+.chatbliss-license-badge.inactive {
     background: rgba(148, 163, 184, 0.2);
     color: #94a3b8;
 }
 
-.mxch-license-badge.inactive::before {
+.chatbliss-license-badge.inactive::before {
     content: '';
     width: 6px;
     height: 6px;
@@ -57,14 +57,14 @@
 /* ==========================================================================
    Extensions Section in Sidebar
    ========================================================================== */
-.mxch-extensions-section {
+.chatbliss-extensions-section {
     flex: 1;
     overflow-y: auto;
 }
 
-.mxch-nav-section-count {
+.chatbliss-nav-section-count {
     margin-left: auto;
-    background: var(--mxch-primary);
+    background: var(--chatbliss-primary);
     color: white;
     padding: 2px 8px;
     border-radius: 10px;
@@ -72,7 +72,7 @@
     font-weight: 600;
 }
 
-.mxch-addon-status-dot {
+.chatbliss-addon-status-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -81,30 +81,30 @@
     flex-basis: 8px;  /* Fixed size basis */
 }
 
-.mxch-addon-status-dot.active {
-    background: var(--mxch-success);
+.chatbliss-addon-status-dot.active {
+    background: var(--chatbliss-success);
     box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
 }
 
-.mxch-addon-status-dot.inactive {
-    background: var(--mxch-warning);
+.chatbliss-addon-status-dot.inactive {
+    background: var(--chatbliss-warning);
 }
 
-.mxch-addon-status-dot.not-installed {
-    background: var(--mxch-sidebar-text);
+.chatbliss-addon-status-dot.not-installed {
+    background: var(--chatbliss-sidebar-text);
     opacity: 0.4;
 }
 
 /* ==========================================================================
    Main Content - License Management Card
    ========================================================================== */
-.mxch-license-mgmt-card .mxch-card-header {
+.chatbliss-license-mgmt-card .chatbliss-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.mxch-license-main-badge {
+.chatbliss-license-main-badge {
     padding: 6px 14px;
     border-radius: 20px;
     font-size: 12px;
@@ -113,123 +113,123 @@
     letter-spacing: 0.5px;
 }
 
-.mxch-license-main-badge.active {
+.chatbliss-license-main-badge.active {
     background: #ecfdf5;
     color: #059669;
 }
 
-.mxch-license-main-badge.inactive {
+.chatbliss-license-main-badge.inactive {
     background: #f1f5f9;
     color: #64748b;
 }
 
-.mxch-license-info-grid {
+.chatbliss-license-info-grid {
     display: grid;
-    gap: var(--mxch-spacing-md);
-    margin-bottom: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-md);
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-license-info-item {
+.chatbliss-license-info-item {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.mxch-license-info-label {
+.chatbliss-license-info-label {
     font-size: 12px;
     font-weight: 600;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-.mxch-license-info-value {
+.chatbliss-license-info-value {
     font-size: 14px;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     flex-wrap: wrap;
 }
 
-.mxch-domain-linked {
+.chatbliss-domain-linked {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: var(--mxch-success);
+    color: var(--chatbliss-success);
     font-size: 12px;
     font-weight: 500;
 }
 
-.mxch-link-domain-btn {
+.chatbliss-link-domain-btn {
     padding: 4px 10px;
     background: #f0f9ff;
     border: 1px solid #bae6fd;
-    border-radius: var(--mxch-radius-sm);
+    border-radius: var(--chatbliss-radius-sm);
     color: #0369a1;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-link-domain-btn:hover {
+.chatbliss-link-domain-btn:hover {
     background: #e0f2fe;
 }
 
-.mxch-license-key-code {
+.chatbliss-license-key-code {
     background: #f1f5f9;
     padding: 6px 12px;
-    border-radius: var(--mxch-radius-sm);
+    border-radius: var(--chatbliss-radius-sm);
     font-family: monospace;
     font-size: 13px;
     word-break: break-all;
 }
 
-.mxch-license-footer-actions {
+.chatbliss-license-footer-actions {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-md);
+    gap: var(--chatbliss-spacing-md);
     flex-wrap: wrap;
-    padding-top: var(--mxch-spacing-md);
-    border-top: 1px solid var(--mxch-card-border);
+    padding-top: var(--chatbliss-spacing-md);
+    border-top: 1px solid var(--chatbliss-card-border);
 }
 
-.mxch-btn-danger {
+.chatbliss-btn-danger {
     background: #fef2f2;
     color: #dc2626;
     border: 1px solid #fecaca;
 }
 
-.mxch-btn-danger:hover {
+.chatbliss-btn-danger:hover {
     background: #fee2e2;
     border-color: #fca5a5;
 }
 
 /* Activation Form */
-.mxch-activation-form {
+.chatbliss-activation-form {
     max-width: 600px;
 }
 
-.mxch-form-row {
+.chatbliss-form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--mxch-spacing-md);
-    margin-bottom: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-md);
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-form-actions {
+.chatbliss-form-actions {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-md);
-    margin-bottom: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-md);
+    margin-bottom: var(--chatbliss-spacing-sm);
 }
 
-.mxch-spinner {
+.chatbliss-spinner {
     width: 20px;
     height: 20px;
     border: 2px solid #e2e8f0;
-    border-top-color: var(--mxch-primary);
+    border-top-color: var(--chatbliss-primary);
     border-radius: 50%;
     animation: mxcSpin 0.6s linear infinite;
 }
@@ -241,32 +241,32 @@
 /* ==========================================================================
    Extensions Overview Grid
    ========================================================================== */
-.mxch-mt-xl {
-    margin-top: var(--mxch-spacing-xl);
+.chatbliss-mt-xl {
+    margin-top: var(--chatbliss-spacing-xl);
 }
 
-.mxch-h2 {
+.chatbliss-h2 {
     font-size: 20px;
 }
 
-.mxch-extensions-grid {
+.chatbliss-extensions-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-lg);
 }
 
-.mxch-extension-card {
-    background: var(--mxch-card-bg);
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-lg);
-    padding: var(--mxch-spacing-lg);
-    transition: all var(--mxch-transition);
+.chatbliss-extension-card {
+    background: var(--chatbliss-card-bg);
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-lg);
+    padding: var(--chatbliss-spacing-lg);
+    transition: all var(--chatbliss-transition);
     cursor: pointer;
     position: relative;
     overflow: hidden;
 }
 
-.mxch-extension-card::after {
+.chatbliss-extension-card::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -275,34 +275,34 @@
     height: 3px;
     background: linear-gradient(135deg, var(--card-accent, #fa73e6), #7873f5);
     opacity: 0;
-    transition: opacity var(--mxch-transition-fast);
+    transition: opacity var(--chatbliss-transition-fast);
 }
 
-.mxch-extension-card:hover {
-    box-shadow: var(--mxch-card-shadow-hover);
+.chatbliss-extension-card:hover {
+    box-shadow: var(--chatbliss-card-shadow-hover);
     transform: translateY(-2px);
 }
 
-.mxch-extension-card:hover::after {
+.chatbliss-extension-card:hover::after {
     opacity: 1;
 }
 
-.mxch-extension-card-header {
+.chatbliss-extension-card-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--mxch-spacing-sm);
-    margin-bottom: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
+    margin-bottom: var(--chatbliss-spacing-sm);
 }
 
-.mxch-extension-title {
+.chatbliss-extension-title {
     font-size: 16px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     margin: 0;
 }
 
-.mxch-extension-status {
+.chatbliss-extension-status {
     padding: 3px 8px;
     border-radius: 12px;
     font-size: 10px;
@@ -312,149 +312,149 @@
     flex-shrink: 0;
 }
 
-.mxch-extension-status.active {
+.chatbliss-extension-status.active {
     background: #ecfdf5;
     color: #059669;
 }
 
-.mxch-extension-status.inactive {
+.chatbliss-extension-status.inactive {
     background: #fffbeb;
     color: #d97706;
 }
 
-.mxch-extension-status.not-installed {
+.chatbliss-extension-status.not-installed {
     background: #f1f5f9;
     color: #64748b;
 }
 
-.mxch-extension-desc {
+.chatbliss-extension-desc {
     font-size: 13px;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     line-height: 1.6;
-    margin: 0 0 var(--mxch-spacing-md) 0;
+    margin: 0 0 var(--chatbliss-spacing-md) 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.mxch-extension-card-footer {
+.chatbliss-extension-card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
 }
 
 /* ==========================================================================
    Addon Detail View - Hero Style Layout
    ========================================================================== */
-.mxch-addon-detail {
+.chatbliss-addon-detail {
     animation: mxcFadeIn 0.2s ease;
 }
 
 /* Page Header with Back Link */
-.mxch-addon-page-header {
-    margin-bottom: var(--mxch-spacing-lg);
+.chatbliss-addon-page-header {
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-back-link {
+.chatbliss-back-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 0;
     background: none;
     border: none;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    transition: color var(--mxch-transition-fast);
+    transition: color var(--chatbliss-transition-fast);
 }
 
-.mxch-back-link:hover {
-    color: var(--mxch-primary);
+.chatbliss-back-link:hover {
+    color: var(--chatbliss-primary);
 }
 
-.mxch-back-link svg {
-    transition: transform var(--mxch-transition-fast);
+.chatbliss-back-link svg {
+    transition: transform var(--chatbliss-transition-fast);
 }
 
-.mxch-back-link:hover svg {
+.chatbliss-back-link:hover svg {
     transform: translateX(-3px);
 }
 
 /* Hero Section - Two Column Layout */
-.mxch-addon-hero-section {
+.chatbliss-addon-hero-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--mxch-spacing-xl);
+    gap: var(--chatbliss-spacing-xl);
     align-items: center;
     min-height: 400px;
 }
 
 /* Left Column - Content */
-.mxch-addon-hero-content {
+.chatbliss-addon-hero-content {
     max-width: 520px;
 }
 
-.mxch-addon-hero-title {
+.chatbliss-addon-hero-title {
     font-size: 36px;
     font-weight: 700;
-    color: var(--mxch-text-primary);
-    margin: 0 0 var(--mxch-spacing-md) 0;
+    color: var(--chatbliss-text-primary);
+    margin: 0 0 var(--chatbliss-spacing-md) 0;
     line-height: 1.2;
 }
 
-.mxch-addon-hero-desc {
+.chatbliss-addon-hero-desc {
     font-size: 16px;
     line-height: 1.7;
-    color: var(--mxch-text-secondary);
-    margin: 0 0 var(--mxch-spacing-lg) 0;
+    color: var(--chatbliss-text-secondary);
+    margin: 0 0 var(--chatbliss-spacing-lg) 0;
 }
 
 /* Feature Highlights */
-.mxch-addon-hero-features {
+.chatbliss-addon-hero-features {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--mxch-spacing-md) var(--mxch-spacing-xl);
-    margin-bottom: var(--mxch-spacing-xl);
+    gap: var(--chatbliss-spacing-md) var(--chatbliss-spacing-xl);
+    margin-bottom: var(--chatbliss-spacing-xl);
 }
 
-.mxch-addon-hero-feature {
+.chatbliss-addon-hero-feature {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
 }
 
-.mxch-addon-hero-feature svg {
+.chatbliss-addon-hero-feature svg {
     color: #10b981;
     flex-shrink: 0;
 }
 
 /* Action Buttons */
-.mxch-addon-hero-actions {
+.chatbliss-addon-hero-actions {
     display: flex;
-    gap: var(--mxch-spacing-md);
+    gap: var(--chatbliss-spacing-md);
     flex-wrap: wrap;
 }
 
 /* Outline Button Style */
-.mxch-btn-outline {
+.chatbliss-btn-outline {
     background: transparent;
-    color: var(--mxch-text-primary);
-    border: 1px solid var(--mxch-card-border);
+    color: var(--chatbliss-text-primary);
+    border: 1px solid var(--chatbliss-card-border);
 }
 
-.mxch-btn-outline:hover {
-    border-color: var(--mxch-primary);
-    color: var(--mxch-primary);
+.chatbliss-btn-outline:hover {
+    border-color: var(--chatbliss-primary);
+    color: var(--chatbliss-primary);
     background: rgba(120, 115, 245, 0.05);
 }
 
 /* Right Column - Feature Showcase */
-.mxch-addon-hero-image {
+.chatbliss-addon-hero-image {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -465,24 +465,24 @@
    ========================================================================== */
 
 /* Mobile license status badge */
-.mxch-mobile-license-status {
+.chatbliss-mobile-license-status {
     padding: 0 20px 12px;
 }
 
 @media screen and (max-width: 1100px) {
     /* Stack hero layout on medium screens */
-    .mxch-addon-hero-section {
+    .chatbliss-addon-hero-section {
         grid-template-columns: 1fr;
-        gap: var(--mxch-spacing-xl);
+        gap: var(--chatbliss-spacing-xl);
         min-height: auto;
     }
 
-    .mxch-addon-hero-content {
+    .chatbliss-addon-hero-content {
         max-width: none;
         order: 1;
     }
 
-    .mxch-addon-hero-image {
+    .chatbliss-addon-hero-image {
         order: 2;
         max-width: 500px;
         margin: 0 auto;
@@ -490,66 +490,66 @@
 }
 
 @media screen and (max-width: 960px) {
-    .mxch-form-row {
+    .chatbliss-form-row {
         grid-template-columns: 1fr;
     }
 
-    .mxch-extensions-grid {
+    .chatbliss-extensions-grid {
         grid-template-columns: 1fr;
     }
 
-    .mxch-license-footer-actions {
+    .chatbliss-license-footer-actions {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .mxch-license-footer-actions .mxch-btn {
+    .chatbliss-license-footer-actions .chatbliss-btn {
         justify-content: center;
     }
 
     /* Hero title adjustments */
-    .mxch-addon-hero-title {
+    .chatbliss-addon-hero-title {
         font-size: 28px;
     }
 
-    .mxch-addon-hero-desc {
+    .chatbliss-addon-hero-desc {
         font-size: 15px;
     }
 
-    .mxch-addon-hero-features {
-        gap: var(--mxch-spacing-sm) var(--mxch-spacing-lg);
+    .chatbliss-addon-hero-features {
+        gap: var(--chatbliss-spacing-sm) var(--chatbliss-spacing-lg);
     }
 }
 
 @media screen and (max-width: 600px) {
-    .mxch-addon-hero-title {
+    .chatbliss-addon-hero-title {
         font-size: 24px;
     }
 
-    .mxch-addon-hero-desc {
+    .chatbliss-addon-hero-desc {
         font-size: 14px;
     }
 
-    .mxch-addon-hero-features {
+    .chatbliss-addon-hero-features {
         flex-direction: column;
-        gap: var(--mxch-spacing-sm);
+        gap: var(--chatbliss-spacing-sm);
     }
 
-    .mxch-addon-hero-actions {
+    .chatbliss-addon-hero-actions {
         flex-direction: column;
     }
 
-    .mxch-addon-hero-actions .mxch-btn {
+    .chatbliss-addon-hero-actions .chatbliss-btn {
         width: 100%;
         justify-content: center;
     }
 
-    .mxch-extension-card-header {
+    .chatbliss-extension-card-header {
         flex-direction: column;
-        gap: var(--mxch-spacing-xs);
+        gap: var(--chatbliss-spacing-xs);
     }
 
-    .mxch-addon-hero-image {
+    .chatbliss-addon-hero-image {
         max-width: 100%;
     }
 }
@@ -558,20 +558,20 @@
    Mobile Detail Panel (Slide Up)
    ========================================================================== */
 @media screen and (max-width: 782px) {
-    .mxch-addon-detail.mobile-active {
+    .chatbliss-addon-detail.mobile-active {
         position: fixed;
         top: 46px;
         left: 0;
         right: 0;
         bottom: 0;
-        background: var(--mxch-content-bg);
+        background: var(--chatbliss-content-bg);
         z-index: 1000;
         overflow-y: auto;
-        padding: var(--mxch-spacing-md);
+        padding: var(--chatbliss-spacing-md);
         max-width: none;
     }
 
-    body.mxch-mobile-panel-open {
+    body.chatbliss-mobile-panel-open {
         overflow: hidden;
     }
 }
@@ -579,18 +579,18 @@
 /* ==========================================================================
    Feature Showcase (no-image addon detail visual)
    ========================================================================== */
-.mxch-addon-feature-showcase {
+.chatbliss-addon-feature-showcase {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     width: 100%;
     padding: 32px;
     background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 50%, #f5f3ff 100%);
-    border-radius: var(--mxch-radius-lg);
+    border-radius: var(--chatbliss-radius-lg);
     border: 1px solid rgba(99, 102, 241, 0.12);
 }
 
-.mxch-addon-showcase-item {
+.chatbliss-addon-showcase-item {
     display: flex;
     align-items: flex-start;
     gap: 12px;
@@ -602,13 +602,13 @@
     transition: all 0.2s ease;
 }
 
-.mxch-addon-showcase-item:hover {
+.chatbliss-addon-showcase-item:hover {
     box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
     border-color: rgba(99, 102, 241, 0.2);
     transform: translateY(-2px);
 }
 
-.mxch-addon-showcase-icon {
+.chatbliss-addon-showcase-icon {
     flex-shrink: 0;
     width: 40px;
     height: 40px;
@@ -621,39 +621,39 @@
     color: #fff;
 }
 
-.mxch-addon-showcase-icon svg {
+.chatbliss-addon-showcase-icon svg {
     stroke: #fff;
 }
 
-.mxch-addon-showcase-text {
+.chatbliss-addon-showcase-text {
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
 }
 
-.mxch-addon-showcase-text strong {
+.chatbliss-addon-showcase-text strong {
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--mxch-text-primary, #1a1a2e);
+    color: var(--chatbliss-text-primary, #1a1a2e);
     line-height: 1.3;
 }
 
-.mxch-addon-showcase-text span {
+.chatbliss-addon-showcase-text span {
     font-size: 12.5px;
-    color: var(--mxch-text-secondary, #64748b);
+    color: var(--chatbliss-text-secondary, #64748b);
     line-height: 1.4;
 }
 
 @media screen and (max-width: 1100px) {
-    .mxch-addon-feature-showcase {
+    .chatbliss-addon-feature-showcase {
         max-width: 500px;
         margin: 0 auto;
     }
 }
 
 @media screen and (max-width: 600px) {
-    .mxch-addon-feature-showcase {
+    .chatbliss-addon-feature-showcase {
         grid-template-columns: 1fr;
         padding: 20px;
     }

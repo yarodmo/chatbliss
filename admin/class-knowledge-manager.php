@@ -2064,7 +2064,7 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
     $preview_length = 150;
 
     if (empty($grouped_prompts)) {
-        echo '<tr><td colspan="4" style="padding: 40px; text-align: center; color: var(--mxch-text-muted);">';
+        echo '<tr><td colspan="4" style="padding: 40px; text-align: center; color: var(--chatbliss-text-muted);">';
         esc_html_e('No knowledge entries found in Pinecone.', 'chatbliss');
         echo '</td></tr>';
     } else {
@@ -2081,7 +2081,7 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                     class="chatbliss-chunk-group-header"
                     data-source="<?php echo esc_attr($data_source); ?>"
                     data-group-id="<?php echo esc_attr($group_id); ?>"
-                    style="border-bottom: 1px solid var(--mxch-card-border); background: rgba(33, 150, 243, 0.02);">
+                    style="border-bottom: 1px solid var(--chatbliss-card-border); background: rgba(33, 150, 243, 0.02);">
                     <td style="padding: 12px 16px; text-align: center;">
                         <input type="checkbox"
                                class="chatbliss-entry-checkbox"
@@ -2111,18 +2111,18 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                     </td>
                     <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
                         <?php if (!empty($source_url) && strpos($source_url, 'chatbliss://') !== 0 && strpos($source_url, '_ungrouped_') !== 0) : ?>
-                            <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                            <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                 <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                 <?php esc_html_e('View Source', 'chatbliss'); ?>
                             </a>
                         <?php else : ?>
-                            <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
+                            <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td class="chatbliss-actions-cell" style="padding: 12px 16px; white-space: nowrap;">
                         <?php if ($data_source !== 'pinecone') : ?>
                         <button type="button"
-                                class="mxch-btn mxch-btn-ghost mxch-btn-sm chatbliss-edit-entry-btn"
+                                class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-edit-entry-btn"
                                 data-source-url="<?php echo esc_attr($source_url); ?>"
                                 data-entry-id="<?php echo esc_attr($first_prompt->id); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>"
@@ -2133,13 +2133,13 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                         </button>
                         <?php endif; ?>
                         <button type="button"
-                                class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-group"
+                                class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-group"
                                 data-source-url="<?php echo esc_attr($source_url); ?>"
                                 data-chunk-count="<?php echo esc_attr($chunk_count); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>"
                                 data-bot-id="<?php echo esc_attr($current_bot_id); ?>"
                                 data-nonce="<?php echo wp_create_nonce('chatbliss_delete_chunks_nonce'); ?>"
-                                style="color: var(--mxch-error);"
+                                style="color: var(--chatbliss-error);"
                                 title="<?php esc_attr_e('Delete all chunks', 'chatbliss'); ?>">
                             <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                         </button>
@@ -2158,7 +2158,7 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                     <tr id="prompt-<?php echo esc_attr($chunk->id); ?>"
                         class="chatbliss-chunk-row <?php echo esc_attr($group_id); ?>"
                         data-source="<?php echo esc_attr($data_source); ?>"
-                        style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--mxch-card-border);">
+                        style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--chatbliss-card-border);">
                         <td style="padding: 12px 16px; text-align: center;">
                             <!-- Checkbox column placeholder for chunks (managed by group) -->
                         </td>
@@ -2168,7 +2168,7 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                         <td class="chatbliss-content-cell" style="padding: 12px 16px; font-size: 13px;">
                             <div class="chatbliss-accordion-wrapper">
                                 <div class="chatbliss-content-preview">
-                                    <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--mxch-text-secondary); font-size: 12px;">
+                                    <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--chatbliss-text-secondary); font-size: 12px;">
                                         <?php printf(esc_html__('Chunk %d of %d', 'chatbliss'), $meta_chunk_index + 1, $meta_total_chunks); ?>
                                     </span>
                                     <span class="preview-text"><?php echo esc_html($content_preview); ?></span>
@@ -2194,10 +2194,10 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                             </div>
                         </td>
                         <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
-                            <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
+                            <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
                         </td>
                         <td class="chatbliss-actions-cell" style="padding: 12px 16px;">
-                            <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
+                            <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
                         </td>
                     </tr>
                     <?php
@@ -2212,7 +2212,7 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                 ?>
                 <tr id="prompt-<?php echo esc_attr($prompt->id); ?>"
                     data-source="<?php echo esc_attr($data_source); ?>"
-                    style="border-bottom: 1px solid var(--mxch-card-border); background: rgba(33, 150, 243, 0.02);">
+                    style="border-bottom: 1px solid var(--chatbliss-card-border); background: rgba(33, 150, 243, 0.02);">
                     <td style="padding: 12px 16px; text-align: center;">
                         <input type="checkbox"
                                class="chatbliss-entry-checkbox"
@@ -2257,16 +2257,16 @@ public function ajax_chatbliss_refresh_pinecone_entries() {
                             $actual_source = $prompt->source_url ?? '';
                         }
                         if (!empty($actual_source) && strpos($actual_source, 'chatbliss://') !== 0) : ?>
-                            <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                            <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                 <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                 <?php esc_html_e('View', 'chatbliss'); ?>
                             </a>
                         <?php else : ?>
-                            <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
+                            <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td style="padding: 12px 16px;">
-                        <button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-ajax" data-vector-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_pinecone_prompt_nonce'); ?>" style="color: var(--mxch-error);">
+                        <button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-ajax" data-vector-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_pinecone_prompt_nonce'); ?>" style="color: var(--chatbliss-error);">
                             <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                         </button>
                     </td>
@@ -2532,7 +2532,7 @@ public function ajax_chatbliss_paginate_entries() {
     $preview_length = 150;
 
     if (empty($grouped_prompts)) {
-        echo '<tr><td colspan="5" style="padding: 40px; text-align: center; color: var(--mxch-text-muted);">';
+        echo '<tr><td colspan="5" style="padding: 40px; text-align: center; color: var(--chatbliss-text-muted);">';
         esc_html_e('No knowledge entries found. Use the Import Options to add content.', 'chatbliss');
         echo '</td></tr>';
     } else {
@@ -2549,7 +2549,7 @@ public function ajax_chatbliss_paginate_entries() {
                     class="chatbliss-chunk-group-header"
                     data-source="<?php echo esc_attr($data_source); ?>"
                     data-group-id="<?php echo esc_attr($group_id); ?>"
-                    style="border-bottom: 1px solid var(--mxch-card-border);">
+                    style="border-bottom: 1px solid var(--chatbliss-card-border);">
                     <td style="padding: 12px 16px; text-align: center;">
                         <input type="checkbox"
                                class="chatbliss-entry-checkbox"
@@ -2579,18 +2579,18 @@ public function ajax_chatbliss_paginate_entries() {
                     </td>
                     <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
                         <?php if (!empty($source_url) && strpos($source_url, 'chatbliss://') !== 0 && strpos($source_url, '_ungrouped_') !== 0) : ?>
-                            <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                            <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                 <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                 <?php esc_html_e('View Source', 'chatbliss'); ?>
                             </a>
                         <?php else : ?>
-                            <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
+                            <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td class="chatbliss-actions-cell" style="padding: 12px 16px; white-space: nowrap;">
                         <?php if ($data_source !== 'pinecone') : ?>
                         <button type="button"
-                                class="mxch-btn mxch-btn-ghost mxch-btn-sm chatbliss-edit-entry-btn"
+                                class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-edit-entry-btn"
                                 data-source-url="<?php echo esc_attr($source_url); ?>"
                                 data-entry-id="<?php echo esc_attr($first_prompt->id); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>"
@@ -2601,13 +2601,13 @@ public function ajax_chatbliss_paginate_entries() {
                         </button>
                         <?php endif; ?>
                         <button type="button"
-                                class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-group"
+                                class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-group"
                                 data-source-url="<?php echo esc_attr($source_url); ?>"
                                 data-chunk-count="<?php echo esc_attr($chunk_count); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>"
                                 data-bot-id="<?php echo esc_attr($current_bot_id); ?>"
                                 data-nonce="<?php echo wp_create_nonce('chatbliss_delete_chunks_nonce'); ?>"
-                                style="color: var(--mxch-error);"
+                                style="color: var(--chatbliss-error);"
                                 title="<?php esc_attr_e('Delete all chunks', 'chatbliss'); ?>">
                             <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                         </button>
@@ -2626,7 +2626,7 @@ public function ajax_chatbliss_paginate_entries() {
                     <tr id="prompt-<?php echo esc_attr($chunk->id); ?>"
                         class="chatbliss-chunk-row <?php echo esc_attr($group_id); ?>"
                         data-source="<?php echo esc_attr($data_source); ?>"
-                        style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--mxch-card-border);">
+                        style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--chatbliss-card-border);">
                         <td style="padding: 12px 16px; text-align: center;">
                             <!-- Checkbox column placeholder for chunks (managed by group) -->
                         </td>
@@ -2636,7 +2636,7 @@ public function ajax_chatbliss_paginate_entries() {
                         <td class="chatbliss-content-cell" style="padding: 12px 16px; font-size: 13px;">
                             <div class="chatbliss-accordion-wrapper">
                                 <div class="chatbliss-content-preview">
-                                    <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--mxch-text-secondary); font-size: 12px;">
+                                    <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--chatbliss-text-secondary); font-size: 12px;">
                                         <?php printf(esc_html__('Chunk %d of %d', 'chatbliss'), $meta_chunk_index + 1, $meta_total_chunks); ?>
                                     </span>
                                     <span class="preview-text"><?php echo esc_html($content_preview); ?></span>
@@ -2662,10 +2662,10 @@ public function ajax_chatbliss_paginate_entries() {
                             </div>
                         </td>
                         <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
-                            <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
+                            <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
                         </td>
                         <td class="chatbliss-actions-cell" style="padding: 12px 16px;">
-                            <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
+                            <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
                         </td>
                     </tr>
                     <?php
@@ -2680,7 +2680,7 @@ public function ajax_chatbliss_paginate_entries() {
                 ?>
                 <tr id="prompt-<?php echo esc_attr($prompt->id); ?>"
                     data-source="<?php echo esc_attr($data_source); ?>"
-                    style="border-bottom: 1px solid var(--mxch-card-border);">
+                    style="border-bottom: 1px solid var(--chatbliss-card-border);">
                     <td style="padding: 12px 16px; text-align: center;">
                         <input type="checkbox"
                                class="chatbliss-entry-checkbox"
@@ -2724,17 +2724,17 @@ public function ajax_chatbliss_paginate_entries() {
                             $actual_source = $prompt->source_url ?? '';
                         }
                         if (!empty($actual_source) && strpos($actual_source, 'chatbliss://') !== 0) : ?>
-                            <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                            <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                 <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                 <?php esc_html_e('View', 'chatbliss'); ?>
                             </a>
                         <?php else : ?>
-                            <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
+                            <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </td>
                     <td style="padding: 12px 16px; white-space: nowrap;">
                         <button type="button"
-                                class="mxch-btn mxch-btn-ghost mxch-btn-sm chatbliss-edit-entry-btn"
+                                class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-edit-entry-btn"
                                 data-source-url="<?php echo esc_attr($prompt->source_url ?? ''); ?>"
                                 data-entry-id="<?php echo esc_attr($prompt->id); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>"
@@ -2743,7 +2743,7 @@ public function ajax_chatbliss_paginate_entries() {
                                 title="<?php esc_attr_e('Edit content', 'chatbliss'); ?>">
                             <span class="dashicons dashicons-edit" style="font-size: 14px;"></span>
                         </button>
-                        <button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-wordpress" data-entry-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_wordpress_prompt_nonce'); ?>" style="color: var(--mxch-error);">
+                        <button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-wordpress" data-entry-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_wordpress_prompt_nonce'); ?>" style="color: var(--chatbliss-error);">
                             <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                         </button>
                     </td>

@@ -8429,7 +8429,7 @@ class ChatBliss_Admin
 
                 // Localize script data for actions page
                 $is_activated = get_option('chatbliss_pro_license_status') === 'active';
-                wp_localize_script('chatbliss-actions-js', 'mxchActionsData', array(
+                wp_localize_script('chatbliss-actions-js', 'chatblissActionsData', array(
                     'ajaxUrl' => admin_url('admin-ajax.php'),
                     'nonce' => wp_create_nonce('chatbliss_actions_nonce'),
                     'addNonce' => wp_create_nonce('chatbliss_add_intent_nonce'),

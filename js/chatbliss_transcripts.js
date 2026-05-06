@@ -8,24 +8,24 @@ jQuery(document).ready(function($) {
     // ==========================================================================
 
     // Desktop sidebar navigation
-    $('.mxch-nav-link').on('click', function(e) {
+    $('.chatbliss-nav-link').on('click', function(e) {
         e.preventDefault();
         const target = $(this).data('target');
 
         // Update active states
-        $('.mxch-nav-link').removeClass('active');
+        $('.chatbliss-nav-link').removeClass('active');
         $(this).addClass('active');
 
         // Show target section
-        $('.mxch-section').removeClass('active');
+        $('.chatbliss-section').removeClass('active');
         $('#' + target).addClass('active');
 
         // Reset scroll position of content area
-        $('.mxch-content').scrollTop(0);
+        $('.chatbliss-content').scrollTop(0);
 
         // Also update mobile nav if open
-        $('.mxch-mobile-nav-link').removeClass('active');
-        $('.mxch-mobile-nav-link[data-target="' + target + '"]').addClass('active');
+        $('.chatbliss-mobile-nav-link').removeClass('active');
+        $('.chatbliss-mobile-nav-link[data-target="' + target + '"]').addClass('active');
 
         // Load transcripts when switching to all-chats
         if (target === 'all-chats' && !transcriptsLoaded) {
@@ -34,45 +34,45 @@ jQuery(document).ready(function($) {
     });
 
     // Mobile menu toggle
-    $('.mxch-mobile-menu-btn').on('click', function() {
-        $('.mxch-mobile-menu').addClass('open');
-        $('.mxch-mobile-overlay').addClass('open');
+    $('.chatbliss-mobile-menu-btn').on('click', function() {
+        $('.chatbliss-mobile-menu').addClass('open');
+        $('.chatbliss-mobile-overlay').addClass('open');
     });
 
     // Close mobile menu
-    $('.mxch-mobile-menu-close, .mxch-mobile-overlay').on('click', function() {
-        $('.mxch-mobile-menu').removeClass('open');
-        $('.mxch-mobile-overlay').removeClass('open');
+    $('.chatbliss-mobile-menu-close, .chatbliss-mobile-overlay').on('click', function() {
+        $('.chatbliss-mobile-menu').removeClass('open');
+        $('.chatbliss-mobile-overlay').removeClass('open');
     });
 
     // Mobile navigation
-    $('.mxch-mobile-nav-link').on('click', function(e) {
+    $('.chatbliss-mobile-nav-link').on('click', function(e) {
         e.preventDefault();
         const target = $(this).data('target');
 
-        $('.mxch-mobile-nav-link').removeClass('active');
+        $('.chatbliss-mobile-nav-link').removeClass('active');
         $(this).addClass('active');
 
-        $('.mxch-section').removeClass('active');
+        $('.chatbliss-section').removeClass('active');
         $('#' + target).addClass('active');
 
         // Reset scroll position of content area
-        $('.mxch-content').scrollTop(0);
+        $('.chatbliss-content').scrollTop(0);
 
-        $('.mxch-nav-link').removeClass('active');
-        $('.mxch-nav-link[data-target="' + target + '"]').addClass('active');
+        $('.chatbliss-nav-link').removeClass('active');
+        $('.chatbliss-nav-link[data-target="' + target + '"]').addClass('active');
 
-        $('.mxch-mobile-menu').removeClass('open');
-        $('.mxch-mobile-overlay').removeClass('open');
+        $('.chatbliss-mobile-menu').removeClass('open');
+        $('.chatbliss-mobile-overlay').removeClass('open');
     });
 
     // Quick action buttons
-    $('.mxch-quick-action-btn[data-action="view-chats"]').on('click', function() {
-        $('.mxch-nav-link[data-target="all-chats"]').trigger('click');
+    $('.chatbliss-quick-action-btn[data-action="view-chats"]').on('click', function() {
+        $('.chatbliss-nav-link[data-target="all-chats"]').trigger('click');
     });
 
-    $('.mxch-quick-action-btn[data-action="settings"]').on('click', function() {
-        $('.mxch-nav-link[data-target="notifications"]').trigger('click');
+    $('.chatbliss-quick-action-btn[data-action="settings"]').on('click', function() {
+        $('.chatbliss-nav-link[data-target="notifications"]').trigger('click');
     });
 
     // ==========================================================================
@@ -85,25 +85,25 @@ jQuery(document).ready(function($) {
 
     function showMobileConversationPanel() {
         if (isMobile()) {
-            $('.mxch-chat-list-panel').addClass('panel-hidden');
-            $('#mxch-conversation-panel').addClass('panel-active');
-            $('#mxch-transcript-back-btn').show();
+            $('.chatbliss-chat-list-panel').addClass('panel-hidden');
+            $('#chatbliss-conversation-panel').addClass('panel-active');
+            $('#chatbliss-transcript-back-btn').show();
         }
     }
 
     function hideMobileConversationPanel() {
         if (isMobile()) {
-            $('#mxch-conversation-panel').removeClass('panel-active');
-            $('.mxch-chat-list-panel').removeClass('panel-hidden');
-            $('#mxch-transcript-back-btn').hide();
+            $('#chatbliss-conversation-panel').removeClass('panel-active');
+            $('.chatbliss-chat-list-panel').removeClass('panel-hidden');
+            $('#chatbliss-transcript-back-btn').hide();
         }
     }
 
     // Mobile back button handler
-    $('#mxch-transcript-back-btn').on('click', function(e) {
+    $('#chatbliss-transcript-back-btn').on('click', function(e) {
         e.preventDefault();
         hideMobileConversationPanel();
-        $('.mxch-chat-item').removeClass('active');
+        $('.chatbliss-chat-item').removeClass('active');
         currentSessionId = null;
     });
 
@@ -111,9 +111,9 @@ jQuery(document).ready(function($) {
     $(window).on('resize', function() {
         if (!isMobile()) {
             // Reset panel states when switching to desktop
-            $('.mxch-chat-list-panel').removeClass('panel-hidden');
-            $('#mxch-conversation-panel').removeClass('panel-active');
-            $('#mxch-transcript-back-btn').hide();
+            $('.chatbliss-chat-list-panel').removeClass('panel-hidden');
+            $('#chatbliss-conversation-panel').removeClass('panel-active');
+            $('#chatbliss-transcript-back-btn').hide();
         }
         updateMobileViewportHeight();
     });
@@ -123,7 +123,7 @@ jQuery(document).ready(function($) {
         if (isMobile()) {
             // Use visualViewport if available (most reliable for mobile)
             const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-            document.documentElement.style.setProperty('--mxch-mobile-vh', vh + 'px');
+            document.documentElement.style.setProperty('--chatbliss-mobile-vh', vh + 'px');
         }
     }
 
@@ -150,7 +150,7 @@ jQuery(document).ready(function($) {
 
     // Search functionality with debounce
     let searchTimeout;
-    $('#mxch-search-transcripts').on('input', function() {
+    $('#chatbliss-search-transcripts').on('input', function() {
         clearTimeout(searchTimeout);
         const searchTerm = $(this).val().toLowerCase();
 
@@ -161,10 +161,10 @@ jQuery(document).ready(function($) {
     });
 
     // Refresh button
-    $('#mxch-refresh-list').on('click', function() {
+    $('#chatbliss-refresh-list').on('click', function() {
         const $btn = $(this);
         $btn.addClass('spinning');
-        loadChatList(currentPage, $('#mxch-search-transcripts').val());
+        loadChatList(currentPage, $('#chatbliss-search-transcripts').val());
         setTimeout(() => $btn.removeClass('spinning'), 500);
     });
 
@@ -173,22 +173,22 @@ jQuery(document).ready(function($) {
     // ==========================================================================
 
     // Select all checkbox
-    $('#mxch-select-all').on('change', function() {
+    $('#chatbliss-select-all').on('change', function() {
         const isChecked = $(this).is(':checked');
-        $('.mxch-chat-checkbox').prop('checked', isChecked);
+        $('.chatbliss-chat-checkbox').prop('checked', isChecked);
 
         if (isChecked) {
-            $('.mxch-chat-item').each(function() {
+            $('.chatbliss-chat-item').each(function() {
                 // Use .attr() — jQuery's .data() coerces "null"/"true"/numeric strings to JS types,
                 // which causes fetch/delete of those sessions to silently fail.
                 selectedSessions.add($(this).attr('data-session-id'));
                 $(this).addClass('selected');
             });
-            $('#mxch-chat-list').addClass('selection-mode');
+            $('#chatbliss-chat-list').addClass('selection-mode');
         } else {
             selectedSessions.clear();
-            $('.mxch-chat-item').removeClass('selected');
-            $('#mxch-chat-list').removeClass('selection-mode');
+            $('.chatbliss-chat-item').removeClass('selected');
+            $('#chatbliss-chat-list').removeClass('selection-mode');
         }
 
         updateSelectionUI();
@@ -197,35 +197,35 @@ jQuery(document).ready(function($) {
     // Update selection UI
     function updateSelectionUI() {
         const count = selectedSessions.size;
-        const $countEl = $('#mxch-selected-count');
-        const $deleteBtn = $('#mxch-delete-selected');
+        const $countEl = $('#chatbliss-selected-count');
+        const $deleteBtn = $('#chatbliss-delete-selected');
 
         if (count > 0) {
             $countEl.text(count + ' selected').addClass('has-selection');
             $deleteBtn.prop('disabled', false);
-            $('#mxch-chat-list').addClass('selection-mode');
+            $('#chatbliss-chat-list').addClass('selection-mode');
         } else {
             $countEl.removeClass('has-selection');
             $deleteBtn.prop('disabled', true);
-            $('#mxch-chat-list').removeClass('selection-mode');
+            $('#chatbliss-chat-list').removeClass('selection-mode');
         }
 
         // Update select all checkbox state
-        const totalItems = $('.mxch-chat-checkbox').length;
-        const checkedItems = $('.mxch-chat-checkbox:checked').length;
-        $('#mxch-select-all').prop('checked', totalItems > 0 && checkedItems === totalItems);
-        $('#mxch-select-all').prop('indeterminate', checkedItems > 0 && checkedItems < totalItems);
+        const totalItems = $('.chatbliss-chat-checkbox').length;
+        const checkedItems = $('.chatbliss-chat-checkbox:checked').length;
+        $('#chatbliss-select-all').prop('checked', totalItems > 0 && checkedItems === totalItems);
+        $('#chatbliss-select-all').prop('indeterminate', checkedItems > 0 && checkedItems < totalItems);
     }
 
     // Sort button
-    $('#mxch-sort-btn').on('click', function() {
+    $('#chatbliss-sort-btn').on('click', function() {
         currentSortOrder = currentSortOrder === 'desc' ? 'asc' : 'desc';
         $(this).find('svg').css('transform', currentSortOrder === 'asc' ? 'rotate(180deg)' : 'rotate(0deg)');
-        loadChatList(currentPage, $('#mxch-search-transcripts').val());
+        loadChatList(currentPage, $('#chatbliss-search-transcripts').val());
     });
 
     // Delete selected button — opens the shared confirm modal with the "also delete lead" checkbox.
-    $('#mxch-delete-selected').on('click', function() {
+    $('#chatbliss-delete-selected').on('click', function() {
         const count = selectedSessions.size;
         if (count === 0) return;
         openTranscriptConfirm(Array.from(selectedSessions), count);
@@ -237,27 +237,27 @@ jQuery(document).ready(function($) {
     function openTranscriptConfirm(sessionIds, count) {
         transcriptConfirmSessionIds = sessionIds.slice();
         const n = count || sessionIds.length;
-        $('#mxch-transcript-confirm-title').text(n === 1 ? 'Delete conversation?' : 'Delete ' + n + ' conversations?');
-        $('#mxch-transcript-confirm-body').text(
+        $('#chatbliss-transcript-confirm-title').text(n === 1 ? 'Delete conversation?' : 'Delete ' + n + ' conversations?');
+        $('#chatbliss-transcript-confirm-body').text(
             n === 1
                 ? 'This removes the conversation and its messages.'
                 : 'This removes ' + n + ' conversations and their messages.'
         );
-        $('#mxch-transcript-also-delete-lead').prop('checked', false);
-        $('#mxch-transcript-confirm').fadeIn(120);
+        $('#chatbliss-transcript-also-delete-lead').prop('checked', false);
+        $('#chatbliss-transcript-confirm').fadeIn(120);
     }
 
     function closeTranscriptConfirm() {
-        $('#mxch-transcript-confirm').fadeOut(120);
+        $('#chatbliss-transcript-confirm').fadeOut(120);
         transcriptConfirmSessionIds = [];
     }
 
-    $(document).on('click', '[data-mxch-transcript-close]', closeTranscriptConfirm);
+    $(document).on('click', '[data-chatbliss-transcript-close]', closeTranscriptConfirm);
 
-    $('#mxch-transcript-confirm-go').on('click', function() {
+    $('#chatbliss-transcript-confirm-go').on('click', function() {
         const ids = transcriptConfirmSessionIds.slice();
         if (!ids.length) { closeTranscriptConfirm(); return; }
-        const alsoDeleteLead = $('#mxch-transcript-also-delete-lead').is(':checked');
+        const alsoDeleteLead = $('#chatbliss-transcript-also-delete-lead').is(':checked');
         closeTranscriptConfirm();
         deleteMultipleSessions(ids, alsoDeleteLead);
     });
@@ -280,19 +280,19 @@ jQuery(document).ready(function($) {
                     if (jsonResponse.success) {
                         // Clear selection
                         selectedSessions.clear();
-                        $('#mxch-select-all').prop('checked', false);
+                        $('#chatbliss-select-all').prop('checked', false);
                         updateSelectionUI();
 
                         // If current conversation was deleted, reset panel
                         if (sessionIds.includes(currentSessionId)) {
                             currentSessionId = null;
-                            $('#mxch-conversation-content').hide();
-                            $('#mxch-conversation-empty').show();
-                            $('#mxch-details-drawer').hide();
+                            $('#chatbliss-conversation-content').hide();
+                            $('#chatbliss-conversation-empty').show();
+                            $('#chatbliss-details-drawer').hide();
                         }
 
                         // Reload list
-                        loadChatList(currentPage, $('#mxch-search-transcripts').val());
+                        loadChatList(currentPage, $('#chatbliss-search-transcripts').val());
 
                         // The Leads tab shares this data (Chat deleted pill, nav badge,
                         // stats) — invalidate it so switching tabs re-fetches instead of
@@ -313,8 +313,8 @@ jQuery(document).ready(function($) {
 
     // Load chat list function
     function loadChatList(page, searchTerm) {
-        const $container = $('#mxch-chat-list');
-        $container.html('<div class="mxch-list-loading"><span class="spinner is-active"></span></div>');
+        const $container = $('#chatbliss-chat-list');
+        $container.html('<div class="chatbliss-list-loading"><span class="spinner is-active"></span></div>');
 
         $.ajax({
             url: ajaxurl,
@@ -336,20 +336,20 @@ jQuery(document).ready(function($) {
                     updateChatCount(response.showing_start, response.showing_end, response.total_sessions);
                     renderPagination(response.page, response.total_pages, searchTerm);
                 } else {
-                    $container.html('<div class="mxch-list-empty"><p>No chats found</p></div>');
+                    $container.html('<div class="chatbliss-list-empty"><p>No chats found</p></div>');
                     updateChatCount(0, 0, 0);
-                    $('#mxch-pagination').html('');
+                    $('#chatbliss-pagination').html('');
                 }
             },
             error: function() {
-                $container.html('<div class="mxch-list-empty"><p>Error loading chats</p></div>');
+                $container.html('<div class="chatbliss-list-empty"><p>Error loading chats</p></div>');
             }
         });
     }
 
     // Render chat list items
     function renderChatList(sessions) {
-        const $container = $('#mxch-chat-list');
+        const $container = $('#chatbliss-chat-list');
         let html = '';
 
         sessions.forEach(function(session) {
@@ -357,18 +357,18 @@ jQuery(document).ready(function($) {
             const isSelected = selectedSessions.has(session.session_id) ? ' selected' : '';
             const isChecked = selectedSessions.has(session.session_id) ? ' checked' : '';
             html += `
-                <div class="mxch-chat-item${isActive}${isSelected}" data-session-id="${escapeHtml(session.session_id)}">
-                    <input type="checkbox" class="mxch-chat-checkbox"${isChecked}>
-                    <div class="mxch-chat-avatar">
+                <div class="chatbliss-chat-item${isActive}${isSelected}" data-session-id="${escapeHtml(session.session_id)}">
+                    <input type="checkbox" class="chatbliss-chat-checkbox"${isChecked}>
+                    <div class="chatbliss-chat-avatar">
                         <span>${escapeHtml(session.initials)}</span>
                     </div>
-                    <div class="mxch-chat-info">
-                        <div class="mxch-chat-name">${escapeHtml(session.display_name)}</div>
-                        <div class="mxch-chat-preview">${escapeHtml(session.preview)}</div>
+                    <div class="chatbliss-chat-info">
+                        <div class="chatbliss-chat-name">${escapeHtml(session.display_name)}</div>
+                        <div class="chatbliss-chat-preview">${escapeHtml(session.preview)}</div>
                     </div>
-                    <div class="mxch-chat-meta">
-                        <span class="mxch-chat-time">${escapeHtml(session.time_display)}</span>
-                        <span class="mxch-chat-count">${session.message_count}</span>
+                    <div class="chatbliss-chat-meta">
+                        <span class="chatbliss-chat-time">${escapeHtml(session.time_display)}</span>
+                        <span class="chatbliss-chat-count">${session.message_count}</span>
                     </div>
                 </div>
             `;
@@ -377,9 +377,9 @@ jQuery(document).ready(function($) {
         $container.html(html);
 
         // Attach checkbox handlers
-        $('.mxch-chat-checkbox').on('click', function(e) {
+        $('.chatbliss-chat-checkbox').on('click', function(e) {
             e.stopPropagation(); // Prevent triggering chat item click
-            const $item = $(this).closest('.mxch-chat-item');
+            const $item = $(this).closest('.chatbliss-chat-item');
             const sessionId = $item.attr('data-session-id');
 
             if ($(this).is(':checked')) {
@@ -394,15 +394,15 @@ jQuery(document).ready(function($) {
         });
 
         // Attach click handlers for selecting chat
-        $('.mxch-chat-item').on('click', function(e) {
+        $('.chatbliss-chat-item').on('click', function(e) {
             // Don't trigger if clicking on checkbox
-            if ($(e.target).is('.mxch-chat-checkbox')) return;
+            if ($(e.target).is('.chatbliss-chat-checkbox')) return;
 
             const sessionId = $(this).attr('data-session-id');
             selectChat(sessionId);
 
             // Update active state
-            $('.mxch-chat-item').removeClass('active');
+            $('.chatbliss-chat-item').removeClass('active');
             $(this).addClass('active');
 
             // Show conversation panel on mobile
@@ -416,38 +416,38 @@ jQuery(document).ready(function($) {
     // Update chat count display
     function updateChatCount(start, end, total) {
         if (total === 0) {
-            $('#mxch-chat-count').text('0 chats');
+            $('#chatbliss-chat-count').text('0 chats');
         } else {
-            $('#mxch-chat-count').text(`${start}-${end} / ${total} chats`);
+            $('#chatbliss-chat-count').text(`${start}-${end} / ${total} chats`);
         }
     }
 
     // Render pagination
     function renderPagination(currentPage, totalPages, searchTerm) {
-        const $container = $('#mxch-pagination');
+        const $container = $('#chatbliss-pagination');
 
         if (totalPages <= 1) {
             $container.html('');
             return;
         }
 
-        let html = '<div class="mxch-pagination-btns">';
+        let html = '<div class="chatbliss-pagination-btns">';
 
         if (currentPage > 1) {
-            html += `<button class="mxch-page-btn" data-page="${currentPage - 1}">&laquo;</button>`;
+            html += `<button class="chatbliss-page-btn" data-page="${currentPage - 1}">&laquo;</button>`;
         }
 
-        html += `<span class="mxch-page-info">${currentPage} / ${totalPages}</span>`;
+        html += `<span class="chatbliss-page-info">${currentPage} / ${totalPages}</span>`;
 
         if (currentPage < totalPages) {
-            html += `<button class="mxch-page-btn" data-page="${currentPage + 1}">&raquo;</button>`;
+            html += `<button class="chatbliss-page-btn" data-page="${currentPage + 1}">&raquo;</button>`;
         }
 
         html += '</div>';
         $container.html(html);
 
         // Pagination click handlers
-        $('.mxch-page-btn').on('click', function() {
+        $('.chatbliss-page-btn').on('click', function() {
             const pageNum = $(this).data('page');
             loadChatList(pageNum, searchTerm);
         });
@@ -467,9 +467,9 @@ jQuery(document).ready(function($) {
         }
 
         // Show loading in conversation panel
-        $('#mxch-conversation-empty').hide();
-        $('#mxch-conversation-content').show();
-        $('#mxch-messages-area').html('<div class="mxch-messages-loading"><span class="spinner is-active"></span> Loading conversation...</div>');
+        $('#chatbliss-conversation-empty').hide();
+        $('#chatbliss-conversation-content').show();
+        $('#chatbliss-messages-area').html('<div class="chatbliss-messages-loading"><span class="spinner is-active"></span> Loading conversation...</div>');
 
         $.ajax({
             url: ajaxurl,
@@ -488,11 +488,11 @@ jQuery(document).ready(function($) {
                         }, 100);
                     }
                 } else {
-                    $('#mxch-messages-area').html('<div class="mxch-messages-error">Failed to load conversation</div>');
+                    $('#chatbliss-messages-area').html('<div class="chatbliss-messages-error">Failed to load conversation</div>');
                 }
             },
             error: function() {
-                $('#mxch-messages-area').html('<div class="mxch-messages-error">Error loading conversation</div>');
+                $('#chatbliss-messages-area').html('<div class="chatbliss-messages-error">Error loading conversation</div>');
             }
         });
     }
@@ -500,37 +500,37 @@ jQuery(document).ready(function($) {
     // Render conversation content
     function renderConversation(data) {
         // Update header
-        $('#mxch-user-avatar span').text(data.user.initials);
-        $('#mxch-user-name').text(data.user.name);
-        $('#mxch-user-meta').text(data.user.sub);
+        $('#chatbliss-user-avatar span').text(data.user.initials);
+        $('#chatbliss-user-name').text(data.user.name);
+        $('#chatbliss-user-meta').text(data.user.sub);
 
         // Update details drawer
-        $('#mxch-detail-messages').text(data.message_count);
-        $('#mxch-detail-started').text(data.started);
+        $('#chatbliss-detail-messages').text(data.message_count);
+        $('#chatbliss-detail-started').text(data.started);
 
         if (data.page.url) {
-            $('#mxch-detail-page').html(`<a href="${escapeHtml(data.page.url)}" target="_blank">${escapeHtml(data.page.title || data.page.url)}</a>`);
+            $('#chatbliss-detail-page').html(`<a href="${escapeHtml(data.page.url)}" target="_blank">${escapeHtml(data.page.title || data.page.url)}</a>`);
         } else {
-            $('#mxch-detail-page').text('-');
+            $('#chatbliss-detail-page').text('-');
         }
 
         if (data.user.email) {
-            $('#mxch-detail-email').text(data.user.email);
-            $('#mxch-detail-email-row').show();
+            $('#chatbliss-detail-email').text(data.user.email);
+            $('#chatbliss-detail-email-row').show();
         } else {
-            $('#mxch-detail-email-row').hide();
+            $('#chatbliss-detail-email-row').hide();
         }
 
         // Clicked links
         if (data.clicked_urls && data.clicked_urls.length > 0) {
             let linksHtml = '';
             data.clicked_urls.forEach(function(url) {
-                linksHtml += `<a href="${escapeHtml(url)}" target="_blank" class="mxch-clicked-link">${escapeHtml(url)}</a>`;
+                linksHtml += `<a href="${escapeHtml(url)}" target="_blank" class="chatbliss-clicked-link">${escapeHtml(url)}</a>`;
             });
-            $('#mxch-clicked-links').html(linksHtml);
-            $('#mxch-clicked-section').show();
+            $('#chatbliss-clicked-links').html(linksHtml);
+            $('#chatbliss-clicked-section').show();
         } else {
-            $('#mxch-clicked-section').hide();
+            $('#chatbliss-clicked-section').hide();
         }
 
         // Render messages
@@ -538,42 +538,42 @@ jQuery(document).ready(function($) {
         data.messages.forEach(function(msg) {
             if (msg.is_user) {
                 messagesHtml += `
-                    <div class="mxch-message mxch-message-user" data-message-id="${msg.id}">
-                        <div class="mxch-message-row">
-                            <div class="mxch-message-bubble">
+                    <div class="chatbliss-message chatbliss-message-user" data-message-id="${msg.id}">
+                        <div class="chatbliss-message-row">
+                            <div class="chatbliss-message-bubble">
                                 ${msg.content}
                             </div>
                         </div>
-                        <div class="mxch-message-time">${escapeHtml(msg.timestamp)}</div>
+                        <div class="chatbliss-message-time">${escapeHtml(msg.timestamp)}</div>
                     </div>
                 `;
             } else {
-                const ragLink = msg.has_rag ? `<a href="#" class="mxch-rag-link" data-message-id="${msg.id}">Sources</a>` : '';
+                const ragLink = msg.has_rag ? `<a href="#" class="chatbliss-rag-link" data-message-id="${msg.id}">Sources</a>` : '';
                 messagesHtml += `
-                    <div class="mxch-message mxch-message-bot" data-message-id="${msg.id}">
-                        <div class="mxch-message-header">
-                            <span class="mxch-bot-label">AI Assistant</span>
+                    <div class="chatbliss-message chatbliss-message-bot" data-message-id="${msg.id}">
+                        <div class="chatbliss-message-header">
+                            <span class="chatbliss-bot-label">AI Assistant</span>
                             ${ragLink}
                         </div>
-                        <div class="mxch-message-row">
-                            <div class="mxch-message-bubble">
+                        <div class="chatbliss-message-row">
+                            <div class="chatbliss-message-bubble">
                                 ${msg.content}
                             </div>
                         </div>
-                        <div class="mxch-message-time">${escapeHtml(msg.timestamp)}</div>
+                        <div class="chatbliss-message-time">${escapeHtml(msg.timestamp)}</div>
                     </div>
                 `;
             }
         });
 
-        $('#mxch-messages-area').html(messagesHtml);
+        $('#chatbliss-messages-area').html(messagesHtml);
 
         // Scroll to bottom
-        const $area = $('#mxch-messages-area');
+        const $area = $('#chatbliss-messages-area');
         $area.scrollTop($area[0].scrollHeight);
 
         // Attach RAG link handlers
-        $('.mxch-rag-link').on('click', function(e) {
+        $('.chatbliss-rag-link').on('click', function(e) {
             e.preventDefault();
             const messageId = $(this).data('message-id');
             if (messageId) {
@@ -583,8 +583,8 @@ jQuery(document).ready(function($) {
     }
 
     // Toggle details drawer
-    $('#mxch-toggle-details').on('click', function() {
-        const $drawer = $('#mxch-details-drawer');
+    $('#chatbliss-toggle-details').on('click', function() {
+        const $drawer = $('#chatbliss-details-drawer');
         const $btn = $(this);
 
         if ($drawer.is(':visible')) {
@@ -597,7 +597,7 @@ jQuery(document).ready(function($) {
     });
 
     // Delete current chat — opens the shared confirm modal.
-    $('#mxch-delete-current').on('click', function() {
+    $('#chatbliss-delete-current').on('click', function() {
         if (!currentSessionId) return;
         openTranscriptConfirm([currentSessionId], 1);
     });
@@ -620,12 +620,12 @@ jQuery(document).ready(function($) {
                     if (jsonResponse.success) {
                         // Reset conversation panel
                         currentSessionId = null;
-                        $('#mxch-conversation-content').hide();
-                        $('#mxch-conversation-empty').show();
-                        $('#mxch-details-drawer').hide();
+                        $('#chatbliss-conversation-content').hide();
+                        $('#chatbliss-conversation-empty').show();
+                        $('#chatbliss-details-drawer').hide();
 
                         // Reload list
-                        loadChatList(currentPage, $('#mxch-search-transcripts').val());
+                        loadChatList(currentPage, $('#chatbliss-search-transcripts').val());
                     } else if (jsonResponse.error) {
                         alert('Error: ' + jsonResponse.error);
                     }
@@ -643,7 +643,7 @@ jQuery(document).ready(function($) {
     // Export Functionality
     // ==========================================================================
 
-    $('#mxch-export-btn, #mxch-export-current').on('click', function() {
+    $('#chatbliss-export-btn, #chatbliss-export-current').on('click', function() {
         const $button = $(this);
         $button.prop('disabled', true).addClass('loading');
 
@@ -681,14 +681,14 @@ jQuery(document).ready(function($) {
     let currentTranslationLang = null;
 
     // Load saved language preference from localStorage
-    const savedLang = localStorage.getItem('mxch_translate_lang');
+    const savedLang = localStorage.getItem('chatbliss_translate_lang');
     if (savedLang) {
-        $('#mxch-translate-lang').val(savedLang);
+        $('#chatbliss-translate-lang').val(savedLang);
     }
 
     // Save language preference when changed
-    $('#mxch-translate-lang').on('change', function() {
-        localStorage.setItem('mxch_translate_lang', $(this).val());
+    $('#chatbliss-translate-lang').on('change', function() {
+        localStorage.setItem('chatbliss_translate_lang', $(this).val());
     });
 
     // Apply translations to messages
@@ -696,14 +696,14 @@ jQuery(document).ready(function($) {
         // Store original messages if not already stored
         if (!originalMessages) {
             originalMessages = [];
-            $('#mxch-messages-area .mxch-message-bubble').each(function() {
+            $('#chatbliss-messages-area .chatbliss-message-bubble').each(function() {
                 originalMessages.push($(this).html());
             });
         }
 
         // Apply translations
         translations.forEach(function(item) {
-            const $bubble = $('#mxch-messages-area .mxch-message-bubble').eq(item.index);
+            const $bubble = $('#chatbliss-messages-area .chatbliss-message-bubble').eq(item.index);
             if ($bubble.length) {
                 $bubble.html(item.translated);
                 $bubble.addClass('translated');
@@ -711,7 +711,7 @@ jQuery(document).ready(function($) {
         });
 
         isTranslated = true;
-        $('#mxch-show-original-btn').show();
+        $('#chatbliss-show-original-btn').show();
     }
 
     // Load saved translation for current session
@@ -728,35 +728,35 @@ jQuery(document).ready(function($) {
                     currentTranslationLang = response.language;
                     applyTranslations(response.translations);
                     // Update language selector to show saved language
-                    $('#mxch-translate-lang').val(response.language);
+                    $('#chatbliss-translate-lang').val(response.language);
                 }
             }
         });
     }
 
     // Translate button click handler
-    $('#mxch-translate-btn').on('click', function() {
+    $('#chatbliss-translate-btn').on('click', function() {
         if (!currentSessionId) return;
 
         const $btn = $(this);
-        const targetLang = $('#mxch-translate-lang').val();
+        const targetLang = $('#chatbliss-translate-lang').val();
 
         // Disable button and show loading state
         $btn.prop('disabled', true);
-        $btn.find('.mxch-translate-text').text('Translating...');
-        $btn.find('svg').addClass('mxch-translate-spinner');
+        $btn.find('.chatbliss-translate-text').text('Translating...');
+        $btn.find('svg').addClass('chatbliss-translate-spinner');
 
         // Store original messages before translation
         if (!originalMessages) {
             originalMessages = [];
-            $('#mxch-messages-area .mxch-message-bubble').each(function() {
+            $('#chatbliss-messages-area .chatbliss-message-bubble').each(function() {
                 originalMessages.push($(this).html());
             });
         }
 
         // If already translated, restore originals first before re-translating
         if (isTranslated) {
-            $('#mxch-messages-area .mxch-message-bubble').each(function(index) {
+            $('#chatbliss-messages-area .chatbliss-message-bubble').each(function(index) {
                 if (originalMessages[index]) {
                     $(this).html(originalMessages[index]);
                     $(this).removeClass('translated');
@@ -790,29 +790,29 @@ jQuery(document).ready(function($) {
                 if (response.success && response.translations) {
                     currentTranslationLang = response.language;
                     applyTranslations(response.translations);
-                    $btn.find('.mxch-translate-text').text('Translate');
+                    $btn.find('.chatbliss-translate-text').text('Translate');
                 } else {
                     alert(response.error || 'Translation failed. Please try again.');
-                    $btn.find('.mxch-translate-text').text('Translate');
+                    $btn.find('.chatbliss-translate-text').text('Translate');
                 }
             },
             error: function() {
                 alert('Translation request failed. Please try again.');
-                $btn.find('.mxch-translate-text').text('Translate');
+                $btn.find('.chatbliss-translate-text').text('Translate');
             },
             complete: function() {
                 $btn.prop('disabled', false);
-                $btn.find('svg').removeClass('mxch-translate-spinner');
+                $btn.find('svg').removeClass('chatbliss-translate-spinner');
             }
         });
     });
 
     // Show original button click handler
-    $('#mxch-show-original-btn').on('click', function() {
+    $('#chatbliss-show-original-btn').on('click', function() {
         if (!originalMessages) return;
 
         // Restore original messages
-        $('#mxch-messages-area .mxch-message-bubble').each(function(index) {
+        $('#chatbliss-messages-area .chatbliss-message-bubble').each(function(index) {
             if (originalMessages[index]) {
                 $(this).html(originalMessages[index]);
                 $(this).removeClass('translated');
@@ -828,7 +828,7 @@ jQuery(document).ready(function($) {
         originalMessages = null;
         isTranslated = false;
         currentTranslationLang = null;
-        $('#mxch-show-original-btn').hide();
+        $('#chatbliss-show-original-btn').hide();
     }
 
     // Make functions available to selectChat
@@ -840,19 +840,19 @@ jQuery(document).ready(function($) {
     // ==========================================================================
 
     function openRagContextModal(messageId) {
-        const $modal = $('#mxch-rag-modal');
-        const $loading = $modal.find('.mxch-rag-loading');
-        const $sourcesContent = $modal.find('.mxch-rag-content');
-        const $actionsContent = $modal.find('.mxch-actions-content');
+        const $modal = $('#chatbliss-rag-modal');
+        const $loading = $modal.find('.chatbliss-rag-loading');
+        const $sourcesContent = $modal.find('.chatbliss-rag-content');
+        const $actionsContent = $modal.find('.chatbliss-actions-content');
 
         // Reset to Sources tab
-        $modal.find('.mxch-context-tab').removeClass('active');
-        $modal.find('.mxch-context-tab[data-tab="sources"]').addClass('active');
-        $('#mxch-tab-sources').show();
-        $('#mxch-tab-actions').hide();
+        $modal.find('.chatbliss-context-tab').removeClass('active');
+        $modal.find('.chatbliss-context-tab[data-tab="sources"]').addClass('active');
+        $('#chatbliss-tab-sources').show();
+        $('#chatbliss-tab-actions').hide();
 
         // Reset badge counts
-        $('#mxch-sources-count, #mxch-actions-count').hide().text('0');
+        $('#chatbliss-sources-count, #chatbliss-actions-count').hide().text('0');
 
         $modal.fadeIn(200);
         $loading.show();
@@ -881,36 +881,36 @@ jQuery(document).ready(function($) {
                     const actionsCount = response.data.action_analysis ? response.data.action_analysis.length : 0;
 
                     if (sourcesCount > 0) {
-                        $('#mxch-sources-count').text(sourcesCount).show();
+                        $('#chatbliss-sources-count').text(sourcesCount).show();
                     }
                     if (actionsCount > 0) {
-                        $('#mxch-actions-count').text(actionsCount).show();
+                        $('#chatbliss-actions-count').text(actionsCount).show();
                     }
                 } else {
-                    $sourcesContent.html('<div class="mxch-rag-error">Unable to load document context.</div>');
-                    $actionsContent.html('<div class="mxch-rag-error">No action data available.</div>');
+                    $sourcesContent.html('<div class="chatbliss-rag-error">Unable to load document context.</div>');
+                    $actionsContent.html('<div class="chatbliss-rag-error">No action data available.</div>');
                 }
             },
             error: function() {
                 $loading.hide();
-                $sourcesContent.html('<div class="mxch-rag-error">Error loading context. Please try again.</div>');
-                $actionsContent.html('<div class="mxch-rag-error">Error loading context. Please try again.</div>');
+                $sourcesContent.html('<div class="chatbliss-rag-error">Error loading context. Please try again.</div>');
+                $actionsContent.html('<div class="chatbliss-rag-error">Error loading context. Please try again.</div>');
             }
         });
     }
 
     // Tab switching
-    $(document).on('click', '.mxch-context-tab', function() {
+    $(document).on('click', '.chatbliss-context-tab', function() {
         const $tab = $(this);
         const tabName = $tab.data('tab');
 
         // Update active tab
-        $('.mxch-context-tab').removeClass('active');
+        $('.chatbliss-context-tab').removeClass('active');
         $tab.addClass('active');
 
         // Show/hide content
-        $('.mxch-tab-content').hide();
-        $('#mxch-tab-' + tabName).show();
+        $('.chatbliss-tab-content').hide();
+        $('#chatbliss-tab-' + tabName).show();
     });
 
     function renderRagContext(data, $container) {
@@ -918,15 +918,15 @@ jQuery(document).ready(function($) {
 
         // Check if we have any source data
         if (!data.top_matches || data.top_matches.length === 0) {
-            html += '<div class="mxch-no-results"><p>No document matches found for this response.</p></div>';
+            html += '<div class="chatbliss-no-results"><p>No document matches found for this response.</p></div>';
             $container.html(html);
             return;
         }
 
-        html += '<div class="mxch-rag-summary">';
-        html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Knowledge Base:</span> <span class="mxch-rag-value">' + escapeHtml(data.knowledge_base_type || 'WordPress Database') + '</span></div>';
-        html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Similarity Threshold:</span> <span class="mxch-rag-value">' + Math.round((data.similarity_threshold || 0.35) * 100) + '%</span></div>';
-        html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Documents Checked:</span> <span class="mxch-rag-value">' + (data.total_documents_checked || 0) + '</span></div>';
+        html += '<div class="chatbliss-rag-summary">';
+        html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Knowledge Base:</span> <span class="chatbliss-rag-value">' + escapeHtml(data.knowledge_base_type || 'WordPress Database') + '</span></div>';
+        html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Similarity Threshold:</span> <span class="chatbliss-rag-value">' + Math.round((data.similarity_threshold || 0.35) * 100) + '%</span></div>';
+        html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Documents Checked:</span> <span class="chatbliss-rag-value">' + (data.total_documents_checked || 0) + '</span></div>';
         html += '</div>';
 
         const groupedByUrl = {};
@@ -962,27 +962,27 @@ jQuery(document).ready(function($) {
         const usedUrlCount = data.sources_used > 0 ? data.sources_used : urlGroups.filter(g => g.usedForContext).length;
         const chunksInfo = data.total_chunks_used > 0 ? data.total_chunks_used + ' chunks sent to AI' : '';
 
-        html += '<div class="mxch-rag-matches">';
+        html += '<div class="chatbliss-rag-matches">';
         html += '<h3>Retrieved Documents</h3>';
-        html += '<p style="color: var(--mxch-text-secondary); font-size: 13px; margin-bottom: 16px;">' + usedUrlCount + ' source' + (usedUrlCount === 1 ? '' : 's') + ' used for response' + (chunksInfo ? ' &middot; ' + chunksInfo : '') + '</p>';
+        html += '<p style="color: var(--chatbliss-text-secondary); font-size: 13px; margin-bottom: 16px;">' + usedUrlCount + ' source' + (usedUrlCount === 1 ? '' : 's') + ' used for response' + (chunksInfo ? ' &middot; ' + chunksInfo : '') + '</p>';
 
         urlGroups.forEach(function(group) {
-            const cardClass = group.usedForContext ? 'mxch-rag-match-used' : 'mxch-rag-match-below';
+            const cardClass = group.usedForContext ? 'chatbliss-rag-match-used' : 'chatbliss-rag-match-below';
             const statusIcon = group.usedForContext ? '&#10003;' : '&#10007;';
             const statusLabel = group.usedForContext ? 'Used' : 'Not Used';
 
-            html += '<div class="mxch-rag-match-card ' + cardClass + '">';
-            html += '<div class="mxch-rag-match-header">';
-            html += '<span class="mxch-rag-match-score">' + group.bestScore + '%</span>';
+            html += '<div class="chatbliss-rag-match-card ' + cardClass + '">';
+            html += '<div class="chatbliss-rag-match-header">';
+            html += '<span class="chatbliss-rag-match-score">' + group.bestScore + '%</span>';
 
             if (group.matchedChunks.length > 1) {
-                html += '<span class="mxch-rag-chunk-badge">' + group.matchedChunks.length + ' chunks</span>';
+                html += '<span class="chatbliss-rag-chunk-badge">' + group.matchedChunks.length + ' chunks</span>';
             }
 
-            html += '<span class="mxch-rag-match-status ' + (group.usedForContext ? 'status-used' : 'status-below') + '">' + statusIcon + ' ' + statusLabel + '</span>';
+            html += '<span class="chatbliss-rag-match-status ' + (group.usedForContext ? 'status-used' : 'status-below') + '">' + statusIcon + ' ' + statusLabel + '</span>';
             html += '</div>';
 
-            html += '<div class="mxch-rag-match-source">';
+            html += '<div class="chatbliss-rag-match-source">';
             if (group.isUrl) {
                 html += '<a href="' + escapeHtml(group.url) + '" target="_blank">' + escapeHtml(group.url) + '</a>';
             } else {
@@ -1001,7 +1001,7 @@ jQuery(document).ready(function($) {
 
         // Check if we have action analysis data
         if (!data.action_analysis || data.action_analysis.length === 0) {
-            html += '<div class="mxch-no-results"><p>No action analysis available for this message.</p><p style="color: var(--mxch-text-secondary); font-size: 13px; margin-top: 8px;">Actions are only evaluated when enabled in your bot configuration.</p></div>';
+            html += '<div class="chatbliss-no-results"><p>No action analysis available for this message.</p><p style="color: var(--chatbliss-text-secondary); font-size: 13px; margin-top: 8px;">Actions are only evaluated when enabled in your bot configuration.</p></div>';
             $container.html(html);
             return;
         }
@@ -1011,52 +1011,52 @@ jQuery(document).ready(function($) {
         const actionsAboveThreshold = actions.filter(a => a.above_threshold).length;
 
         // Summary section
-        html += '<div class="mxch-rag-summary">';
-        html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Actions Evaluated:</span> <span class="mxch-rag-value">' + actions.length + '</span></div>';
-        html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Above Threshold:</span> <span class="mxch-rag-value">' + actionsAboveThreshold + '</span></div>';
+        html += '<div class="chatbliss-rag-summary">';
+        html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Actions Evaluated:</span> <span class="chatbliss-rag-value">' + actions.length + '</span></div>';
+        html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Above Threshold:</span> <span class="chatbliss-rag-value">' + actionsAboveThreshold + '</span></div>';
         if (triggeredAction) {
-            html += '<div class="mxch-rag-summary-item"><span class="mxch-rag-label">Triggered:</span> <span class="mxch-rag-value" style="color: #10b981; font-weight: 600;">' + escapeHtml(triggeredAction.intent_label) + '</span></div>';
+            html += '<div class="chatbliss-rag-summary-item"><span class="chatbliss-rag-label">Triggered:</span> <span class="chatbliss-rag-value" style="color: #10b981; font-weight: 600;">' + escapeHtml(triggeredAction.intent_label) + '</span></div>';
         }
         html += '</div>';
 
         // Actions list
-        html += '<div class="mxch-rag-matches">';
+        html += '<div class="chatbliss-rag-matches">';
         html += '<h3>Action Scores</h3>';
-        html += '<p style="color: var(--mxch-text-secondary); font-size: 13px; margin-bottom: 16px;">Showing all evaluated actions sorted by similarity score</p>';
+        html += '<p style="color: var(--chatbliss-text-secondary); font-size: 13px; margin-bottom: 16px;">Showing all evaluated actions sorted by similarity score</p>';
 
         actions.forEach(function(action) {
-            let cardClass = 'mxch-rag-match-below';
+            let cardClass = 'chatbliss-rag-match-below';
             let statusIcon = '&#10007;';
             let statusLabel = 'Below Threshold';
 
             if (action.triggered) {
-                cardClass = 'mxch-action-triggered';
+                cardClass = 'chatbliss-action-triggered';
                 statusIcon = '&#9889;';
                 statusLabel = 'Triggered';
             } else if (action.above_threshold) {
-                cardClass = 'mxch-rag-match-used';
+                cardClass = 'chatbliss-rag-match-used';
                 statusIcon = '&#10003;';
                 statusLabel = 'Above Threshold';
             }
 
-            html += '<div class="mxch-rag-match-card ' + cardClass + '">';
-            html += '<div class="mxch-rag-match-header">';
-            html += '<span class="mxch-rag-match-score">' + action.similarity_percentage + '%</span>';
-            html += '<span class="mxch-action-threshold-badge">Threshold: ' + action.threshold_percentage + '%</span>';
-            html += '<span class="mxch-rag-match-status ' + (action.triggered ? 'status-triggered' : (action.above_threshold ? 'status-used' : 'status-below')) + '">' + statusIcon + ' ' + statusLabel + '</span>';
+            html += '<div class="chatbliss-rag-match-card ' + cardClass + '">';
+            html += '<div class="chatbliss-rag-match-header">';
+            html += '<span class="chatbliss-rag-match-score">' + action.similarity_percentage + '%</span>';
+            html += '<span class="chatbliss-action-threshold-badge">Threshold: ' + action.threshold_percentage + '%</span>';
+            html += '<span class="chatbliss-rag-match-status ' + (action.triggered ? 'status-triggered' : (action.above_threshold ? 'status-used' : 'status-below')) + '">' + statusIcon + ' ' + statusLabel + '</span>';
             html += '</div>';
 
-            html += '<div class="mxch-action-details">';
-            html += '<div class="mxch-action-label">' + escapeHtml(action.intent_label) + '</div>';
-            html += '<div class="mxch-action-callback"><span class="mxch-action-callback-label">Callback:</span> ' + escapeHtml(action.callback_function) + '</div>';
+            html += '<div class="chatbliss-action-details">';
+            html += '<div class="chatbliss-action-label">' + escapeHtml(action.intent_label) + '</div>';
+            html += '<div class="chatbliss-action-callback"><span class="chatbliss-action-callback-label">Callback:</span> ' + escapeHtml(action.callback_function) + '</div>';
             html += '</div>';
 
             // Score bar visualization
             const scoreBarWidth = Math.min(action.similarity_percentage, 100);
             const thresholdPos = Math.min(action.threshold_percentage, 100);
-            html += '<div class="mxch-action-score-bar">';
-            html += '<div class="mxch-action-score-fill" style="width: ' + scoreBarWidth + '%;"></div>';
-            html += '<div class="mxch-action-threshold-marker" style="left: ' + thresholdPos + '%;"></div>';
+            html += '<div class="chatbliss-action-score-bar">';
+            html += '<div class="chatbliss-action-score-fill" style="width: ' + scoreBarWidth + '%;"></div>';
+            html += '<div class="chatbliss-action-threshold-marker" style="left: ' + thresholdPos + '%;"></div>';
             html += '</div>';
 
             html += '</div>';
@@ -1074,19 +1074,19 @@ jQuery(document).ready(function($) {
     }
 
     // Close RAG modal
-    $('.mxch-modal-close').on('click', function() {
-        $(this).closest('.mxch-modal-overlay').fadeOut(200);
+    $('.chatbliss-modal-close').on('click', function() {
+        $(this).closest('.chatbliss-modal-overlay').fadeOut(200);
     });
 
-    $('.mxch-modal-overlay').on('click', function(e) {
-        if ($(e.target).is('.mxch-modal-overlay')) {
+    $('.chatbliss-modal-overlay').on('click', function(e) {
+        if ($(e.target).is('.chatbliss-modal-overlay')) {
             $(this).fadeOut(200);
         }
     });
 
     $(document).on('keydown', function(e) {
         if (e.key === 'Escape') {
-            $('.mxch-modal-overlay').fadeOut(200);
+            $('.chatbliss-modal-overlay').fadeOut(200);
         }
     });
 
@@ -1358,18 +1358,18 @@ jQuery(document).ready(function($) {
 
     function updateClearFiltersButton() {
         if (leadsFiltersActive()) {
-            $('#mxch-leads-clear-filters').show();
+            $('#chatbliss-leads-clear-filters').show();
         } else {
-            $('#mxch-leads-clear-filters').hide();
+            $('#chatbliss-leads-clear-filters').hide();
         }
     }
 
     function setPageFilterChip(url, title) {
         leadsState.filters.pageUrl = url || '';
         leadsState.filters.pageTitle = title || url || '';
-        const $chip = $('#mxch-leads-active-page-filter');
+        const $chip = $('#chatbliss-leads-active-page-filter');
         if (url) {
-            $chip.find('.mxch-leads-page-chip-label').text('Page: ' + (title || url));
+            $chip.find('.chatbliss-leads-page-chip-label').text('Page: ' + (title || url));
             $chip.show();
         } else {
             $chip.hide();
@@ -1380,8 +1380,8 @@ jQuery(document).ready(function($) {
     function loadLeads(page) {
         if (typeof page === 'number') leadsState.page = page;
 
-        const $tbody = $('#mxch-leads-tbody');
-        $tbody.html('<tr><td colspan="6" class="mxch-leads-loading"><span class="spinner is-active"></span></td></tr>');
+        const $tbody = $('#chatbliss-leads-tbody');
+        $tbody.html('<tr><td colspan="6" class="chatbliss-leads-loading"><span class="spinner is-active"></span></td></tr>');
 
         $.ajax({
             url: ajaxurl,
@@ -1398,7 +1398,7 @@ jQuery(document).ready(function($) {
             success: function(response) {
                 leadsState.loaded = true;
                 if (!response || !response.success) {
-                    $tbody.html('<tr><td colspan="7" class="mxch-leads-empty">Error loading leads</td></tr>');
+                    $tbody.html('<tr><td colspan="7" class="chatbliss-leads-empty">Error loading leads</td></tr>');
                     return;
                 }
                 leadsState.totalPages = response.total_pages || 1;
@@ -1413,7 +1413,7 @@ jQuery(document).ready(function($) {
 
                 // Nav badge
                 if (response.stats && typeof response.stats.total_leads === 'number') {
-                    const $badge = $('#mxch-leads-nav-badge');
+                    const $badge = $('#chatbliss-leads-nav-badge');
                     if (response.stats.total_leads > 0) {
                         $badge.text(response.stats.total_leads).show();
                     } else {
@@ -1422,34 +1422,34 @@ jQuery(document).ready(function($) {
                 }
             },
             error: function() {
-                $tbody.html('<tr><td colspan="7" class="mxch-leads-empty">Error loading leads</td></tr>');
+                $tbody.html('<tr><td colspan="7" class="chatbliss-leads-empty">Error loading leads</td></tr>');
             }
         });
     }
 
     function renderLeadsStats(stats) {
-        $('#mxch-leads-stat-total').text(stats.total_leads || 0);
-        $('#mxch-leads-stat-new').text(stats.new_this_week || 0);
-        $('#mxch-leads-stat-avg').text(stats.avg_convos || 0);
+        $('#chatbliss-leads-stat-total').text(stats.total_leads || 0);
+        $('#chatbliss-leads-stat-new').text(stats.new_this_week || 0);
+        $('#chatbliss-leads-stat-avg').text(stats.avg_convos || 0);
         const pct = stats.orphan_pct || 0;
-        $('#mxch-leads-stat-orphan').text(pct + '%');
+        $('#chatbliss-leads-stat-orphan').text(pct + '%');
         const orphanCount = stats.orphan_count || 0;
-        $('#mxch-leads-stat-orphan-sub').text(orphanCount + (orphanCount === 1 ? ' lead captured but never chatted' : ' leads captured but never chatted'));
+        $('#chatbliss-leads-stat-orphan-sub').text(orphanCount + (orphanCount === 1 ? ' lead captured but never chatted' : ' leads captured but never chatted'));
     }
 
     function renderLeadsTopPages(pages) {
-        const $wrap = $('#mxch-leads-toppages-list');
+        const $wrap = $('#chatbliss-leads-toppages-list');
         if (!pages || pages.length === 0) {
-            $wrap.html('<div class="mxch-leads-empty-mini">No page data yet.</div>');
+            $wrap.html('<div class="chatbliss-leads-empty-mini">No page data yet.</div>');
             return;
         }
         let html = '';
         pages.forEach(function(p) {
             const isActive = leadsState.filters.pageUrl === p.url ? ' is-active' : '';
             html += `
-                <button type="button" class="mxch-leads-toppage-row${isActive}" data-url="${escapeHtmlLeads(p.url)}" data-title="${escapeHtmlLeads(p.title)}">
-                    <span class="mxch-leads-toppage-title">${escapeHtmlLeads(p.title || p.url)}</span>
-                    <span class="mxch-leads-toppage-count">${p.lead_count}</span>
+                <button type="button" class="chatbliss-leads-toppage-row${isActive}" data-url="${escapeHtmlLeads(p.url)}" data-title="${escapeHtmlLeads(p.title)}">
+                    <span class="chatbliss-leads-toppage-title">${escapeHtmlLeads(p.title || p.url)}</span>
+                    <span class="chatbliss-leads-toppage-count">${p.lead_count}</span>
                 </button>
             `;
         });
@@ -1457,11 +1457,11 @@ jQuery(document).ready(function($) {
     }
 
     function renderLeadsTable(rows) {
-        const $tbody = $('#mxch-leads-tbody');
+        const $tbody = $('#chatbliss-leads-tbody');
         if (!rows || rows.length === 0) {
             $tbody.html(`
-                <tr><td colspan="6" class="mxch-leads-empty">
-                    <div class="mxch-leads-empty-wrap">
+                <tr><td colspan="6" class="chatbliss-leads-empty">
+                    <div class="chatbliss-leads-empty-wrap">
                         <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
                         <p>No leads match the current filters.</p>
                     </div>
@@ -1479,45 +1479,45 @@ jQuery(document).ready(function($) {
             const isOrphan = (status === 'orphan');
             const isChatDeleted = (status === 'chat_deleted');
             const nameLine = r.name
-                ? `<span class="mxch-leads-lead-name">${escapeHtmlLeads(r.name)}</span>`
+                ? `<span class="chatbliss-leads-lead-name">${escapeHtmlLeads(r.name)}</span>`
                 : '';
             const leadCell = `
-                <div class="mxch-leads-lead-cell">
-                    <span class="mxch-leads-lead-email" title="${escapeHtmlLeads(r.email)}">${escapeHtmlLeads(r.email)}</span>
+                <div class="chatbliss-leads-lead-cell">
+                    <span class="chatbliss-leads-lead-email" title="${escapeHtmlLeads(r.email)}">${escapeHtmlLeads(r.email)}</span>
                     ${nameLine}
                 </div>`;
             let countCell;
             if (isOrphan) {
-                countCell = `<span class="mxch-leads-pill mxch-leads-pill-orphan">Orphan</span>`;
+                countCell = `<span class="chatbliss-leads-pill chatbliss-leads-pill-orphan">Orphan</span>`;
             } else if (isChatDeleted) {
-                countCell = `<span class="mxch-leads-pill mxch-leads-pill-deleted" title="Chat was deleted by an admin">Chat deleted</span>`;
+                countCell = `<span class="chatbliss-leads-pill chatbliss-leads-pill-deleted" title="Chat was deleted by an admin">Chat deleted</span>`;
             } else {
-                countCell = `<span class="mxch-leads-pill">${r.conversation_count}</span>`;
+                countCell = `<span class="chatbliss-leads-pill">${r.conversation_count}</span>`;
             }
             const lastCell = escapeHtmlLeads(r.last_seen_display || (isOrphan ? 'No conversation yet' : ''));
             const pageCell = r.top_page_url
-                ? `<a href="${escapeHtmlLeads(r.top_page_url)}" target="_blank" rel="noopener" class="mxch-leads-page-link" title="${escapeHtmlLeads(r.top_page_url)}">${escapeHtmlLeads(r.top_page_title || r.top_page_url)}</a>`
-                : '<span class="mxch-leads-muted">—</span>';
+                ? `<a href="${escapeHtmlLeads(r.top_page_url)}" target="_blank" rel="noopener" class="chatbliss-leads-page-link" title="${escapeHtmlLeads(r.top_page_url)}">${escapeHtmlLeads(r.top_page_title || r.top_page_url)}</a>`
+                : '<span class="chatbliss-leads-muted">—</span>';
             // View Convo only for active leads (orphans and chat_deleted have no viewable session).
             const viewBtn = (status === 'active' && r.latest_session_id)
-                ? `<button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm mxch-leads-view" data-session-id="${escapeHtmlLeads(r.latest_session_id)}" title="View latest conversation">
+                ? `<button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-leads-view" data-session-id="${escapeHtmlLeads(r.latest_session_id)}" title="View latest conversation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                         <span>View convo</span>
                     </button>`
                 : '';
-            const deleteBtn = `<button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm mxch-btn-danger-ghost mxch-leads-delete-row" data-email="${escapeHtmlLeads(r.email)}" title="Delete lead">
+            const deleteBtn = `<button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-btn-danger-ghost chatbliss-leads-delete-row" data-email="${escapeHtmlLeads(r.email)}" title="Delete lead">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                 </button>`;
 
             const rowStateClass = isOrphan ? ' is-orphan' : (isChatDeleted ? ' is-chat-deleted' : '');
             html += `
-                <tr class="mxch-leads-row${rowStateClass}" data-email="${escapeHtmlLeads(r.email)}">
-                    <td class="mxch-leads-col-check"><input type="checkbox" class="mxch-leads-rowcheck"${isChecked}></td>
-                    <td class="mxch-leads-col-lead">${leadCell}</td>
-                    <td class="mxch-leads-col-count">${countCell}</td>
-                    <td class="mxch-leads-col-last">${lastCell}</td>
-                    <td class="mxch-leads-col-page">${pageCell}</td>
-                    <td class="mxch-leads-col-actions">${viewBtn}${deleteBtn}</td>
+                <tr class="chatbliss-leads-row${rowStateClass}" data-email="${escapeHtmlLeads(r.email)}">
+                    <td class="chatbliss-leads-col-check"><input type="checkbox" class="chatbliss-leads-rowcheck"${isChecked}></td>
+                    <td class="chatbliss-leads-col-lead">${leadCell}</td>
+                    <td class="chatbliss-leads-col-count">${countCell}</td>
+                    <td class="chatbliss-leads-col-last">${lastCell}</td>
+                    <td class="chatbliss-leads-col-page">${pageCell}</td>
+                    <td class="chatbliss-leads-col-actions">${viewBtn}${deleteBtn}</td>
                 </tr>
             `;
         });
@@ -1528,22 +1528,22 @@ jQuery(document).ready(function($) {
 
     function renderLeadsCount(start, end, total) {
         if (!total) {
-            $('#mxch-leads-count').text('0 leads');
+            $('#chatbliss-leads-count').text('0 leads');
         } else {
-            $('#mxch-leads-count').text(start + '-' + end + ' / ' + total + ' leads');
+            $('#chatbliss-leads-count').text(start + '-' + end + ' / ' + total + ' leads');
         }
     }
 
     function renderLeadsPagination(currentPage, totalPages) {
-        const $c = $('#mxch-leads-pagination');
+        const $c = $('#chatbliss-leads-pagination');
         if (!totalPages || totalPages <= 1) { $c.html(''); return; }
-        let html = '<div class="mxch-pagination-btns">';
+        let html = '<div class="chatbliss-pagination-btns">';
         if (currentPage > 1) {
-            html += `<button class="mxch-page-btn" data-page="${currentPage - 1}">&laquo;</button>`;
+            html += `<button class="chatbliss-page-btn" data-page="${currentPage - 1}">&laquo;</button>`;
         }
-        html += `<span class="mxch-page-info">${currentPage} / ${totalPages}</span>`;
+        html += `<span class="chatbliss-page-info">${currentPage} / ${totalPages}</span>`;
         if (currentPage < totalPages) {
-            html += `<button class="mxch-page-btn" data-page="${currentPage + 1}">&raquo;</button>`;
+            html += `<button class="chatbliss-page-btn" data-page="${currentPage + 1}">&raquo;</button>`;
         }
         html += '</div>';
         $c.html(html);
@@ -1551,8 +1551,8 @@ jQuery(document).ready(function($) {
 
     function updateLeadsSelectionUI() {
         const count = leadsState.selected.size;
-        const $countEl = $('#mxch-leads-selected-count');
-        const $del = $('#mxch-leads-delete-selected');
+        const $countEl = $('#chatbliss-leads-selected-count');
+        const $del = $('#chatbliss-leads-delete-selected');
         if (count > 0) {
             $countEl.text(count + ' selected').addClass('has-selection');
             $del.prop('disabled', false);
@@ -1561,18 +1561,18 @@ jQuery(document).ready(function($) {
             $del.prop('disabled', true);
         }
         // Selected-scope export menu items
-        $('#mxch-leads-export-menu button[data-scope="selected"]').prop('disabled', count === 0);
+        $('#chatbliss-leads-export-menu button[data-scope="selected"]').prop('disabled', count === 0);
 
         // Select-all checkbox state
-        const $checks = $('.mxch-leads-rowcheck');
+        const $checks = $('.chatbliss-leads-rowcheck');
         const checked = $checks.filter(':checked').length;
         const total = $checks.length;
-        $('#mxch-leads-select-all').prop('checked', total > 0 && checked === total);
-        $('#mxch-leads-select-all').prop('indeterminate', checked > 0 && checked < total);
+        $('#chatbliss-leads-select-all').prop('checked', total > 0 && checked === total);
+        $('#chatbliss-leads-select-all').prop('indeterminate', checked > 0 && checked < total);
     }
 
     // Trigger leads load when switching to the tab (works alongside the main nav handler above).
-    $('.mxch-nav-link[data-target="leads"], .mxch-mobile-nav-link[data-target="leads"]').on('click', function() {
+    $('.chatbliss-nav-link[data-target="leads"], .chatbliss-mobile-nav-link[data-target="leads"]').on('click', function() {
         if (!leadsState.loaded) {
             loadLeads(1);
         }
@@ -1580,7 +1580,7 @@ jQuery(document).ready(function($) {
 
     // Filter: search (debounced)
     let leadsSearchTimer;
-    $('#mxch-leads-search').on('input', function() {
+    $('#chatbliss-leads-search').on('input', function() {
         clearTimeout(leadsSearchTimer);
         const val = $(this).val();
         leadsSearchTimer = setTimeout(function() {
@@ -1591,37 +1591,37 @@ jQuery(document).ready(function($) {
     });
 
     // Filter: date range
-    $('#mxch-leads-date-range').on('change', function() {
+    $('#chatbliss-leads-date-range').on('change', function() {
         leadsState.filters.dateRange = $(this).val();
         updateClearFiltersButton();
         loadLeads(1);
     });
 
     // Filter: status
-    $('#mxch-leads-status').on('change', function() {
+    $('#chatbliss-leads-status').on('change', function() {
         leadsState.filters.status = $(this).val();
         updateClearFiltersButton();
         loadLeads(1);
     });
 
     // Clear filters
-    $('#mxch-leads-clear-filters').on('click', function() {
+    $('#chatbliss-leads-clear-filters').on('click', function() {
         leadsState.filters = { search: '', dateRange: 'all', status: 'all', pageUrl: '', pageTitle: '' };
-        $('#mxch-leads-search').val('');
-        $('#mxch-leads-date-range').val('all');
-        $('#mxch-leads-status').val('all');
+        $('#chatbliss-leads-search').val('');
+        $('#chatbliss-leads-date-range').val('all');
+        $('#chatbliss-leads-status').val('all');
         setPageFilterChip('', '');
         loadLeads(1);
     });
 
     // Remove page chip
-    $leads().on('click', '.mxch-leads-page-chip-remove', function() {
+    $leads().on('click', '.chatbliss-leads-page-chip-remove', function() {
         setPageFilterChip('', '');
         loadLeads(1);
     });
 
     // Top Pages click -> set filter
-    $leads().on('click', '.mxch-leads-toppage-row', function() {
+    $leads().on('click', '.chatbliss-leads-toppage-row', function() {
         const url = $(this).data('url') || '';
         const title = $(this).data('title') || '';
         setPageFilterChip(url, title);
@@ -1629,16 +1629,16 @@ jQuery(document).ready(function($) {
     });
 
     // Pagination click
-    $leads().on('click', '#mxch-leads-pagination .mxch-page-btn', function() {
+    $leads().on('click', '#chatbliss-leads-pagination .chatbliss-page-btn', function() {
         const p = parseInt($(this).data('page'), 10);
         if (p > 0) loadLeads(p);
     });
 
     // Select-all
-    $('#mxch-leads-select-all').on('change', function() {
+    $('#chatbliss-leads-select-all').on('change', function() {
         const on = $(this).is(':checked');
-        $('.mxch-leads-rowcheck').prop('checked', on);
-        $('.mxch-leads-row').each(function() {
+        $('.chatbliss-leads-rowcheck').prop('checked', on);
+        $('.chatbliss-leads-row').each(function() {
             const email = ($(this).data('email') || '').toString().toLowerCase();
             if (on) {
                 leadsState.selected.add(email);
@@ -1650,8 +1650,8 @@ jQuery(document).ready(function($) {
     });
 
     // Row checkbox
-    $leads().on('change', '.mxch-leads-rowcheck', function() {
-        const email = ($(this).closest('.mxch-leads-row').data('email') || '').toString().toLowerCase();
+    $leads().on('change', '.chatbliss-leads-rowcheck', function() {
+        const email = ($(this).closest('.chatbliss-leads-row').data('email') || '').toString().toLowerCase();
         if ($(this).is(':checked')) {
             leadsState.selected.add(email);
         } else {
@@ -1661,10 +1661,10 @@ jQuery(document).ready(function($) {
     });
 
     // View convo -> jump to All Chats tab and open the session
-    $leads().on('click', '.mxch-leads-view', function() {
+    $leads().on('click', '.chatbliss-leads-view', function() {
         const sid = $(this).attr('data-session-id');
         if (!sid) return;
-        $('.mxch-nav-link[data-target="all-chats"]').trigger('click');
+        $('.chatbliss-nav-link[data-target="all-chats"]').trigger('click');
         // selectChat is defined earlier in this closure
         if (typeof selectChat === 'function') {
             setTimeout(function() { selectChat(sid); }, 30);
@@ -1672,14 +1672,14 @@ jQuery(document).ready(function($) {
     });
 
     // Row delete -> confirm for one
-    $leads().on('click', '.mxch-leads-delete-row', function() {
+    $leads().on('click', '.chatbliss-leads-delete-row', function() {
         const email = $(this).data('email');
         if (!email) return;
         openLeadsConfirm([String(email)]);
     });
 
     // Bulk delete -> confirm for N
-    $('#mxch-leads-delete-selected').on('click', function() {
+    $('#chatbliss-leads-delete-selected').on('click', function() {
         if (leadsState.selected.size === 0) return;
         openLeadsConfirm(Array.from(leadsState.selected));
     });
@@ -1690,18 +1690,18 @@ jQuery(document).ready(function($) {
         const msg = count === 1
             ? 'Delete lead "' + emails[0] + '" and all of their conversations?'
             : 'Delete ' + count + ' leads and all of their conversations?';
-        $('#mxch-leads-confirm-body').text(msg);
-        $('#mxch-leads-confirm').fadeIn(120);
+        $('#chatbliss-leads-confirm-body').text(msg);
+        $('#chatbliss-leads-confirm').fadeIn(120);
     }
 
     function closeLeadsConfirm() {
-        $('#mxch-leads-confirm').fadeOut(120);
+        $('#chatbliss-leads-confirm').fadeOut(120);
         leadsState.pendingDelete = [];
     }
 
-    $leads().on('click', '[data-mxch-leads-close]', closeLeadsConfirm);
+    $leads().on('click', '[data-chatbliss-leads-close]', closeLeadsConfirm);
 
-    $('#mxch-leads-confirm-go').on('click', function() {
+    $('#chatbliss-leads-confirm-go').on('click', function() {
         const emails = leadsState.pendingDelete.slice();
         if (!emails.length) { closeLeadsConfirm(); return; }
 
@@ -1733,23 +1733,23 @@ jQuery(document).ready(function($) {
     });
 
     // Export dropdown
-    $('#mxch-leads-export-btn').on('click', function(e) {
+    $('#chatbliss-leads-export-btn').on('click', function(e) {
         e.stopPropagation();
-        $('#mxch-leads-export-menu').toggleClass('is-open');
+        $('#chatbliss-leads-export-menu').toggleClass('is-open');
     });
 
     $(document).on('click', function() {
-        $('#mxch-leads-export-menu').removeClass('is-open');
+        $('#chatbliss-leads-export-menu').removeClass('is-open');
     });
 
-    $('#mxch-leads-export-menu').on('click', function(e) { e.stopPropagation(); });
+    $('#chatbliss-leads-export-menu').on('click', function(e) { e.stopPropagation(); });
 
-    $('#mxch-leads-export-menu button').on('click', function() {
+    $('#chatbliss-leads-export-menu button').on('click', function() {
         if ($(this).prop('disabled')) return;
         const scope = $(this).data('scope') || 'all';
         const fields = $(this).data('fields') || 'email_and_name';
         submitLeadsExport(scope, fields);
-        $('#mxch-leads-export-menu').removeClass('is-open');
+        $('#chatbliss-leads-export-menu').removeClass('is-open');
     });
 
     function submitLeadsExport(scope, fields) {
@@ -1775,7 +1775,7 @@ jQuery(document).ready(function($) {
         success: function(response) {
             if (response && response.success && response.stats) {
                 const total = response.stats.total_leads || 0;
-                const $badge = $('#mxch-leads-nav-badge');
+                const $badge = $('#chatbliss-leads-nav-badge');
                 if (total > 0) $badge.text(total).show();
             }
         }

@@ -27,89 +27,89 @@ function chatbliss_render_knowledge_page($admin_instance, $knowledge_manager, $p
     // Extract page data
     extract($page_data);
     ?>
-    <div class="mxch-admin-wrapper">
+    <div class="chatbliss-admin-wrapper">
         <!-- Mobile Header -->
-        <header class="mxch-mobile-header">
-            <a href="#" class="mxch-mobile-logo">
-                <div class="mxch-mobile-logo-icon">
+        <header class="chatbliss-mobile-header">
+            <a href="#" class="chatbliss-mobile-logo">
+                <div class="chatbliss-mobile-logo-icon">
                     <img src="<?php echo esc_url($plugin_url . 'logochat.png'); ?>" alt="ChatBliss">
                 </div>
-                <span class="mxch-mobile-logo-text">ChatBliss</span>
+                <span class="chatbliss-mobile-logo-text">ChatBliss</span>
             </a>
-            <button type="button" class="mxch-mobile-menu-btn" aria-label="<?php esc_attr_e('Open menu', 'chatbliss'); ?>">
+            <button type="button" class="chatbliss-mobile-menu-btn" aria-label="<?php esc_attr_e('Open menu', 'chatbliss'); ?>">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
             </button>
         </header>
 
         <!-- Mobile Menu Overlay -->
-        <div class="mxch-mobile-overlay"></div>
+        <div class="chatbliss-mobile-overlay"></div>
 
         <!-- Mobile Menu Modal -->
-        <div class="mxch-mobile-menu">
-            <div class="mxch-mobile-menu-header">
-                <span class="mxch-mobile-menu-title"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></span>
-                <button type="button" class="mxch-mobile-menu-close" aria-label="<?php esc_attr_e('Close menu', 'chatbliss'); ?>">
+        <div class="chatbliss-mobile-menu">
+            <div class="chatbliss-mobile-menu-header">
+                <span class="chatbliss-mobile-menu-title"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></span>
+                <button type="button" class="chatbliss-mobile-menu-close" aria-label="<?php esc_attr_e('Close menu', 'chatbliss'); ?>">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <nav class="mxch-mobile-menu-nav">
+            <nav class="chatbliss-mobile-menu-nav">
                 <!-- Import Section -->
-                <div class="mxch-mobile-nav-section">
-                    <div class="mxch-mobile-nav-section-title"><?php esc_html_e('Import', 'chatbliss'); ?></div>
-                    <button class="mxch-mobile-nav-link active" data-target="import-options">
+                <div class="chatbliss-mobile-nav-section">
+                    <div class="chatbliss-mobile-nav-section-title"><?php esc_html_e('Import', 'chatbliss'); ?></div>
+                    <button class="chatbliss-mobile-nav-link active" data-target="import-options">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                         <span><?php esc_html_e('Import Options', 'chatbliss'); ?></span>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="knowledge-base">
+                    <button class="chatbliss-mobile-nav-link" data-target="knowledge-base">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                         <span><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></span>
                     </button>
                 </div>
                 <!-- Settings Section -->
-                <div class="mxch-mobile-nav-section">
-                    <div class="mxch-mobile-nav-section-title"><?php esc_html_e('Settings', 'chatbliss'); ?></div>
-                    <button class="mxch-mobile-nav-link" data-target="auto-sync">
+                <div class="chatbliss-mobile-nav-section">
+                    <div class="chatbliss-mobile-nav-section-title"><?php esc_html_e('Settings', 'chatbliss'); ?></div>
+                    <button class="chatbliss-mobile-nav-link" data-target="auto-sync">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                         <span><?php esc_html_e('Auto-Sync', 'chatbliss'); ?></span>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="chunking">
+                    <button class="chatbliss-mobile-nav-link" data-target="chunking">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                         <span><?php esc_html_e('Content Chunking', 'chatbliss'); ?></span>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="role-restrictions">
+                    <button class="chatbliss-mobile-nav-link" data-target="role-restrictions">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         <span><?php esc_html_e('Role Restrictions', 'chatbliss'); ?></span>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="acf-fields">
+                    <button class="chatbliss-mobile-nav-link" data-target="acf-fields">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
                         <span><?php esc_html_e('ACF Fields', 'chatbliss'); ?></span>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="custom-meta">
+                    <button class="chatbliss-mobile-nav-link" data-target="custom-meta">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
                         <span><?php esc_html_e('Custom Meta', 'chatbliss'); ?></span>
                     </button>
                 </div>
                 <!-- Integrations Section -->
-                <div class="mxch-mobile-nav-section">
-                    <div class="mxch-mobile-nav-section-title"><?php esc_html_e('Integrations', 'chatbliss'); ?></div>
-                    <button class="mxch-mobile-nav-link" data-target="pinecone">
+                <div class="chatbliss-mobile-nav-section">
+                    <div class="chatbliss-mobile-nav-section-title"><?php esc_html_e('Integrations', 'chatbliss'); ?></div>
+                    <button class="chatbliss-mobile-nav-link" data-target="pinecone">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
                         <span><?php esc_html_e('Pinecone', 'chatbliss'); ?></span>
                         <?php if ($is_pinecone_active): ?>
-                        <span class="mxch-nav-link-badge mxch-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
+                        <span class="chatbliss-nav-link-badge chatbliss-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </button>
-                    <button class="mxch-mobile-nav-link" data-target="openai-vectorstore">
+                    <button class="chatbliss-mobile-nav-link" data-target="openai-vectorstore">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
                         <span><?php esc_html_e('OpenAI Vector Store', 'chatbliss'); ?></span>
                         <?php if ($is_vectorstore_active): ?>
-                        <span class="mxch-nav-link-badge mxch-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
+                        <span class="chatbliss-nav-link-badge chatbliss-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
                         <?php endif; ?>
                     </button>
                 </div>
                 <?php if (!$is_activated): ?>
-                <div class="mxch-mobile-menu-footer">
-                    <a href="https://chatbliss.ai/" target="_blank" class="mxch-mobile-upgrade-btn">
+                <div class="chatbliss-mobile-menu-footer">
+                    <a href="https://chatbliss.ai/" target="_blank" class="chatbliss-mobile-upgrade-btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                         <?php esc_html_e('Upgrade to Pro', 'chatbliss'); ?>
                     </a>
@@ -119,116 +119,116 @@ function chatbliss_render_knowledge_page($admin_instance, $knowledge_manager, $p
         </div>
 
         <!-- Sidebar Navigation -->
-        <aside class="mxch-sidebar">
-            <div class="mxch-sidebar-header">
-                <a href="#" class="mxch-sidebar-logo">
-                    <div class="mxch-sidebar-logo-icon">
+        <aside class="chatbliss-sidebar">
+            <div class="chatbliss-sidebar-header">
+                <a href="#" class="chatbliss-sidebar-logo">
+                    <div class="chatbliss-sidebar-logo-icon">
                         <img src="<?php echo esc_url($plugin_url . 'logochat.png'); ?>" alt="ChatBliss">
                     </div>
-                    <span class="mxch-sidebar-logo-text">ChatBliss</span>
-                    <span class="mxch-sidebar-version">v<?php echo esc_html(CHATBLISS_VERSION ?? '2.7.0'); ?></span>
+                    <span class="chatbliss-sidebar-logo-text">ChatBliss</span>
+                    <span class="chatbliss-sidebar-version">v<?php echo esc_html(CHATBLISS_VERSION ?? '2.7.0'); ?></span>
                 </a>
             </div>
 
-            <nav class="mxch-sidebar-nav">
+            <nav class="chatbliss-sidebar-nav">
                 <!-- Import Section -->
-                <div class="mxch-nav-section">
-                    <div class="mxch-nav-section-title"><?php esc_html_e('Import', 'chatbliss'); ?></div>
+                <div class="chatbliss-nav-section">
+                    <div class="chatbliss-nav-section-title"><?php esc_html_e('Import', 'chatbliss'); ?></div>
 
-                    <div class="mxch-nav-item" data-section="import-options">
-                        <button class="mxch-nav-link active" data-target="import-options">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="import-options">
+                        <button class="chatbliss-nav-link active" data-target="import-options">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Import Options', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Import Options', 'chatbliss'); ?></span>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="knowledge-base">
-                        <button class="mxch-nav-link" data-target="knowledge-base">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="knowledge-base">
+                        <button class="chatbliss-nav-link" data-target="knowledge-base">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></span>
-                            <span id="chatbliss-sidebar-count" class="mxch-nav-link-badge"><?php echo esc_html($total_records); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></span>
+                            <span id="chatbliss-sidebar-count" class="chatbliss-nav-link-badge"><?php echo esc_html($total_records); ?></span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Settings Section -->
-                <div class="mxch-nav-section">
-                    <div class="mxch-nav-section-title"><?php esc_html_e('Settings', 'chatbliss'); ?></div>
+                <div class="chatbliss-nav-section">
+                    <div class="chatbliss-nav-section-title"><?php esc_html_e('Settings', 'chatbliss'); ?></div>
 
-                    <div class="mxch-nav-item" data-section="auto-sync">
-                        <button class="mxch-nav-link" data-target="auto-sync">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="auto-sync">
+                        <button class="chatbliss-nav-link" data-target="auto-sync">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Auto-Sync', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Auto-Sync', 'chatbliss'); ?></span>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="chunking">
-                        <button class="mxch-nav-link" data-target="chunking">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="chunking">
+                        <button class="chatbliss-nav-link" data-target="chunking">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Content Chunking', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Content Chunking', 'chatbliss'); ?></span>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="role-restrictions">
-                        <button class="mxch-nav-link" data-target="role-restrictions">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="role-restrictions">
+                        <button class="chatbliss-nav-link" data-target="role-restrictions">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Role Restrictions', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Role Restrictions', 'chatbliss'); ?></span>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="acf-fields">
-                        <button class="mxch-nav-link" data-target="acf-fields">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="acf-fields">
+                        <button class="chatbliss-nav-link" data-target="acf-fields">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('ACF Fields', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('ACF Fields', 'chatbliss'); ?></span>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="custom-meta">
-                        <button class="mxch-nav-link" data-target="custom-meta">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="custom-meta">
+                        <button class="chatbliss-nav-link" data-target="custom-meta">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Custom Meta', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Custom Meta', 'chatbliss'); ?></span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Integrations Section -->
-                <div class="mxch-nav-section">
-                    <div class="mxch-nav-section-title"><?php esc_html_e('Integrations', 'chatbliss'); ?></div>
+                <div class="chatbliss-nav-section">
+                    <div class="chatbliss-nav-section-title"><?php esc_html_e('Integrations', 'chatbliss'); ?></div>
 
-                    <div class="mxch-nav-item" data-section="pinecone">
-                        <button class="mxch-nav-link" data-target="pinecone">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="pinecone">
+                        <button class="chatbliss-nav-link" data-target="pinecone">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('Pinecone', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Pinecone', 'chatbliss'); ?></span>
                             <?php if ($is_pinecone_active): ?>
-                            <span class="mxch-nav-link-badge mxch-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-badge chatbliss-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
                             <?php endif; ?>
                         </button>
                     </div>
 
-                    <div class="mxch-nav-item" data-section="openai-vectorstore">
-                        <button class="mxch-nav-link" data-target="openai-vectorstore">
-                            <span class="mxch-nav-link-icon">
+                    <div class="chatbliss-nav-item" data-section="openai-vectorstore">
+                        <button class="chatbliss-nav-link" data-target="openai-vectorstore">
+                            <span class="chatbliss-nav-link-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
                             </span>
-                            <span class="mxch-nav-link-text"><?php esc_html_e('OpenAI Vector Store', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('OpenAI Vector Store', 'chatbliss'); ?></span>
                             <?php if ($is_vectorstore_active): ?>
-                            <span class="mxch-nav-link-badge mxch-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
+                            <span class="chatbliss-nav-link-badge chatbliss-active-badge"><?php esc_html_e('Active', 'chatbliss'); ?></span>
                             <?php endif; ?>
                         </button>
                     </div>
@@ -236,8 +236,8 @@ function chatbliss_render_knowledge_page($admin_instance, $knowledge_manager, $p
             </nav>
 
             <?php if (!$is_activated): ?>
-            <div class="mxch-sidebar-footer">
-                <a href="https://chatbliss.ai/" target="_blank" class="mxch-sidebar-upgrade-v2">
+            <div class="chatbliss-sidebar-footer">
+                <a href="https://chatbliss.ai/" target="_blank" class="chatbliss-sidebar-upgrade-v2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <?php esc_html_e('Pro Upgrade', 'chatbliss'); ?>
                 </a>
@@ -246,7 +246,7 @@ function chatbliss_render_knowledge_page($admin_instance, $knowledge_manager, $p
         </aside>
 
         <!-- Main Content Area -->
-        <main class="mxch-content">
+        <main class="chatbliss-content">
             <?php
             // Multi-Bot Selector
             chatbliss_render_knowledge_bot_selector($multibot_active, $current_bot_id);
@@ -291,23 +291,23 @@ function chatbliss_render_knowledge_bot_selector($multibot_active, $current_bot_
     $multi_bot_manager = ChatBliss_Multi_Bot_Core_Manager::get_instance();
     $available_bots = $multi_bot_manager->get_available_bots();
     ?>
-    <div class="mxch-card" style="margin-bottom: 24px;">
-        <div class="mxch-card-body">
+    <div class="chatbliss-card" style="margin-bottom: 24px;">
+        <div class="chatbliss-card-body">
             <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
                 <label for="chatbliss-bot-selector" style="font-weight: 600; white-space: nowrap;">
                     <?php esc_html_e('Select Bot Database:', 'chatbliss'); ?>
                 </label>
-                <select id="chatbliss-bot-selector" class="mxch-select" style="min-width: 200px; max-width: 300px;">
+                <select id="chatbliss-bot-selector" class="chatbliss-select" style="min-width: 200px; max-width: 300px;">
                     <?php foreach ($available_bots as $bot_id => $bot_name) : ?>
                         <option value="<?php echo esc_attr($bot_id); ?>" <?php selected($current_bot_id, $bot_id); ?>>
                             <?php echo esc_html($bot_name); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
-                <span style="color: var(--mxch-text-secondary); font-size: 13px;">
+                <span style="color: var(--chatbliss-text-secondary); font-size: 13px;">
                     <?php esc_html_e('Content will be added to the selected bot\'s knowledge base', 'chatbliss'); ?>
                 </span>
-                <span id="chatbliss-bot-save-status" style="display: none; color: var(--mxch-success); font-size: 13px;">
+                <span id="chatbliss-bot-save-status" style="display: none; color: var(--chatbliss-success); font-size: 13px;">
                     ✓ <?php esc_html_e('Saved', 'chatbliss'); ?>
                 </span>
             </div>
@@ -327,12 +327,12 @@ function chatbliss_render_global_processing_status($page_data, $knowledge_manage
         return;
     }
     ?>
-    <div class="mxch-processing-status-global chatbliss-import-section" style="margin-bottom: 24px;">
+    <div class="chatbliss-processing-status-global chatbliss-import-section" style="margin-bottom: 24px;">
         <?php
         // PDF Processing Status - Using chatbliss-status-card class for JavaScript compatibility
         if ($pdf_status && $pdf_status['status'] === 'processing') : ?>
-            <div class="chatbliss-status-card mxch-card" data-card-type="pdf" data-queue-id="<?php echo esc_attr(get_transient('chatbliss_active_queue_pdf')); ?>" style="border-left: 4px solid var(--mxch-primary); margin-bottom: 16px;">
-                <div class="chatbliss-status-header mxch-card-header" style="background: var(--mxch-primary-light);">
+            <div class="chatbliss-status-card chatbliss-card" data-card-type="pdf" data-queue-id="<?php echo esc_attr(get_transient('chatbliss_active_queue_pdf')); ?>" style="border-left: 4px solid var(--chatbliss-primary); margin-bottom: 16px;">
+                <div class="chatbliss-status-header chatbliss-card-header" style="background: var(--chatbliss-primary-light);">
                     <h4 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
                         <?php esc_html_e('PDF Processing Status', 'chatbliss'); ?>
@@ -342,18 +342,18 @@ function chatbliss_render_global_processing_status($page_data, $knowledge_manage
                     </div>
                     <form method="post" class="chatbliss-stop-form" action="<?php echo esc_url(admin_url('admin-post.php?action=chatbliss_stop_processing')); ?>">
                         <?php wp_nonce_field('chatbliss_stop_processing_action', 'chatbliss_stop_processing_nonce'); ?>
-                        <button type="submit" name="stop_processing" class="chatbliss-button-secondary mxch-btn mxch-btn-secondary mxch-btn-sm">
+                        <button type="submit" name="stop_processing" class="chatbliss-button-secondary chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm">
                             <?php esc_html_e('Stop Processing', 'chatbliss'); ?>
                         </button>
                     </form>
                 </div>
                 <div class="chatbliss-progress-bar" style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: 0;">
-                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--mxch-primary); width: <?php echo esc_attr($pdf_status['percentage']); ?>%; transition: width 0.3s;"></div>
+                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--chatbliss-primary); width: <?php echo esc_attr($pdf_status['percentage']); ?>%; transition: width 0.3s;"></div>
                 </div>
-                <div class="chatbliss-status-details mxch-card-body">
+                <div class="chatbliss-status-details chatbliss-card-body">
                     <p><?php printf(esc_html__('Progress: %1$d of %2$d pages (%3$d%%)', 'chatbliss'), absint($pdf_status['processed_pages']), absint($pdf_status['total_pages']), absint($pdf_status['percentage'])); ?></p>
                     <?php if (!empty($pdf_status['failed_pages']) && $pdf_status['failed_pages'] > 0) : ?>
-                        <p class="error-count" style="color: var(--mxch-error);"><strong><?php esc_html_e('Failed pages:', 'chatbliss'); ?></strong> <?php echo esc_html($pdf_status['failed_pages']); ?></p>
+                        <p class="error-count" style="color: var(--chatbliss-error);"><strong><?php esc_html_e('Failed pages:', 'chatbliss'); ?></strong> <?php echo esc_html($pdf_status['failed_pages']); ?></p>
                     <?php endif; ?>
                     <p><strong><?php esc_html_e('Status:', 'chatbliss'); ?></strong> <?php esc_html_e('Processing', 'chatbliss'); ?></p>
                 </div>
@@ -362,8 +362,8 @@ function chatbliss_render_global_processing_status($page_data, $knowledge_manage
 
         // Sitemap Processing Status - Using chatbliss-status-card class for JavaScript compatibility
         if ($sitemap_status && $sitemap_status['status'] === 'processing') : ?>
-            <div class="chatbliss-status-card mxch-card" data-card-type="sitemap" data-queue-id="<?php echo esc_attr(get_transient('chatbliss_active_queue_sitemap')); ?>" style="border-left: 4px solid var(--mxch-primary); margin-bottom: 16px;">
-                <div class="chatbliss-status-header mxch-card-header" style="background: var(--mxch-primary-light);">
+            <div class="chatbliss-status-card chatbliss-card" data-card-type="sitemap" data-queue-id="<?php echo esc_attr(get_transient('chatbliss_active_queue_sitemap')); ?>" style="border-left: 4px solid var(--chatbliss-primary); margin-bottom: 16px;">
+                <div class="chatbliss-status-header chatbliss-card-header" style="background: var(--chatbliss-primary-light);">
                     <h4 style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                         <?php esc_html_e('Sitemap Processing Status', 'chatbliss'); ?>
@@ -373,18 +373,18 @@ function chatbliss_render_global_processing_status($page_data, $knowledge_manage
                     </div>
                     <form method="post" class="chatbliss-stop-form" action="<?php echo esc_url(admin_url('admin-post.php?action=chatbliss_stop_processing')); ?>">
                         <?php wp_nonce_field('chatbliss_stop_processing_action', 'chatbliss_stop_processing_nonce'); ?>
-                        <button type="submit" name="stop_processing" class="chatbliss-button-secondary mxch-btn mxch-btn-secondary mxch-btn-sm">
+                        <button type="submit" name="stop_processing" class="chatbliss-button-secondary chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm">
                             <?php esc_html_e('Stop Processing', 'chatbliss'); ?>
                         </button>
                     </form>
                 </div>
                 <div class="chatbliss-progress-bar" style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin: 0;">
-                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--mxch-primary); width: <?php echo esc_attr($sitemap_status['percentage']); ?>%; transition: width 0.3s;"></div>
+                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--chatbliss-primary); width: <?php echo esc_attr($sitemap_status['percentage']); ?>%; transition: width 0.3s;"></div>
                 </div>
-                <div class="chatbliss-status-details mxch-card-body">
+                <div class="chatbliss-status-details chatbliss-card-body">
                     <p><?php printf(esc_html__('Progress: %1$d of %2$d URLs (%3$d%%)', 'chatbliss'), absint($sitemap_status['processed_urls']), absint($sitemap_status['total_urls']), absint($sitemap_status['percentage'])); ?></p>
                     <?php if (!empty($sitemap_status['failed_urls']) && $sitemap_status['failed_urls'] > 0) : ?>
-                        <p class="error-count" style="color: var(--mxch-error);"><strong><?php esc_html_e('Failed URLs:', 'chatbliss'); ?></strong> <?php echo esc_html($sitemap_status['failed_urls']); ?></p>
+                        <p class="error-count" style="color: var(--chatbliss-error);"><strong><?php esc_html_e('Failed URLs:', 'chatbliss'); ?></strong> <?php echo esc_html($sitemap_status['failed_urls']); ?></p>
                     <?php endif; ?>
                     <p><strong><?php esc_html_e('Status:', 'chatbliss'); ?></strong> <?php esc_html_e('Processing', 'chatbliss'); ?></p>
                 </div>
@@ -438,15 +438,15 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
         $required_key_type = 'Google Gemini';
     }
     ?>
-    <div id="import-options" class="mxch-section active">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Import Options', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Import content to your knowledge base from various sources.', 'chatbliss'); ?></p>
+    <div id="import-options" class="chatbliss-section active">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Import Options', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Import content to your knowledge base from various sources.', 'chatbliss'); ?></p>
         </div>
 
         <!-- API Key Status -->
-        <div class="mxch-notice <?php echo $has_required_key ? 'mxch-notice-success' : 'mxch-notice-warning'; ?>" style="margin-bottom: 24px;">
-            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="chatbliss-notice <?php echo $has_required_key ? 'chatbliss-notice-success' : 'chatbliss-notice-warning'; ?>" style="margin-bottom: 24px;">
+            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <?php if ($has_required_key): ?>
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
                 <?php else: ?>
@@ -466,8 +466,8 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
 
         <?php if ($is_using_wordpress_db): ?>
         <!-- WordPress Database Caution Notice -->
-        <div class="mxch-notice mxch-notice-warning" style="margin-bottom: 24px;">
-            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="chatbliss-notice chatbliss-notice-warning" style="margin-bottom: 24px;">
+            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
             <div>
@@ -477,14 +477,14 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
         </div>
         <?php endif; ?>
 
-        <div class="mxch-card">
-            <div class="mxch-card-header">
-                <h3 class="mxch-card-title">
-                    <svg class="mxch-card-title-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-header">
+                <h3 class="chatbliss-card-title">
+                    <svg class="chatbliss-card-title-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     <?php esc_html_e('Choose Import Method', 'chatbliss'); ?>
                 </h3>
             </div>
-            <div class="mxch-card-body">
+            <div class="chatbliss-card-body">
                 <!-- Import Options Grid -->
                 <div class="chatbliss-import-options">
                     <!-- WordPress Import Option -->
@@ -562,7 +562,7 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
                             <span class="dashicons dashicons-admin-site-alt"></span>
                             <?php esc_html_e('Detected Sitemaps', 'chatbliss'); ?>
                         </h4>
-                        <button type="button" id="chatbliss-refresh-sitemaps" class="mxch-btn mxch-btn-ghost mxch-btn-sm" title="<?php esc_attr_e('Refresh', 'chatbliss'); ?>">
+                        <button type="button" id="chatbliss-refresh-sitemaps" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm" title="<?php esc_attr_e('Refresh', 'chatbliss'); ?>">
                             <span class="dashicons dashicons-update"></span>
                         </button>
                     </div>
@@ -599,12 +599,12 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
                             <input type="hidden" name="bot_id" value="<?php echo esc_attr($current_bot_id); ?>">
                         <?php endif; ?>
                         <div style="display: flex; gap: 10px;">
-                            <input type="url" name="sitemap_url" id="sitemap_url" class="mxch-input" placeholder="<?php esc_attr_e('Enter URL here', 'chatbliss'); ?>" required style="flex: 1;" />
-                            <button type="submit" name="submit_sitemap" class="mxch-btn mxch-btn-primary">
+                            <input type="url" name="sitemap_url" id="sitemap_url" class="chatbliss-input" placeholder="<?php esc_attr_e('Enter URL here', 'chatbliss'); ?>" required style="flex: 1;" />
+                            <button type="submit" name="submit_sitemap" class="chatbliss-btn chatbliss-btn-primary">
                                 <?php esc_html_e('Import', 'chatbliss'); ?>
                             </button>
                         </div>
-                        <p class="mxch-field-description" id="url-description-text"></p>
+                        <p class="chatbliss-field-description" id="url-description-text"></p>
                     </form>
                 </div>
 
@@ -614,26 +614,26 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
                         <?php if ($multibot_active && $current_bot_id !== 'default') : ?>
                             <input type="hidden" name="bot_id" value="<?php echo esc_attr($current_bot_id); ?>">
                         <?php endif; ?>
-                        <div class="mxch-field">
-                            <textarea name="article_content" id="article_content" class="mxch-textarea" placeholder="<?php esc_attr_e('Enter your content here...', 'chatbliss'); ?>" required rows="6"></textarea>
+                        <div class="chatbliss-field">
+                            <textarea name="article_content" id="article_content" class="chatbliss-textarea" placeholder="<?php esc_attr_e('Enter your content here...', 'chatbliss'); ?>" required rows="6"></textarea>
                         </div>
-                        <div class="mxch-field">
-                            <input type="url" name="article_url" id="article_url" class="mxch-input" placeholder="<?php esc_attr_e('Enter source URL (Optional)', 'chatbliss'); ?>">
+                        <div class="chatbliss-field">
+                            <input type="url" name="article_url" id="article_url" class="chatbliss-input" placeholder="<?php esc_attr_e('Enter source URL (Optional)', 'chatbliss'); ?>">
                             <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px;">
-                                <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mxch-text-secondary); cursor: pointer;">
+                                <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--chatbliss-text-secondary); cursor: pointer;">
                                     <input type="checkbox" id="chatbliss-unique-url-toggle" style="margin: 0;">
                                     <?php esc_html_e('Generate unique URL for duplicate content', 'chatbliss'); ?>
                                 </label>
-                                <button type="button" id="chatbliss-generate-unique-url" class="mxch-btn mxch-btn-secondary mxch-btn-sm" style="display: none;">
+                                <button type="button" id="chatbliss-generate-unique-url" class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm" style="display: none;">
                                     <span class="dashicons dashicons-randomize" style="font-size: 14px; margin-top: 2px;"></span>
                                     <?php esc_html_e('Generate Unique', 'chatbliss'); ?>
                                 </button>
                             </div>
-                            <p class="mxch-field-description">
+                            <p class="chatbliss-field-description">
                                 <?php esc_html_e('Enable this option to submit multiple entries with the same base URL. A unique reference will be appended.', 'chatbliss'); ?>
                             </p>
                         </div>
-                        <button type="submit" name="submit_content" class="mxch-btn mxch-btn-primary">
+                        <button type="submit" name="submit_content" class="chatbliss-btn chatbliss-btn-primary">
                             <?php esc_html_e('Import Content', 'chatbliss'); ?>
                         </button>
                     </form>
@@ -645,13 +645,13 @@ function chatbliss_render_import_options_section($admin_instance, $knowledge_man
                         <?php if ($multibot_active && $current_bot_id !== 'default') : ?>
                             <input type="hidden" name="bot_id" value="<?php echo esc_attr($current_bot_id); ?>">
                         <?php endif; ?>
-                        <div class="mxch-field">
+                        <div class="chatbliss-field">
                             <input type="file" name="pdf_file" id="chatbliss-pdf-file-input" accept=".pdf" required>
                         </div>
-                        <p class="mxch-field-description">
+                        <p class="chatbliss-field-description">
                             <?php esc_html_e('Select a PDF file from your computer to import into the knowledge base. Maximum file size depends on your server settings.', 'chatbliss'); ?>
                         </p>
-                        <button type="submit" name="submit_pdf_file" class="mxch-btn mxch-btn-primary">
+                        <button type="submit" name="submit_pdf_file" class="chatbliss-btn chatbliss-btn-primary">
                             <?php esc_html_e('Import PDF', 'chatbliss'); ?>
                         </button>
                     </form>
@@ -672,24 +672,24 @@ function chatbliss_render_processing_status($page_data, $knowledge_manager) {
 
     // PDF Processing Status
     if ($pdf_status && $pdf_status['status'] === 'processing') : ?>
-        <div class="mxch-card" style="margin-top: 20px;">
-            <div class="mxch-card-header" style="background: var(--mxch-primary-light);">
-                <h3 class="mxch-card-title"><?php esc_html_e('PDF Processing Status', 'chatbliss'); ?></h3>
+        <div class="chatbliss-card" style="margin-top: 20px;">
+            <div class="chatbliss-card-header" style="background: var(--chatbliss-primary-light);">
+                <h3 class="chatbliss-card-title"><?php esc_html_e('PDF Processing Status', 'chatbliss'); ?></h3>
                 <div style="display: flex; gap: 10px;">
                     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php?action=chatbliss_stop_processing')); ?>">
                         <?php wp_nonce_field('chatbliss_stop_processing_action', 'chatbliss_stop_processing_nonce'); ?>
-                        <button type="submit" name="stop_processing" class="mxch-btn mxch-btn-secondary mxch-btn-sm">
+                        <button type="submit" name="stop_processing" class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm">
                             <?php esc_html_e('Stop Processing', 'chatbliss'); ?>
                         </button>
                     </form>
-                    <button type="button" class="mxch-btn mxch-btn-primary mxch-btn-sm chatbliss-manual-batch-btn" data-process-type="pdf" data-url="<?php echo esc_attr(get_transient('chatbliss_last_pdf_url')); ?>">
+                    <button type="button" class="chatbliss-btn chatbliss-btn-primary chatbliss-btn-sm chatbliss-manual-batch-btn" data-process-type="pdf" data-url="<?php echo esc_attr(get_transient('chatbliss_last_pdf_url')); ?>">
                         <?php esc_html_e('Process Batch', 'chatbliss'); ?>
                     </button>
                 </div>
             </div>
-            <div class="mxch-card-body">
+            <div class="chatbliss-card-body">
                 <div class="chatbliss-progress-bar" style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 15px;">
-                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--mxch-primary); width: <?php echo esc_attr($pdf_status['percentage']); ?>%; transition: width 0.3s;"></div>
+                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--chatbliss-primary); width: <?php echo esc_attr($pdf_status['percentage']); ?>%; transition: width 0.3s;"></div>
                 </div>
                 <p><?php printf(esc_html__('Progress: %1$d of %2$d pages (%3$d%%)', 'chatbliss'), absint($pdf_status['processed_pages']), absint($pdf_status['total_pages']), absint($pdf_status['percentage'])); ?></p>
                 <?php if (!empty($pdf_status['failed_pages']) && $pdf_status['failed_pages'] > 0) : ?>
@@ -702,24 +702,24 @@ function chatbliss_render_processing_status($page_data, $knowledge_manager) {
 
     // Sitemap Processing Status
     if ($sitemap_status && $sitemap_status['status'] === 'processing') : ?>
-        <div class="mxch-card" style="margin-top: 20px;">
-            <div class="mxch-card-header" style="background: var(--mxch-primary-light);">
-                <h3 class="mxch-card-title"><?php esc_html_e('Sitemap Processing Status', 'chatbliss'); ?></h3>
+        <div class="chatbliss-card" style="margin-top: 20px;">
+            <div class="chatbliss-card-header" style="background: var(--chatbliss-primary-light);">
+                <h3 class="chatbliss-card-title"><?php esc_html_e('Sitemap Processing Status', 'chatbliss'); ?></h3>
                 <div style="display: flex; gap: 10px;">
                     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php?action=chatbliss_stop_processing')); ?>">
                         <?php wp_nonce_field('chatbliss_stop_processing_action', 'chatbliss_stop_processing_nonce'); ?>
-                        <button type="submit" name="stop_processing" class="mxch-btn mxch-btn-secondary mxch-btn-sm">
+                        <button type="submit" name="stop_processing" class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm">
                             <?php esc_html_e('Stop Processing', 'chatbliss'); ?>
                         </button>
                     </form>
-                    <button type="button" class="mxch-btn mxch-btn-primary mxch-btn-sm chatbliss-manual-batch-btn" data-process-type="sitemap" data-url="<?php echo esc_attr(get_transient('chatbliss_last_sitemap_url')); ?>">
+                    <button type="button" class="chatbliss-btn chatbliss-btn-primary chatbliss-btn-sm chatbliss-manual-batch-btn" data-process-type="sitemap" data-url="<?php echo esc_attr(get_transient('chatbliss_last_sitemap_url')); ?>">
                         <?php esc_html_e('Process Batch', 'chatbliss'); ?>
                     </button>
                 </div>
             </div>
-            <div class="mxch-card-body">
+            <div class="chatbliss-card-body">
                 <div class="chatbliss-progress-bar" style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 15px;">
-                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--mxch-primary); width: <?php echo esc_attr($sitemap_status['percentage']); ?>%; transition: width 0.3s;"></div>
+                    <div class="chatbliss-progress-fill" style="height: 100%; background: var(--chatbliss-primary); width: <?php echo esc_attr($sitemap_status['percentage']); ?>%; transition: width 0.3s;"></div>
                 </div>
                 <p><?php printf(esc_html__('Progress: %1$d of %2$d URLs (%3$d%%)', 'chatbliss'), absint($sitemap_status['processed_urls']), absint($sitemap_status['total_urls']), absint($sitemap_status['percentage'])); ?></p>
                 <?php if (!empty($sitemap_status['failed_urls']) && $sitemap_status['failed_urls'] > 0) : ?>
@@ -791,24 +791,24 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
     }
     $display_index = 0;
     ?>
-    <div id="knowledge-base" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('View and manage your imported knowledge entries.', 'chatbliss'); ?></p>
+    <div id="knowledge-base" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Knowledge Base', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('View and manage your imported knowledge entries.', 'chatbliss'); ?></p>
         </div>
 
         <?php if (!empty($use_vectorstore)) : ?>
-        <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             <span><strong><?php esc_html_e('OpenAI Vector Store is Active', 'chatbliss'); ?></strong> - <?php esc_html_e('Your chatbot is using OpenAI\'s hosted Vector Store for knowledge retrieval. The entries below are stored locally and are not being searched. To use this local database, disable Vector Store in the Integrations settings.', 'chatbliss'); ?></span>
         </div>
         <?php endif; ?>
 
-        <div class="mxch-card">
-            <div class="mxch-card-header">
-                <h3 class="mxch-card-title">
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-header">
+                <h3 class="chatbliss-card-title">
                     <?php esc_html_e('Knowledge Entries', 'chatbliss'); ?>
-                    <span id="chatbliss-entry-count" style="font-weight: normal; color: var(--mxch-text-secondary);">(<?php echo esc_html($total_records); ?>)</span>
+                    <span id="chatbliss-entry-count" style="font-weight: normal; color: var(--chatbliss-text-secondary);">(<?php echo esc_html($total_records); ?>)</span>
                     <?php if (!empty($use_vectorstore)) : ?>
                         <span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; margin-left: 8px; background: #fff3e0; color: #e65100;">
                             <span class="dashicons dashicons-database" style="font-size: 14px;"></span>
@@ -826,15 +826,15 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                         </span>
                     <?php endif; ?>
                 </h3>
-                <div class="mxch-kb-header-controls">
-                    <form method="get" id="knowledge-search" class="mxch-kb-search-form">
+                <div class="chatbliss-kb-header-controls">
+                    <form method="get" id="knowledge-search" class="chatbliss-kb-search-form">
                         <?php wp_nonce_field('chatbliss_prompts_search_nonce'); ?>
                         <input type="hidden" name="page" value="chatbliss-prompts" />
                         <?php if ($multibot_active && !empty($current_bot_id) && $current_bot_id !== 'default') : ?>
                             <input type="hidden" name="bot_id" value="<?php echo esc_attr($current_bot_id); ?>" />
                         <?php endif; ?>
-                        <input type="text" name="search" class="mxch-input mxch-input-sm mxch-kb-search-input" placeholder="<?php esc_attr_e('Search...', 'chatbliss'); ?>" value="<?php echo esc_attr($search_query); ?>" />
-                        <select name="content_type" class="mxch-select mxch-kb-type-filter" onchange="this.form.submit()">
+                        <input type="text" name="search" class="chatbliss-input chatbliss-input-sm chatbliss-kb-search-input" placeholder="<?php esc_attr_e('Search...', 'chatbliss'); ?>" value="<?php echo esc_attr($search_query); ?>" />
+                        <select name="content_type" class="chatbliss-select chatbliss-kb-type-filter" onchange="this.form.submit()">
                             <option value=""><?php esc_html_e('All Types', 'chatbliss'); ?></option>
                             <?php
                             $post_types = get_post_types(array('public' => true), 'objects');
@@ -877,16 +877,16 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                             <?php if (!empty($content_type_filter)) : ?>
                                 <input type="hidden" name="content_type_filter" value="<?php echo esc_attr($content_type_filter); ?>" />
                             <?php endif; ?>
-                            <button type="submit" class="mxch-btn mxch-btn-secondary mxch-btn-sm" style="color: var(--mxch-error);">
+                            <button type="submit" class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm" style="color: var(--chatbliss-error);">
                                 <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                                 <?php echo esc_html($delete_all_label); ?>
                             </button>
                         </form>
                         <!-- Delete Selected Button (shown when items selected) -->
                         <button type="button"
-                                class="mxch-btn mxch-btn-secondary mxch-btn-sm chatbliss-bulk-delete"
+                                class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm chatbliss-bulk-delete"
                                 id="chatbliss-delete-selected-entries"
-                                style="display: none; color: var(--mxch-error);"
+                                style="display: none; color: var(--chatbliss-error);"
                                 data-nonce="<?php echo wp_create_nonce('chatbliss_bulk_delete_knowledge_nonce'); ?>"
                                 data-bot-id="<?php echo esc_attr($current_bot_id); ?>"
                                 data-data-source="<?php echo esc_attr($data_source); ?>">
@@ -897,14 +897,14 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                     </div>
                 </div>
             </div>
-            <div class="mxch-card-body" style="padding: 0;">
+            <div class="chatbliss-card-body" style="padding: 0;">
                 <?php if ($use_pinecone) : ?>
-                    <div class="mxch-notice mxch-notice-info mxch-pinecone-notice" style="margin: 16px; border-radius: var(--mxch-radius-md); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <div class="chatbliss-notice chatbliss-notice-info chatbliss-pinecone-notice" style="margin: 16px; border-radius: var(--chatbliss-radius-md); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                             <span><?php esc_html_e('Changes may take up to 60 seconds to process in Pinecone. Click "Refresh Entries" to see updates.', 'chatbliss'); ?></span>
                         </div>
-                        <button type="button" id="chatbliss-refresh-pinecone-entries" class="mxch-btn mxch-btn-secondary mxch-btn-sm">
+                        <button type="button" id="chatbliss-refresh-pinecone-entries" class="chatbliss-btn chatbliss-btn-secondary chatbliss-btn-sm">
                             <span class="dashicons dashicons-update"></span>
                             <?php esc_html_e('Refresh Entries', 'chatbliss'); ?>
                         </button>
@@ -914,20 +914,20 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                 <div class="chatbliss-table-wrapper" style="overflow-x: auto;">
                     <table class="chatbliss-records-table" id="chatbliss-records-table" style="width: 100%; border-collapse: collapse;">
                         <thead>
-                            <tr style="background: #f8fafc; border-bottom: 1px solid var(--mxch-card-border);">
+                            <tr style="background: #f8fafc; border-bottom: 1px solid var(--chatbliss-card-border);">
                                 <th style="padding: 12px 16px; width: 40px; text-align: center;">
                                     <input type="checkbox" id="chatbliss-select-all-entries" class="chatbliss-entry-checkbox-all" title="<?php esc_attr_e('Select All', 'chatbliss'); ?>">
                                 </th>
-                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--mxch-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('ID', 'chatbliss'); ?></th>
-                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--mxch-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Content', 'chatbliss'); ?></th>
-                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--mxch-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Source', 'chatbliss'); ?></th>
-                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--mxch-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Actions', 'chatbliss'); ?></th>
+                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--chatbliss-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('ID', 'chatbliss'); ?></th>
+                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--chatbliss-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Content', 'chatbliss'); ?></th>
+                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--chatbliss-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Source', 'chatbliss'); ?></th>
+                                <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--chatbliss-text-secondary); font-size: 12px; text-transform: uppercase;"><?php esc_html_e('Actions', 'chatbliss'); ?></th>
                             </tr>
                         </thead>
                         <tbody id="chatbliss-entries-tbody">
                             <?php if (empty($grouped_prompts)) : ?>
                                 <tr>
-                                    <td colspan="5" style="padding: 40px; text-align: center; color: var(--mxch-text-muted);">
+                                    <td colspan="5" style="padding: 40px; text-align: center; color: var(--chatbliss-text-muted);">
                                         <?php esc_html_e('No knowledge entries found. Use the Import Options to add content.', 'chatbliss'); ?>
                                     </td>
                                 </tr>
@@ -947,7 +947,7 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                             class="chatbliss-chunk-group-header"
                                             data-source="<?php echo esc_attr($data_source); ?>"
                                             data-group-id="<?php echo esc_attr($group_id); ?>"
-                                            style="border-bottom: 1px solid var(--mxch-card-border); <?php if ($data_source === 'pinecone') echo 'background: rgba(33, 150, 243, 0.02);'; ?>">
+                                            style="border-bottom: 1px solid var(--chatbliss-card-border); <?php if ($data_source === 'pinecone') echo 'background: rgba(33, 150, 243, 0.02);'; ?>">
                                             <td style="padding: 12px 16px; text-align: center;">
                                                 <input type="checkbox"
                                                        class="chatbliss-entry-checkbox"
@@ -981,18 +981,18 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                             </td>
                                             <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
                                                 <?php if (!empty($source_url) && strpos($source_url, 'chatbliss://') !== 0 && strpos($source_url, '_ungrouped_') !== 0) : ?>
-                                                    <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                                                    <a href="<?php echo esc_url($source_url); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                                         <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                                         <?php esc_html_e('View Source', 'chatbliss'); ?>
                                                     </a>
                                                 <?php else : ?>
-                                                    <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
+                                                    <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual Content', 'chatbliss'); ?></span>
                                                 <?php endif; ?>
                                             </td>
                                             <td class="chatbliss-actions-cell" style="padding: 12px 16px; white-space: nowrap;">
                                                 <?php if ($data_source !== 'pinecone') : ?>
                                                 <button type="button"
-                                                        class="mxch-btn mxch-btn-ghost mxch-btn-sm chatbliss-edit-entry-btn"
+                                                        class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-edit-entry-btn"
                                                         data-source-url="<?php echo esc_attr($source_url); ?>"
                                                         data-entry-id="<?php echo esc_attr($first_prompt->id); ?>"
                                                         data-data-source="<?php echo esc_attr($data_source); ?>"
@@ -1003,13 +1003,13 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                                 </button>
                                                 <?php endif; ?>
                                                 <button type="button"
-                                                        class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-group"
+                                                        class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-group"
                                                         data-source-url="<?php echo esc_attr($source_url); ?>"
                                                         data-chunk-count="<?php echo esc_attr($chunk_count); ?>"
                                                         data-data-source="<?php echo esc_attr($data_source); ?>"
                                                         data-bot-id="<?php echo esc_attr($current_bot_id); ?>"
                                                         data-nonce="<?php echo wp_create_nonce('chatbliss_delete_chunks_nonce'); ?>"
-                                                        style="color: var(--mxch-error);"
+                                                        style="color: var(--chatbliss-error);"
                                                         title="<?php esc_attr_e('Delete all chunks', 'chatbliss'); ?>">
                                                     <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                                                 </button>
@@ -1029,7 +1029,7 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                         <tr id="prompt-<?php echo esc_attr($prompt->id); ?>"
                                             class="chatbliss-chunk-row <?php echo esc_attr($group_id); ?>"
                                             data-source="<?php echo esc_attr($data_source); ?>"
-                                            style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--mxch-card-border);">
+                                            style="display: none; background: #f8f9fa; border-bottom: 1px solid var(--chatbliss-card-border);">
                                             <td style="padding: 12px 16px; text-align: center;">
                                                 <!-- Checkbox placeholder for chunk rows -->
                                             </td>
@@ -1039,7 +1039,7 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                             <td class="chatbliss-content-cell" style="padding: 12px 16px; font-size: 13px;">
                                                 <div class="chatbliss-accordion-wrapper">
                                                     <div class="chatbliss-content-preview">
-                                                        <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--mxch-text-secondary); font-size: 12px;">
+                                                        <span class="chatbliss-chunk-indicator" style="margin-right: 10px; color: var(--chatbliss-text-secondary); font-size: 12px;">
                                                             <?php printf(esc_html__('Chunk %d of %d', 'chatbliss'), $meta_chunk_index + 1, $meta_total_chunks); ?>
                                                         </span>
                                                         <span class="preview-text"><?php echo esc_html($content_preview); ?></span>
@@ -1065,10 +1065,10 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                                 </div>
                                             </td>
                                             <td class="chatbliss-url-cell" style="padding: 12px 16px; font-size: 13px;">
-                                                <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
+                                                <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Same as parent', 'chatbliss'); ?></span>
                                             </td>
                                             <td class="chatbliss-actions-cell" style="padding: 12px 16px;">
-                                                <span class="chatbliss-chunk-label" style="color: var(--mxch-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
+                                                <span class="chatbliss-chunk-label" style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Managed by group', 'chatbliss'); ?></span>
                                             </td>
                                         </tr>
                                         <?php endforeach; ?>
@@ -1083,7 +1083,7 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                     ?>
                                     <tr id="prompt-<?php echo esc_attr($prompt->id); ?>"
                                         data-source="<?php echo esc_attr($data_source); ?>"
-                                        style="border-bottom: 1px solid var(--mxch-card-border); <?php if ($data_source === 'pinecone') echo 'background: rgba(33, 150, 243, 0.02);'; ?>">
+                                        style="border-bottom: 1px solid var(--chatbliss-card-border); <?php if ($data_source === 'pinecone') echo 'background: rgba(33, 150, 243, 0.02);'; ?>">
                                         <td style="padding: 12px 16px; text-align: center;">
                                             <input type="checkbox"
                                                    class="chatbliss-entry-checkbox"
@@ -1131,18 +1131,18 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                                 $actual_source = $prompt->source_url ?? '';
                                             }
                                             if (!empty($actual_source) && strpos($actual_source, 'chatbliss://') !== 0) : ?>
-                                                <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--mxch-primary); text-decoration: none;">
+                                                <a href="<?php echo esc_url($actual_source); ?>" target="_blank" style="color: var(--chatbliss-primary); text-decoration: none;">
                                                     <span class="dashicons dashicons-external" style="font-size: 14px;"></span>
                                                     <?php esc_html_e('View', 'chatbliss'); ?>
                                                 </a>
                                             <?php else : ?>
-                                                <span style="color: var(--mxch-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
+                                                <span style="color: var(--chatbliss-text-muted);"><?php esc_html_e('Manual', 'chatbliss'); ?></span>
                                             <?php endif; ?>
                                         </td>
                                         <td style="padding: 12px 16px; white-space: nowrap;">
                                             <?php if ($data_source !== 'pinecone') : ?>
                                             <button type="button"
-                                                    class="mxch-btn mxch-btn-ghost mxch-btn-sm chatbliss-edit-entry-btn"
+                                                    class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm chatbliss-edit-entry-btn"
                                                     data-source-url="<?php echo esc_attr($prompt->source_url ?? ''); ?>"
                                                     data-entry-id="<?php echo esc_attr($prompt->id); ?>"
                                                     data-data-source="<?php echo esc_attr($data_source); ?>"
@@ -1153,11 +1153,11 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                                             </button>
                                             <?php endif; ?>
                                             <?php if ($data_source === 'pinecone') : ?>
-                                                <button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-ajax" data-vector-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_pinecone_prompt_nonce'); ?>" style="color: var(--mxch-error);">
+                                                <button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-ajax" data-vector-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_pinecone_prompt_nonce'); ?>" style="color: var(--chatbliss-error);">
                                                     <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                                                 </button>
                                             <?php else : ?>
-                                                <button type="button" class="mxch-btn mxch-btn-ghost mxch-btn-sm delete-button-wordpress" data-entry-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_wordpress_prompt_nonce'); ?>" style="color: var(--mxch-error);">
+                                                <button type="button" class="chatbliss-btn chatbliss-btn-ghost chatbliss-btn-sm delete-button-wordpress" data-entry-id="<?php echo esc_attr($prompt->id); ?>" data-bot-id="<?php echo esc_attr($current_bot_id); ?>" data-nonce="<?php echo wp_create_nonce('chatbliss_delete_wordpress_prompt_nonce'); ?>" style="color: var(--chatbliss-error);">
                                                     <span class="dashicons dashicons-trash" style="font-size: 14px;"></span>
                                                 </button>
                                             <?php endif; ?>
@@ -1171,7 +1171,7 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
                 </div>
 
                 <!-- Pagination wrapper - always present so JS can populate it after processing -->
-                <div id="chatbliss-kb-pagination" class="chatbliss-kb-pagination-wrapper" style="<?php echo $total_pages > 1 ? 'padding: 16px; border-top: 1px solid var(--mxch-card-border); text-align: center;' : ''; ?>" data-current-page="<?php echo esc_attr($current_page); ?>" data-total-pages="<?php echo esc_attr($total_pages); ?>" data-search="<?php echo esc_attr($search_query); ?>" data-content-type="<?php echo esc_attr($content_type_filter); ?>">
+                <div id="chatbliss-kb-pagination" class="chatbliss-kb-pagination-wrapper" style="<?php echo $total_pages > 1 ? 'padding: 16px; border-top: 1px solid var(--chatbliss-card-border); text-align: center;' : ''; ?>" data-current-page="<?php echo esc_attr($current_page); ?>" data-total-pages="<?php echo esc_attr($total_pages); ?>" data-search="<?php echo esc_attr($search_query); ?>" data-content-type="<?php echo esc_attr($content_type_filter); ?>">
                     <?php if ($total_pages > 1) : ?>
                     <div class="chatbliss-ajax-pagination" data-current-page="<?php echo esc_attr($current_page); ?>" data-total-pages="<?php echo esc_attr($total_pages); ?>">
                         <?php if ($current_page > 1) : ?>
@@ -1222,15 +1222,15 @@ function chatbliss_render_knowledge_base_section($admin_instance, $knowledge_man
  */
 function chatbliss_render_auto_sync_section($knowledge_manager) {
     ?>
-    <div id="auto-sync" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Auto-Sync Settings', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Automatically sync WordPress content to your knowledge base when published or updated.', 'chatbliss'); ?></p>
+    <div id="auto-sync" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Auto-Sync Settings', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Automatically sync WordPress content to your knowledge base when published or updated.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body chatbliss-autosave-section">
-                <div class="mxch-field">
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body chatbliss-autosave-section">
+                <div class="chatbliss-field">
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
                         <label class="chatbliss-toggle-switch">
                             <input type="checkbox" name="chatbliss_auto_sync_posts" class="chatbliss-autosave-field" value="1" data-nonce="<?php echo wp_create_nonce('chatbliss_prompts_setting_nonce'); ?>" <?php checked(get_option('chatbliss_auto_sync_posts', '0'), '1'); ?>>
@@ -1248,11 +1248,11 @@ function chatbliss_render_auto_sync_section($knowledge_manager) {
                 </div>
 
                 <div style="margin-top: 24px;">
-                    <button id="chatbliss-custom-post-types-toggle" class="mxch-btn mxch-btn-secondary">
+                    <button id="chatbliss-custom-post-types-toggle" class="chatbliss-btn chatbliss-btn-secondary">
                         <?php esc_html_e('Advanced Custom Post Sync Settings', 'chatbliss'); ?>
                         <span style="margin-left: 5px;">▼</span>
                     </button>
-                    <div id="chatbliss-custom-post-types-container" style="display: none; margin-top: 16px; padding: 16px; background: #f8fafc; border-radius: var(--mxch-radius-md);">
+                    <div id="chatbliss-custom-post-types-container" style="display: none; margin-top: 16px; padding: 16px; background: #f8fafc; border-radius: var(--chatbliss-radius-md);">
                         <h4 style="margin: 0 0 12px 0;"><?php esc_html_e('Sync Custom Post Types', 'chatbliss'); ?></h4>
                         <?php
                         $post_types = $knowledge_manager->chatbliss_get_public_post_types();
@@ -1273,7 +1273,7 @@ function chatbliss_render_auto_sync_section($knowledge_manager) {
                                 <?php
                             }
                         } else {
-                            echo '<p style="color: var(--mxch-text-muted);">' . esc_html__('No custom post types found.', 'chatbliss') . '</p>';
+                            echo '<p style="color: var(--chatbliss-text-muted);">' . esc_html__('No custom post types found.', 'chatbliss') . '</p>';
                         }
                         ?>
                     </div>
@@ -1292,20 +1292,20 @@ function chatbliss_render_chunking_section() {
     $chunking_enabled = $chunking_settings['chunking_enabled'];
     $chunk_size = $chunking_settings['chunk_size'];
     ?>
-    <div id="chunking" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Content Chunking', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Split large content into smaller segments for more accurate semantic search.', 'chatbliss'); ?></p>
+    <div id="chunking" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Content Chunking', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Split large content into smaller segments for more accurate semantic search.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body chatbliss-autosave-section">
-                <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body chatbliss-autosave-section">
+                <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span><?php esc_html_e('Chunking improves retrieval quality for long documents. All chunks are reassembled before sending to the AI. Only applies to new submissions.', 'chatbliss'); ?></span>
                 </div>
 
-                <div class="mxch-field">
+                <div class="chatbliss-field">
                     <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
                         <label class="chatbliss-toggle-switch">
                             <input type="checkbox" name="chatbliss_chunking_enabled" id="chatbliss_chunking_enabled" class="chatbliss-autosave-field" value="1" data-option-name="chatbliss_chunking_enabled" data-nonce="<?php echo wp_create_nonce('chatbliss_prompts_setting_nonce'); ?>" <?php checked($chunking_enabled, true); ?>>
@@ -1315,10 +1315,10 @@ function chatbliss_render_chunking_section() {
                     </div>
                 </div>
 
-                <div class="mxch-field">
-                    <label class="mxch-field-label" for="chatbliss_chunk_size"><?php esc_html_e('Chunk Size (characters)', 'chatbliss'); ?></label>
-                    <input type="number" name="chatbliss_chunk_size" id="chatbliss_chunk_size" class="mxch-input chatbliss-autosave-field" value="<?php echo esc_attr($chunk_size); ?>" min="1000" max="10000" step="500" data-option-name="chatbliss_chunk_size" data-nonce="<?php echo wp_create_nonce('chatbliss_prompts_setting_nonce'); ?>" style="max-width: 200px;">
-                    <p class="mxch-field-description"><?php esc_html_e('Recommended: 4000 characters (~1000 tokens). Range: 1000-10000. Larger chunks preserve more context.', 'chatbliss'); ?></p>
+                <div class="chatbliss-field">
+                    <label class="chatbliss-field-label" for="chatbliss_chunk_size"><?php esc_html_e('Chunk Size (characters)', 'chatbliss'); ?></label>
+                    <input type="number" name="chatbliss_chunk_size" id="chatbliss_chunk_size" class="chatbliss-input chatbliss-autosave-field" value="<?php echo esc_attr($chunk_size); ?>" min="1000" max="10000" step="500" data-option-name="chatbliss_chunk_size" data-nonce="<?php echo wp_create_nonce('chatbliss_prompts_setting_nonce'); ?>" style="max-width: 200px;">
+                    <p class="chatbliss-field-description"><?php esc_html_e('Recommended: 4000 characters (~1000 tokens). Range: 1000-10000. Larger chunks preserve more context.', 'chatbliss'); ?></p>
                 </div>
             </div>
         </div>
@@ -1340,34 +1340,34 @@ function chatbliss_render_role_restrictions_section($knowledge_manager) {
         'administrator' => __('Administrators Only', 'chatbliss')
     );
     ?>
-    <div id="role-restrictions" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Role-Based Content Restrictions', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Automatically restrict content access based on WordPress tags.', 'chatbliss'); ?></p>
+    <div id="role-restrictions" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Role-Based Content Restrictions', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Automatically restrict content access based on WordPress tags.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body">
-                <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body">
+                <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span><strong><?php esc_html_e('How it works:', 'chatbliss'); ?></strong> <?php esc_html_e('Add a tag below and select which role should have access. Content with that tag will be restricted to that role level.', 'chatbliss'); ?></span>
                 </div>
 
                 <h4 style="margin: 0 0 16px 0;"><?php esc_html_e('Add Tag-Role Mapping', 'chatbliss'); ?></h4>
                 <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 24px;">
-                    <div class="mxch-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
-                        <label class="mxch-field-label" for="chatbliss-tag-input"><?php esc_html_e('Tag Name', 'chatbliss'); ?></label>
-                        <input type="text" id="chatbliss-tag-input" class="mxch-input" placeholder="<?php esc_attr_e('e.g., premium, members-only', 'chatbliss'); ?>">
+                    <div class="chatbliss-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label class="chatbliss-field-label" for="chatbliss-tag-input"><?php esc_html_e('Tag Name', 'chatbliss'); ?></label>
+                        <input type="text" id="chatbliss-tag-input" class="chatbliss-input" placeholder="<?php esc_attr_e('e.g., premium, members-only', 'chatbliss'); ?>">
                     </div>
-                    <div class="mxch-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
-                        <label class="mxch-field-label" for="chatbliss-role-select"><?php esc_html_e('Required Role', 'chatbliss'); ?></label>
-                        <select id="chatbliss-role-select" class="mxch-select">
+                    <div class="chatbliss-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label class="chatbliss-field-label" for="chatbliss-role-select"><?php esc_html_e('Required Role', 'chatbliss'); ?></label>
+                        <select id="chatbliss-role-select" class="chatbliss-select">
                             <?php foreach ($role_options as $role_key => $role_label) : ?>
                                 <option value="<?php echo esc_attr($role_key); ?>"><?php echo esc_html($role_label); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <button type="button" id="chatbliss-add-tag-role" class="mxch-btn mxch-btn-primary">
+                    <button type="button" id="chatbliss-add-tag-role" class="chatbliss-btn chatbliss-btn-primary">
                         <span class="dashicons dashicons-plus-alt" style="font-size: 16px;"></span>
                         <?php esc_html_e('Add Mapping', 'chatbliss'); ?>
                     </button>
@@ -1375,27 +1375,27 @@ function chatbliss_render_role_restrictions_section($knowledge_manager) {
 
                 <h4 style="margin: 24px 0 16px 0;"><?php esc_html_e('Current Tag-Role Mappings', 'chatbliss'); ?></h4>
                 <div id="chatbliss-mappings-container">
-                    <div class="chatbliss-loading-mappings" style="text-align: center; padding: 20px; color: var(--mxch-text-muted);">
+                    <div class="chatbliss-loading-mappings" style="text-align: center; padding: 20px; color: var(--chatbliss-text-muted);">
                         <?php esc_html_e('Loading mappings...', 'chatbliss'); ?>
                     </div>
                 </div>
-                <div id="chatbliss-no-mappings" style="display: none; text-align: center; padding: 40px; color: var(--mxch-text-muted);">
+                <div id="chatbliss-no-mappings" style="display: none; text-align: center; padding: 40px; color: var(--chatbliss-text-muted);">
                     <span class="dashicons dashicons-tag" style="font-size: 48px; opacity: 0.3;"></span>
                     <p><?php esc_html_e('No tag-role mappings yet. Add your first mapping above.', 'chatbliss'); ?></p>
                 </div>
 
-                <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--mxch-card-border);">
+                <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--chatbliss-card-border);">
                     <h4 style="margin: 0 0 12px 0;"><?php esc_html_e('Bulk Update Existing Content', 'chatbliss'); ?></h4>
-                    <p class="mxch-field-description" style="margin-bottom: 16px;"><?php esc_html_e('Apply role restrictions to all existing content that has the mapped tags.', 'chatbliss'); ?></p>
-                    <button type="button" id="chatbliss-bulk-update-roles" class="mxch-btn mxch-btn-secondary">
+                    <p class="chatbliss-field-description" style="margin-bottom: 16px;"><?php esc_html_e('Apply role restrictions to all existing content that has the mapped tags.', 'chatbliss'); ?></p>
+                    <button type="button" id="chatbliss-bulk-update-roles" class="chatbliss-btn chatbliss-btn-secondary">
                         <span class="dashicons dashicons-update" style="font-size: 16px;"></span>
                         <?php esc_html_e('Update All Existing Content', 'chatbliss'); ?>
                     </button>
                     <div id="chatbliss-bulk-update-progress" style="display: none; margin-top: 15px;">
                         <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
-                            <div class="chatbliss-progress-fill" style="height: 100%; background: var(--mxch-primary); width: 0%; transition: width 0.3s;"></div>
+                            <div class="chatbliss-progress-fill" style="height: 100%; background: var(--chatbliss-primary); width: 0%; transition: width 0.3s;"></div>
                         </div>
-                        <p class="chatbliss-progress-text" style="margin-top: 10px; color: var(--mxch-text-secondary);"><?php esc_html_e('Processing...', 'chatbliss'); ?></p>
+                        <p class="chatbliss-progress-text" style="margin-top: 10px; color: var(--chatbliss-text-secondary);"><?php esc_html_e('Processing...', 'chatbliss'); ?></p>
                     </div>
                     <div id="chatbliss-bulk-update-result" style="display: none; margin-top: 15px;"></div>
                 </div>
@@ -1414,39 +1414,39 @@ function chatbliss_render_acf_fields_section($knowledge_manager) {
         $excluded_fields = array();
     }
     ?>
-    <div id="acf-fields" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('ACF Field Settings', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Control which Advanced Custom Fields are included in knowledge base embeddings.', 'chatbliss'); ?></p>
+    <div id="acf-fields" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('ACF Field Settings', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Control which Advanced Custom Fields are included in knowledge base embeddings.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body chatbliss-autosave-section">
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body chatbliss-autosave-section">
                 <?php if (!function_exists('acf_get_field_groups')): ?>
-                    <div class="mxch-notice mxch-notice-info">
-                        <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <div class="chatbliss-notice chatbliss-notice-info">
+                        <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                         <span><?php esc_html_e('Advanced Custom Fields (ACF) plugin is not detected. Install and activate ACF to use this feature.', 'chatbliss'); ?></span>
                     </div>
                 <?php else:
                     $all_acf_fields = $knowledge_manager->chatbliss_get_all_acf_fields();
 
                     if (empty($all_acf_fields)): ?>
-                        <div class="mxch-notice mxch-notice-info">
-                            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <div class="chatbliss-notice chatbliss-notice-info">
+                            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                             <span><?php esc_html_e('No ACF field groups found. Create field groups in ACF to control which fields are included in embeddings.', 'chatbliss'); ?></span>
                         </div>
                     <?php else: ?>
-                        <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                            <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                            <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                             <span><?php esc_html_e('Toggle fields ON to include them in knowledge base embeddings. Toggle OFF to exclude sensitive or irrelevant fields.', 'chatbliss'); ?></span>
                         </div>
 
                         <?php foreach ($all_acf_fields as $group_title => $fields): ?>
                             <div class="chatbliss-acf-field-group" style="margin-bottom: 24px;">
-                                <h4 style="margin: 0 0 12px 0; color: var(--mxch-text-primary); font-weight: 600;">
+                                <h4 style="margin: 0 0 12px 0; color: var(--chatbliss-text-primary); font-weight: 600;">
                                     <?php echo esc_html($group_title); ?>
                                 </h4>
-                                <div style="background: #f8fafc; border-radius: var(--mxch-radius-md); padding: 16px;">
+                                <div style="background: #f8fafc; border-radius: var(--chatbliss-radius-md); padding: 16px;">
                                     <?php foreach ($fields as $field):
                                         $field_name = $field['name'];
                                         $is_enabled = !in_array($field_name, $excluded_fields);
@@ -1454,8 +1454,8 @@ function chatbliss_render_acf_fields_section($knowledge_manager) {
                                         <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0;">
                                             <div>
                                                 <span style="font-weight: 500;"><?php echo esc_html($field['label']); ?></span>
-                                                <span style="color: var(--mxch-text-muted); font-size: 12px; margin-left: 8px;">(<?php echo esc_html($field_name); ?>)</span>
-                                                <span style="color: var(--mxch-text-muted); font-size: 11px; margin-left: 8px; background: #e2e8f0; padding: 2px 6px; border-radius: 4px;"><?php echo esc_html($field['type']); ?></span>
+                                                <span style="color: var(--chatbliss-text-muted); font-size: 12px; margin-left: 8px;">(<?php echo esc_html($field_name); ?>)</span>
+                                                <span style="color: var(--chatbliss-text-muted); font-size: 11px; margin-left: 8px; background: #e2e8f0; padding: 2px 6px; border-radius: 4px;"><?php echo esc_html($field['type']); ?></span>
                                             </div>
                                             <label class="chatbliss-toggle-switch">
                                                 <input type="checkbox"
@@ -1485,40 +1485,40 @@ function chatbliss_render_acf_fields_section($knowledge_manager) {
 function chatbliss_render_custom_meta_section() {
     $whitelist = get_option('chatbliss_custom_meta_whitelist', '');
     ?>
-    <div id="custom-meta" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Custom Post Meta', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Include custom post meta fields (non-ACF) in knowledge base embeddings.', 'chatbliss'); ?></p>
+    <div id="custom-meta" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Custom Post Meta', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Include custom post meta fields (non-ACF) in knowledge base embeddings.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body chatbliss-autosave-section">
-                <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body chatbliss-autosave-section">
+                <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span><?php esc_html_e('Enter post meta keys to include in embeddings. This is useful for OptionTree fields, theme meta boxes, or any custom post meta that is not managed by ACF.', 'chatbliss'); ?></span>
                 </div>
 
-                <div class="mxch-field">
-                    <label class="mxch-field-label" for="chatbliss_custom_meta_whitelist">
+                <div class="chatbliss-field">
+                    <label class="chatbliss-field-label" for="chatbliss_custom_meta_whitelist">
                         <?php esc_html_e('Meta Key Whitelist', 'chatbliss'); ?>
                     </label>
                     <textarea
                         name="chatbliss_custom_meta_whitelist"
                         id="chatbliss_custom_meta_whitelist"
-                        class="mxch-textarea chatbliss-autosave-field"
+                        class="chatbliss-textarea chatbliss-autosave-field"
                         rows="6"
                         placeholder="speaker_profession&#10;speaker_company&#10;event_location&#10;_custom_field_key"
                         data-nonce="<?php echo wp_create_nonce('chatbliss_prompts_setting_nonce'); ?>"
                         style="font-family: monospace;"
                     ><?php echo esc_textarea($whitelist); ?></textarea>
-                    <p class="mxch-field-description">
+                    <p class="chatbliss-field-description">
                         <?php esc_html_e('Enter one meta key per line. These fields will be appended to the content during embedding. Only string values are included.', 'chatbliss'); ?>
                     </p>
                 </div>
 
-                <div style="margin-top: 20px; padding: 16px; background: #f8fafc; border-radius: var(--mxch-radius-md);">
+                <div style="margin-top: 20px; padding: 16px; background: #f8fafc; border-radius: var(--chatbliss-radius-md);">
                     <h4 style="margin: 0 0 12px 0; font-size: 14px;"><?php esc_html_e('How to find meta keys:', 'chatbliss'); ?></h4>
-                    <ul style="margin: 0; padding-left: 20px; color: var(--mxch-text-secondary); font-size: 13px;">
+                    <ul style="margin: 0; padding-left: 20px; color: var(--chatbliss-text-secondary); font-size: 13px;">
                         <li><?php esc_html_e('Check your theme documentation for meta key names', 'chatbliss'); ?></li>
                         <li><?php esc_html_e('Look in the wp_postmeta database table', 'chatbliss'); ?></li>
                         <li><?php esc_html_e('Use a plugin like "Show Post Meta" to view meta keys on any post', 'chatbliss'); ?></li>
@@ -1538,23 +1538,23 @@ function chatbliss_render_pinecone_section() {
     $pinecone_options = get_option('chatbliss_pinecone_addon_options', array());
     $use_pinecone = $pinecone_options['chatbliss_use_pinecone'] ?? '0';
     ?>
-    <div id="pinecone" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('Pinecone Vector Database', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Configure Pinecone for enhanced search performance with larger knowledge bases.', 'chatbliss'); ?></p>
+    <div id="pinecone" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('Pinecone Vector Database', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Configure Pinecone for enhanced search performance with larger knowledge bases.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body">
-                <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body">
+                <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span><strong><?php esc_html_e('Pinecone is optional.', 'chatbliss'); ?></strong> <?php esc_html_e('ChatBliss works without it. When enabled, content is stored in Pinecone for faster similarity searches.', 'chatbliss'); ?></span>
                 </div>
 
                 <form method="post" action="options.php">
                     <?php settings_fields('chatbliss_pinecone_addon_options'); ?>
 
-                    <div class="mxch-field">
+                    <div class="chatbliss-field">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
                             <label class="chatbliss-toggle-switch">
                                 <input type="checkbox" name="chatbliss_pinecone_addon_options[chatbliss_use_pinecone]" value="1" <?php checked($use_pinecone, '1'); ?>>
@@ -1566,47 +1566,47 @@ function chatbliss_render_pinecone_section() {
 
                     <div class="chatbliss-pinecone-settings" <?php echo $use_pinecone ? '' : 'style="display: none;"'; ?>>
                         <?php if ($use_pinecone) : ?>
-                            <div class="mxch-notice mxch-notice-success" style="margin-bottom: 20px;">
-                                <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <div class="chatbliss-notice chatbliss-notice-success" style="margin-bottom: 20px;">
+                                <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                 <span><?php esc_html_e('Pinecone is enabled. All new knowledge base content will be stored in Pinecone.', 'chatbliss'); ?></span>
                             </div>
                         <?php endif; ?>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_pinecone_api_key">
-                                <?php esc_html_e('Pinecone API Key', 'chatbliss'); ?> <span class="mxch-field-label-required">*</span>
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_pinecone_api_key">
+                                <?php esc_html_e('Pinecone API Key', 'chatbliss'); ?> <span class="chatbliss-field-label-required">*</span>
                             </label>
-                            <input type="password" id="chatbliss_pinecone_api_key" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_api_key]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_api_key'] ?? ''); ?>" class="mxch-input" placeholder="pcsk_...">
-                            <p class="mxch-field-description">
+                            <input type="password" id="chatbliss_pinecone_api_key" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_api_key]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_api_key'] ?? ''); ?>" class="chatbliss-input" placeholder="pcsk_...">
+                            <p class="chatbliss-field-description">
                                 <?php esc_html_e('Found in your Pinecone dashboard under API Keys.', 'chatbliss'); ?>
                                 <a href="https://app.pinecone.io/" target="_blank"><?php esc_html_e('Open Pinecone Dashboard', 'chatbliss'); ?></a>
                             </p>
                         </div>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_pinecone_environment"><?php esc_html_e('Region', 'chatbliss'); ?></label>
-                            <input type="text" id="chatbliss_pinecone_environment" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_environment]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_environment'] ?? ''); ?>" class="mxch-input" placeholder="e.g., gcp-starter">
-                            <p class="mxch-field-description"><?php esc_html_e('Your Pinecone environment/region (e.g., gcp-starter, us-west1-gcp)', 'chatbliss'); ?></p>
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_pinecone_environment"><?php esc_html_e('Region', 'chatbliss'); ?></label>
+                            <input type="text" id="chatbliss_pinecone_environment" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_environment]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_environment'] ?? ''); ?>" class="chatbliss-input" placeholder="e.g., gcp-starter">
+                            <p class="chatbliss-field-description"><?php esc_html_e('Your Pinecone environment/region (e.g., gcp-starter, us-west1-gcp)', 'chatbliss'); ?></p>
                         </div>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_pinecone_index">
-                                <?php esc_html_e('Index Name', 'chatbliss'); ?> <span class="mxch-field-label-required">*</span>
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_pinecone_index">
+                                <?php esc_html_e('Index Name', 'chatbliss'); ?> <span class="chatbliss-field-label-required">*</span>
                             </label>
-                            <input type="text" id="chatbliss_pinecone_index" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_index]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_index'] ?? ''); ?>" class="mxch-input" placeholder="e.g., my-wordpress-vectors">
-                            <p class="mxch-field-description"><?php esc_html_e('The name of your Pinecone index. Must be created in your Pinecone dashboard first.', 'chatbliss'); ?></p>
+                            <input type="text" id="chatbliss_pinecone_index" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_index]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_index'] ?? ''); ?>" class="chatbliss-input" placeholder="e.g., my-wordpress-vectors">
+                            <p class="chatbliss-field-description"><?php esc_html_e('The name of your Pinecone index. Must be created in your Pinecone dashboard first.', 'chatbliss'); ?></p>
                         </div>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_pinecone_host">
-                                <?php esc_html_e('Pinecone Host', 'chatbliss'); ?> <span class="mxch-field-label-required">*</span>
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_pinecone_host">
+                                <?php esc_html_e('Pinecone Host', 'chatbliss'); ?> <span class="chatbliss-field-label-required">*</span>
                             </label>
-                            <input type="text" id="chatbliss_pinecone_host" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_host]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_host'] ?? ''); ?>" class="mxch-input" placeholder="e.g., my-index-xyz123.svc.pinecone.io">
-                            <p class="mxch-field-description"><?php esc_html_e('The hostname from your Pinecone index URL (exclude https://). Found in index details.', 'chatbliss'); ?></p>
+                            <input type="text" id="chatbliss_pinecone_host" name="chatbliss_pinecone_addon_options[chatbliss_pinecone_host]" value="<?php echo esc_attr($pinecone_options['chatbliss_pinecone_host'] ?? ''); ?>" class="chatbliss-input" placeholder="e.g., my-index-xyz123.svc.pinecone.io">
+                            <p class="chatbliss-field-description"><?php esc_html_e('The hostname from your Pinecone index URL (exclude https://). Found in index details.', 'chatbliss'); ?></p>
                         </div>
                     </div>
 
-                    <?php submit_button(__('Save Pinecone Settings', 'chatbliss'), 'primary', 'submit', true, array('class' => 'mxch-btn mxch-btn-primary')); ?>
+                    <?php submit_button(__('Save Pinecone Settings', 'chatbliss'), 'primary', 'submit', true, array('class' => 'chatbliss-btn chatbliss-btn-primary')); ?>
                 </form>
             </div>
         </div>
@@ -1628,22 +1628,22 @@ function chatbliss_render_openai_vectorstore_section() {
     $current_model = $chatbliss_options['model'] ?? 'gpt-5.1-chat-latest';
     $is_openai_model = preg_match('/^(gpt-|o1-|o3-)/', $current_model);
     ?>
-    <div id="openai-vectorstore" class="mxch-section">
-        <div class="mxch-content-header">
-            <h1 class="mxch-content-title"><?php esc_html_e('OpenAI Vector Store', 'chatbliss'); ?></h1>
-            <p class="mxch-content-subtitle"><?php esc_html_e('Use OpenAI\'s hosted vector database for knowledge retrieval. Your documents are stored and searched directly on OpenAI\'s platform.', 'chatbliss'); ?></p>
+    <div id="openai-vectorstore" class="chatbliss-section">
+        <div class="chatbliss-content-header">
+            <h1 class="chatbliss-content-title"><?php esc_html_e('OpenAI Vector Store', 'chatbliss'); ?></h1>
+            <p class="chatbliss-content-subtitle"><?php esc_html_e('Use OpenAI\'s hosted vector database for knowledge retrieval. Your documents are stored and searched directly on OpenAI\'s platform.', 'chatbliss'); ?></p>
         </div>
 
-        <div class="mxch-card">
-            <div class="mxch-card-body">
-                <div class="mxch-notice mxch-notice-info" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div class="chatbliss-card">
+            <div class="chatbliss-card-body">
+                <div class="chatbliss-notice chatbliss-notice-info" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span><strong><?php esc_html_e('Requires OpenAI Chat Model.', 'chatbliss'); ?></strong> <?php esc_html_e('Vector Store search only works with OpenAI models (gpt-5.1-chat-latest, gpt-5-mini, etc.). Create Vector Stores in your OpenAI Dashboard.', 'chatbliss'); ?></span>
                 </div>
 
                 <?php if (!$is_openai_model && $use_vectorstore === '1'): ?>
-                <div class="mxch-notice mxch-notice-warning" style="margin-bottom: 20px;">
-                    <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div class="chatbliss-notice chatbliss-notice-warning" style="margin-bottom: 20px;">
+                    <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                     <span><strong><?php esc_html_e('Model Incompatible:', 'chatbliss'); ?></strong> <?php printf(esc_html__('Your current chat model (%s) is not an OpenAI model. Vector Store search will not work until you switch to an OpenAI model.', 'chatbliss'), esc_html($current_model)); ?></span>
                 </div>
                 <?php endif; ?>
@@ -1651,7 +1651,7 @@ function chatbliss_render_openai_vectorstore_section() {
                 <form method="post" action="options.php" id="chatbliss-vectorstore-form">
                     <?php settings_fields('chatbliss_openai_vectorstore_options'); ?>
 
-                    <div class="mxch-field">
+                    <div class="chatbliss-field">
                         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
                             <label class="chatbliss-toggle-switch">
                                 <input type="checkbox" name="chatbliss_openai_vectorstore_options[chatbliss_use_openai_vectorstore]" value="1" <?php checked($use_vectorstore, '1'); ?> id="chatbliss_use_openai_vectorstore">
@@ -1663,37 +1663,37 @@ function chatbliss_render_openai_vectorstore_section() {
 
                     <div class="chatbliss-vectorstore-settings" <?php echo $use_vectorstore === '1' ? '' : 'style="display: none;"'; ?>>
                         <?php if ($use_vectorstore === '1'): ?>
-                            <div class="mxch-notice mxch-notice-success" style="margin-bottom: 20px;">
-                                <svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <div class="chatbliss-notice chatbliss-notice-success" style="margin-bottom: 20px;">
+                                <svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                 <span><?php esc_html_e('OpenAI Vector Store is enabled. Queries will search your Vector Store for relevant content.', 'chatbliss'); ?></span>
                             </div>
                         <?php endif; ?>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_vectorstore_ids">
-                                <?php esc_html_e('Vector Store ID(s)', 'chatbliss'); ?> <span class="mxch-field-label-required">*</span>
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_vectorstore_ids">
+                                <?php esc_html_e('Vector Store ID(s)', 'chatbliss'); ?> <span class="chatbliss-field-label-required">*</span>
                             </label>
-                            <input type="text" id="chatbliss_vectorstore_ids" name="chatbliss_openai_vectorstore_options[chatbliss_vectorstore_ids]" value="<?php echo esc_attr($vectorstore_ids); ?>" class="mxch-input" placeholder="vs_abc123xyz">
-                            <p class="mxch-field-description">
+                            <input type="text" id="chatbliss_vectorstore_ids" name="chatbliss_openai_vectorstore_options[chatbliss_vectorstore_ids]" value="<?php echo esc_attr($vectorstore_ids); ?>" class="chatbliss-input" placeholder="vs_abc123xyz">
+                            <p class="chatbliss-field-description">
                                 <?php esc_html_e('Enter your Vector Store ID from the OpenAI Dashboard. For multiple stores, separate with commas.', 'chatbliss'); ?>
                                 <a href="https://platform.openai.com/storage/vector_stores" target="_blank"><?php esc_html_e('Open OpenAI Vector Store Dashboard', 'chatbliss'); ?></a>
                             </p>
                         </div>
 
-                        <div class="mxch-field">
-                            <label class="mxch-field-label" for="chatbliss_vectorstore_max_results">
+                        <div class="chatbliss-field">
+                            <label class="chatbliss-field-label" for="chatbliss_vectorstore_max_results">
                                 <?php esc_html_e('Max Results', 'chatbliss'); ?>
                             </label>
-                            <select id="chatbliss_vectorstore_max_results" name="chatbliss_openai_vectorstore_options[chatbliss_vectorstore_max_results]" class="mxch-input" style="width: auto;">
+                            <select id="chatbliss_vectorstore_max_results" name="chatbliss_openai_vectorstore_options[chatbliss_vectorstore_max_results]" class="chatbliss-input" style="width: auto;">
                                 <?php for ($i = 1; $i <= 10; $i++): ?>
                                     <option value="<?php echo $i; ?>" <?php selected($max_results, $i); ?>><?php echo $i; ?></option>
                                 <?php endfor; ?>
                             </select>
-                            <p class="mxch-field-description"><?php esc_html_e('Maximum number of content chunks to retrieve from the Vector Store.', 'chatbliss'); ?></p>
+                            <p class="chatbliss-field-description"><?php esc_html_e('Maximum number of content chunks to retrieve from the Vector Store.', 'chatbliss'); ?></p>
                         </div>
                     </div>
 
-                    <?php submit_button(__('Save Vector Store Settings', 'chatbliss'), 'primary', 'submit', true, array('class' => 'mxch-btn mxch-btn-primary')); ?>
+                    <?php submit_button(__('Save Vector Store Settings', 'chatbliss'), 'primary', 'submit', true, array('class' => 'chatbliss-btn chatbliss-btn-primary')); ?>
                 </form>
             </div>
         </div>
@@ -1752,7 +1752,7 @@ function chatbliss_render_content_selector_modal() {
                         <?php esc_html_e('Select All on Page', 'chatbliss'); ?>
                     </label>
                     <span class="chatbliss-kb-selection-count">0 <?php esc_html_e('selected', 'chatbliss'); ?></span>
-                    <span class="chatbliss-kb-selection-hint" style="margin-left: auto; font-size: 12px; color: var(--mxch-text-muted);">
+                    <span class="chatbliss-kb-selection-hint" style="margin-left: auto; font-size: 12px; color: var(--chatbliss-text-muted);">
                         <span class="dashicons dashicons-info-outline" style="font-size: 14px; vertical-align: middle;"></span>
                         <?php esc_html_e('Selections persist across pages', 'chatbliss'); ?>
                     </span>
@@ -1803,10 +1803,10 @@ function chatbliss_render_edit_entry_modal() {
             <div class="chatbliss-kb-edit-footer">
                 <div class="chatbliss-kb-edit-notice" id="chatbliss-kb-edit-notice"></div>
                 <div class="chatbliss-kb-edit-actions">
-                    <button type="button" id="chatbliss-kb-edit-cancel" class="mxch-btn mxch-btn-ghost">
+                    <button type="button" id="chatbliss-kb-edit-cancel" class="chatbliss-btn chatbliss-btn-ghost">
                         <?php esc_html_e('Cancel', 'chatbliss'); ?>
                     </button>
-                    <button type="button" id="chatbliss-kb-edit-save" class="mxch-btn mxch-btn-primary">
+                    <button type="button" id="chatbliss-kb-edit-save" class="chatbliss-btn chatbliss-btn-primary">
                         <span class="chatbliss-kb-edit-save-text"><?php esc_html_e('Save & Re-embed', 'chatbliss'); ?></span>
                         <span class="chatbliss-kb-edit-save-spinner" style="display:none;">
                             <span class="chatbliss-kb-spinner is-active" style="margin: 0;"></span>
@@ -1839,8 +1839,8 @@ function chatbliss_render_knowledge_page_scripts() {
         });
 
         function initKnowledgeNavigation() {
-            const navLinks = document.querySelectorAll('.mxch-nav-link[data-target], .mxch-mobile-nav-link[data-target]');
-            const sections = document.querySelectorAll('.mxch-section');
+            const navLinks = document.querySelectorAll('.chatbliss-nav-link[data-target], .chatbliss-mobile-nav-link[data-target]');
+            const sections = document.querySelectorAll('.chatbliss-section');
 
             function showSection(targetId) {
                 // Hide all sections
@@ -1864,8 +1864,8 @@ function chatbliss_render_knowledge_page_scripts() {
                     const targetId = this.dataset.target;
                     showSection(targetId);
                     // Close mobile menu if open
-                    const mobileMenu = document.querySelector('.mxch-mobile-menu');
-                    const overlay = document.querySelector('.mxch-mobile-overlay');
+                    const mobileMenu = document.querySelector('.chatbliss-mobile-menu');
+                    const overlay = document.querySelector('.chatbliss-mobile-overlay');
                     if (mobileMenu) mobileMenu.classList.remove('open');
                     if (overlay) overlay.classList.remove('open');
                 });
@@ -1879,10 +1879,10 @@ function chatbliss_render_knowledge_page_scripts() {
         }
 
         function initMobileMenu() {
-            const menuBtn = document.querySelector('.mxch-mobile-menu-btn');
-            const closeBtn = document.querySelector('.mxch-mobile-menu-close');
-            const overlay = document.querySelector('.mxch-mobile-overlay');
-            const menu = document.querySelector('.mxch-mobile-menu');
+            const menuBtn = document.querySelector('.chatbliss-mobile-menu-btn');
+            const closeBtn = document.querySelector('.chatbliss-mobile-menu-close');
+            const overlay = document.querySelector('.chatbliss-mobile-overlay');
+            const menu = document.querySelector('.chatbliss-mobile-menu');
 
             if (menuBtn && menu) {
                 menuBtn.addEventListener('click', function() {

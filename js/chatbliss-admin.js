@@ -3576,7 +3576,7 @@ jQuery(document).ready(function($) {
         $resetConfirmBtn.prop('disabled', true);
     });
 
-    $('#chatbliss-reset-modal-close, #chatbliss-reset-cancel, .mxch-modal-backdrop').on('click', function() {
+    $('#chatbliss-reset-modal-close, #chatbliss-reset-cancel, .chatbliss-modal-backdrop').on('click', function() {
         $resetModal.fadeOut(200);
     });
 

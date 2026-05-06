@@ -323,7 +323,7 @@ function displayNoResults(processedStatus) {
         let $clearAllLink = $('.chatbliss-kb-clear-all-selections');
         if (selectedCount > 0) {
             if ($clearAllLink.length === 0) {
-                $clearAllLink = $('<a href="#" class="chatbliss-kb-clear-all-selections" style="margin-left: 10px; font-size: 12px; color: var(--mxch-error, #dc2626);">Clear all</a>');
+                $clearAllLink = $('<a href="#" class="chatbliss-kb-clear-all-selections" style="margin-left: 10px; font-size: 12px; color: var(--chatbliss-error, #dc2626);">Clear all</a>');
                 $selectionCount.after($clearAllLink);
                 $clearAllLink.on('click', function(e) {
                     e.preventDefault();
@@ -460,7 +460,7 @@ $processButton.on('click', function() {
         '<p class="chatbliss-kb-processing-status">Processing 1 of ' + totalToProcess + '...</p>' +
         '<div class="chatbliss-kb-progress-bar"><div class="chatbliss-kb-progress-fill" style="width: 0%"></div></div>' +
         '<p class="chatbliss-kb-current-item"></p>' +
-        '<button type="button" class="chatbliss-kb-stop-processing mxch-btn mxch-btn-secondary" style="margin-top: 15px;">' +
+        '<button type="button" class="chatbliss-kb-stop-processing chatbliss-btn chatbliss-btn-secondary" style="margin-top: 15px;">' +
         '<span class="dashicons dashicons-controls-pause" style="margin-right: 5px;"></span>Stop Processing</button>' +
         '</div>' +
         '</div>');
@@ -663,8 +663,8 @@ $processButton.on('click', function() {
 // Navigation functionality for Knowledge Base page
 jQuery(document).ready(function($) {
 
-    // Hook into the new navigation system using .mxch-nav-link
-    $(document).on('click', '.mxch-nav-link[data-target], .mxch-mobile-nav-link[data-target]', function() {
+    // Hook into the new navigation system using .chatbliss-nav-link
+    $(document).on('click', '.chatbliss-nav-link[data-target], .chatbliss-mobile-nav-link[data-target]', function() {
         var target = $(this).data('target');
 
         // Initialize Pinecone functionality when Pinecone section is activated
@@ -690,7 +690,7 @@ jQuery(document).ready(function($) {
             sessionStorage.removeItem('chatbliss_pinecone_changed');
 
             // Show refresh notice
-            var $knowledgeCard = $('#import .mxch-card').eq(1);
+            var $knowledgeCard = $('#import .chatbliss-card').eq(1);
             if ($knowledgeCard.length > 0 && $knowledgeCard.find('.notice-warning').length === 0) {
                 var refreshNotice = $('<div class="notice notice-warning" style="margin: 15px 0; padding: 10px 15px;">' +
                     '<p style="margin: 0;">' +
@@ -728,16 +728,16 @@ var initPineconeFeatures, initVectorStoreFeatures;
     // Helper function to update sidebar badge when integration is toggled
     function updateSidebarBadge(section, isActive) {
         // Find the nav item for this section (both desktop and mobile)
-        var $desktopNavItem = $('.mxch-nav-item[data-section="' + section + '"] .mxch-nav-link');
-        var $mobileNavItem = $('.mxch-mobile-nav-link[data-target="' + section + '"]');
+        var $desktopNavItem = $('.chatbliss-nav-item[data-section="' + section + '"] .chatbliss-nav-link');
+        var $mobileNavItem = $('.chatbliss-mobile-nav-link[data-target="' + section + '"]');
 
         // Remove existing badge if any
-        $desktopNavItem.find('.mxch-active-badge').remove();
-        $mobileNavItem.find('.mxch-active-badge').remove();
+        $desktopNavItem.find('.chatbliss-active-badge').remove();
+        $mobileNavItem.find('.chatbliss-active-badge').remove();
 
         // Add badge if active
         if (isActive) {
-            var badgeHtml = '<span class="mxch-nav-link-badge mxch-active-badge">Active</span>';
+            var badgeHtml = '<span class="chatbliss-nav-link-badge chatbliss-active-badge">Active</span>';
             $desktopNavItem.append(badgeHtml);
             $mobileNavItem.append(badgeHtml);
         }
@@ -763,9 +763,9 @@ var initPineconeFeatures, initVectorStoreFeatures;
         // Ensure the success notice exists in the settings div (add if not present)
         // Check for both the JS-added class and any existing PHP-rendered success notice
         var settingsDiv = $('.chatbliss-pinecone-settings');
-        if (settingsDiv.length > 0 && settingsDiv.find('.mxch-notice-success').length === 0) {
-            var successNotice = $('<div class="mxch-notice mxch-notice-success chatbliss-pinecone-enabled-notice" style="margin-bottom: 20px; display: none;">' +
-                '<svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+        if (settingsDiv.length > 0 && settingsDiv.find('.chatbliss-notice-success').length === 0) {
+            var successNotice = $('<div class="chatbliss-notice chatbliss-notice-success chatbliss-pinecone-enabled-notice" style="margin-bottom: 20px; display: none;">' +
+                '<svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
                 '<span>Pinecone is enabled. All new knowledge base content will be stored in Pinecone.</span>' +
                 '</div>');
             settingsDiv.prepend(successNotice);
@@ -776,7 +776,7 @@ var initPineconeFeatures, initVectorStoreFeatures;
             var $checkbox = $(this);
             var isChecked = $checkbox.is(':checked');
             var settingsDiv = $('.chatbliss-pinecone-settings');
-            var enabledNotice = settingsDiv.find('.chatbliss-pinecone-enabled-notice, .mxch-notice-success');
+            var enabledNotice = settingsDiv.find('.chatbliss-pinecone-enabled-notice, .chatbliss-notice-success');
 
             // Update the UI immediately
             if (isChecked) {
@@ -795,7 +795,7 @@ var initPineconeFeatures, initVectorStoreFeatures;
         var currentToggle = $('input[name="chatbliss_pinecone_addon_options[chatbliss_use_pinecone]"]');
         if (currentToggle.length > 0) {
             var settingsDiv = $('.chatbliss-pinecone-settings');
-            var enabledNotice = settingsDiv.find('.chatbliss-pinecone-enabled-notice, .mxch-notice-success');
+            var enabledNotice = settingsDiv.find('.chatbliss-pinecone-enabled-notice, .chatbliss-notice-success');
             if (currentToggle.is(':checked')) {
                 settingsDiv.show();
                 enabledNotice.show();
@@ -920,9 +920,9 @@ var initPineconeFeatures, initVectorStoreFeatures;
         // Ensure the success notice exists in the settings div (add if not present)
         // Check for both the JS-added class and any existing PHP-rendered success notice
         var settingsDiv = $('.chatbliss-vectorstore-settings');
-        if (settingsDiv.length > 0 && settingsDiv.find('.mxch-notice-success').length === 0) {
-            var successNotice = $('<div class="mxch-notice mxch-notice-success chatbliss-vectorstore-enabled-notice" style="margin-bottom: 20px; display: none;">' +
-                '<svg class="mxch-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+        if (settingsDiv.length > 0 && settingsDiv.find('.chatbliss-notice-success').length === 0) {
+            var successNotice = $('<div class="chatbliss-notice chatbliss-notice-success chatbliss-vectorstore-enabled-notice" style="margin-bottom: 20px; display: none;">' +
+                '<svg class="chatbliss-notice-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
                 '<span>OpenAI Vector Store is enabled. Queries will search your Vector Store for relevant content.</span>' +
                 '</div>');
             settingsDiv.prepend(successNotice);
@@ -933,7 +933,7 @@ var initPineconeFeatures, initVectorStoreFeatures;
             var $checkbox = $(this);
             var isChecked = $checkbox.is(':checked');
             var settingsDiv = $('.chatbliss-vectorstore-settings');
-            var enabledNotice = settingsDiv.find('.chatbliss-vectorstore-enabled-notice, .mxch-notice-success');
+            var enabledNotice = settingsDiv.find('.chatbliss-vectorstore-enabled-notice, .chatbliss-notice-success');
 
             // Update the UI immediately
             if (isChecked) {
@@ -952,7 +952,7 @@ var initPineconeFeatures, initVectorStoreFeatures;
         var currentToggle = $('input[name="chatbliss_openai_vectorstore_options[chatbliss_use_openai_vectorstore]"]');
         if (currentToggle.length > 0) {
             var settingsDiv = $('.chatbliss-vectorstore-settings');
-            var enabledNotice = settingsDiv.find('.chatbliss-vectorstore-enabled-notice, .mxch-notice-success');
+            var enabledNotice = settingsDiv.find('.chatbliss-vectorstore-enabled-notice, .chatbliss-notice-success');
             if (currentToggle.is(':checked')) {
                 settingsDiv.show();
                 enabledNotice.show();

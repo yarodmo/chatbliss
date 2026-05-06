@@ -8,67 +8,67 @@
    ========================================================================== */
 :root {
     /* Brand Colors */
-    --mxch-primary: #7873f5;
-    --mxch-primary-hover: #6863e5;
-    --mxch-primary-light: rgba(120, 115, 245, 0.1);
-    --mxch-primary-lighter: rgba(120, 115, 245, 0.05);
+    --chatbliss-primary: #7873f5;
+    --chatbliss-primary-hover: #6863e5;
+    --chatbliss-primary-light: rgba(120, 115, 245, 0.1);
+    --chatbliss-primary-lighter: rgba(120, 115, 245, 0.05);
 
     /* Sidebar */
-    --mxch-sidebar-width: 260px;
-    --mxch-sidebar-bg: #212121;
-    --mxch-sidebar-text: #a0a0b0;
-    --mxch-sidebar-text-hover: #ffffff;
-    --mxch-sidebar-active-bg: rgba(120, 115, 245, 0.15);
-    --mxch-sidebar-border: rgba(255, 255, 255, 0.08);
+    --chatbliss-sidebar-width: 260px;
+    --chatbliss-sidebar-bg: #212121;
+    --chatbliss-sidebar-text: #a0a0b0;
+    --chatbliss-sidebar-text-hover: #ffffff;
+    --chatbliss-sidebar-active-bg: rgba(120, 115, 245, 0.15);
+    --chatbliss-sidebar-border: rgba(255, 255, 255, 0.08);
 
     /* Content Area */
-    --mxch-content-bg: #f0f2f5;
-    --mxch-card-bg: #ffffff;
-    --mxch-card-border: #e2e4e9;
-    --mxch-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    --mxch-card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --chatbliss-content-bg: #f0f2f5;
+    --chatbliss-card-bg: #ffffff;
+    --chatbliss-card-border: #e2e4e9;
+    --chatbliss-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --chatbliss-card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
 
     /* Text */
-    --mxch-text-primary: #1a1a2e;
-    --mxch-text-secondary: #64748b;
-    --mxch-text-muted: #94a3b8;
+    --chatbliss-text-primary: #1a1a2e;
+    --chatbliss-text-secondary: #64748b;
+    --chatbliss-text-muted: #94a3b8;
 
     /* Form Elements */
-    --mxch-input-border: #d1d5db;
-    --mxch-input-focus: #7873f5;
-    --mxch-input-bg: #ffffff;
+    --chatbliss-input-border: #d1d5db;
+    --chatbliss-input-focus: #7873f5;
+    --chatbliss-input-bg: #ffffff;
 
     /* Status Colors */
-    --mxch-success: #10b981;
-    --mxch-warning: #f59e0b;
-    --mxch-error: #ef4444;
-    --mxch-info: #3b82f6;
+    --chatbliss-success: #10b981;
+    --chatbliss-warning: #f59e0b;
+    --chatbliss-error: #ef4444;
+    --chatbliss-info: #3b82f6;
 
     /* Spacing */
-    --mxch-spacing-xs: 4px;
-    --mxch-spacing-sm: 8px;
-    --mxch-spacing-md: 16px;
-    --mxch-spacing-lg: 24px;
-    --mxch-spacing-xl: 32px;
+    --chatbliss-spacing-xs: 4px;
+    --chatbliss-spacing-sm: 8px;
+    --chatbliss-spacing-md: 16px;
+    --chatbliss-spacing-lg: 24px;
+    --chatbliss-spacing-xl: 32px;
 
     /* Border Radius */
-    --mxch-radius-sm: 4px;
-    --mxch-radius-md: 8px;
-    --mxch-radius-lg: 12px;
+    --chatbliss-radius-sm: 4px;
+    --chatbliss-radius-md: 8px;
+    --chatbliss-radius-lg: 12px;
 
     /* Transitions */
-    --mxch-transition-fast: 0.15s ease;
-    --mxch-transition: 0.25s ease;
+    --chatbliss-transition-fast: 0.15s ease;
+    --chatbliss-transition: 0.25s ease;
 }
 
 /* ==========================================================================
    Main Layout Container
    ========================================================================== */
-.mxch-admin-wrapper {
+.chatbliss-admin-wrapper {
     display: flex;
     height: calc(100vh - 32px);
     margin-left: -20px;
-    background: var(--mxch-content-bg);
+    background: var(--chatbliss-content-bg);
     overflow: hidden;
     position: fixed;
     top: 32px;
@@ -78,13 +78,13 @@
 }
 
 /* Account for collapsed admin menu */
-.folded .mxch-admin-wrapper {
+.folded .chatbliss-admin-wrapper {
     left: 36px;
 }
 
 /* Account for admin bar on mobile */
 @media screen and (max-width: 782px) {
-    .mxch-admin-wrapper {
+    .chatbliss-admin-wrapper {
         top: 46px;
         height: calc(100vh - 46px);
         left: 0;
@@ -95,10 +95,10 @@
 /* ==========================================================================
    Sidebar Navigation
    ========================================================================== */
-.mxch-sidebar {
-    width: var(--mxch-sidebar-width);
-    min-width: var(--mxch-sidebar-width);
-    background: var(--mxch-sidebar-bg);
+.chatbliss-sidebar {
+    width: var(--chatbliss-sidebar-width);
+    min-width: var(--chatbliss-sidebar-width);
+    background: var(--chatbliss-sidebar-bg);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -110,30 +110,30 @@
 }
 
 /* Custom Scrollbar for Sidebar */
-.mxch-sidebar::-webkit-scrollbar {
+.chatbliss-sidebar::-webkit-scrollbar {
     width: 6px;
 }
 
-.mxch-sidebar::-webkit-scrollbar-track {
+.chatbliss-sidebar::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.mxch-sidebar::-webkit-scrollbar-thumb {
+.chatbliss-sidebar::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.15);
     border-radius: 3px;
 }
 
-.mxch-sidebar::-webkit-scrollbar-thumb:hover {
+.chatbliss-sidebar::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.25);
 }
 
 /* Firefox scrollbar */
-.mxch-sidebar {
+.chatbliss-sidebar {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
-.mxch-sidebar::before {
+.chatbliss-sidebar::before {
     content: '';
     position: absolute;
     top: 0;
@@ -146,8 +146,8 @@
 }
 
 /* Sidebar Header / Logo */
-.mxch-sidebar-header {
-    padding: var(--mxch-spacing-lg);
+.chatbliss-sidebar-header {
+    padding: var(--chatbliss-spacing-lg);
     border-bottom: 4px solid transparent;
     border-image: linear-gradient(135deg, #fa73e6, #7873f5, #3ac9d1);
     border-image-slice: 1;
@@ -155,35 +155,35 @@
     z-index: 1;
 }
 
-.mxch-sidebar-logo {
+.chatbliss-sidebar-logo {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     text-decoration: none;
 }
 
-.mxch-sidebar-logo-icon {
+.chatbliss-sidebar-logo-icon {
     width: 32px;
     height: 32px;
     flex-shrink: 0;
 }
 
-.mxch-sidebar-logo-icon img {
+.chatbliss-sidebar-logo-icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-.mxch-sidebar-logo-text {
+.chatbliss-sidebar-logo-text {
     font-size: 20px;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.5px;
 }
 
-.mxch-sidebar-version {
+.chatbliss-sidebar-version {
     font-size: 11px;
-    color: var(--mxch-sidebar-text);
+    color: var(--chatbliss-sidebar-text);
     margin-left: auto;
     padding: 2px 8px;
     background: rgba(255, 255, 255, 0.05);
@@ -191,43 +191,43 @@
 }
 
 /* Sidebar Navigation */
-.mxch-sidebar-nav {
+.chatbliss-sidebar-nav {
     flex: 1;
-    padding: var(--mxch-spacing-md) 0;
+    padding: var(--chatbliss-spacing-md) 0;
     overflow-y: auto;
     position: relative;
     z-index: 1;
 }
 
-.mxch-nav-section {
-    margin-bottom: var(--mxch-spacing-xs);
+.chatbliss-nav-section {
+    margin-bottom: var(--chatbliss-spacing-xs);
 }
 
-.mxch-nav-section-title {
+.chatbliss-nav-section-title {
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--mxch-sidebar-text);
-    padding: var(--mxch-spacing-md) var(--mxch-spacing-lg) var(--mxch-spacing-sm);
+    color: var(--chatbliss-sidebar-text);
+    padding: var(--chatbliss-spacing-md) var(--chatbliss-spacing-lg) var(--chatbliss-spacing-sm);
     opacity: 0.7;
 }
 
 /* Nav Items */
-.mxch-nav-item {
+.chatbliss-nav-item {
     position: relative;
 }
 
-.mxch-nav-link {
+.chatbliss-nav-link {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
-    padding: 10px var(--mxch-spacing-lg);
-    color: var(--mxch-sidebar-text);
+    gap: var(--chatbliss-spacing-sm);
+    padding: 10px var(--chatbliss-spacing-lg);
+    color: var(--chatbliss-sidebar-text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
     cursor: pointer;
     border: none;
     background: none;
@@ -235,18 +235,18 @@
     text-align: left;
 }
 
-.mxch-nav-link:hover {
-    color: var(--mxch-sidebar-text-hover);
+.chatbliss-nav-link:hover {
+    color: var(--chatbliss-sidebar-text-hover);
     background: rgba(255, 255, 255, 0.05);
 }
 
-.mxch-nav-link.active {
-    color: var(--mxch-sidebar-text-hover);
-    background: var(--mxch-sidebar-active-bg);
-    border-right: 3px solid var(--mxch-primary);
+.chatbliss-nav-link.active {
+    color: var(--chatbliss-sidebar-text-hover);
+    background: var(--chatbliss-sidebar-active-bg);
+    border-right: 3px solid var(--chatbliss-primary);
 }
 
-.mxch-nav-link-icon {
+.chatbliss-nav-link-icon {
     width: 20px;
     height: 20px;
     display: flex;
@@ -255,71 +255,71 @@
     opacity: 0.8;
 }
 
-.mxch-nav-link-icon svg {
+.chatbliss-nav-link-icon svg {
     width: 18px;
     height: 18px;
     stroke-width: 1.5;
 }
 
-.mxch-nav-link.active .mxch-nav-link-icon {
+.chatbliss-nav-link.active .chatbliss-nav-link-icon {
     opacity: 1;
-    color: var(--mxch-primary);
+    color: var(--chatbliss-primary);
 }
 
-.mxch-nav-link-text {
+.chatbliss-nav-link-text {
     flex: 1;
 }
 
-.mxch-nav-link-badge {
+.chatbliss-nav-link-badge {
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 10px;
-    background: var(--mxch-primary);
+    background: var(--chatbliss-primary);
     color: white;
     font-weight: 600;
 }
 
-.mxch-nav-link-badge.mxch-active-badge {
+.chatbliss-nav-link-badge.chatbliss-active-badge {
     font-size: 9px;
     padding: 2px 6px;
     border-radius: 4px;
-    background: var(--mxch-success, #10b981);
+    background: var(--chatbliss-success, #10b981);
     color: white;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.3px;
 }
 
-.mxch-nav-link-arrow {
+.chatbliss-nav-link-arrow {
     width: 16px;
     height: 16px;
-    transition: transform var(--mxch-transition-fast);
+    transition: transform var(--chatbliss-transition-fast);
     opacity: 0.5;
 }
 
-.mxch-nav-item.expanded .mxch-nav-link-arrow {
+.chatbliss-nav-item.expanded .chatbliss-nav-link-arrow {
     transform: rotate(90deg);
 }
 
 /* Sub Navigation */
-.mxch-nav-sub {
+.chatbliss-nav-sub {
     display: none;
     background: rgba(0, 0, 0, 0.15);
 }
 
-.mxch-nav-item.expanded .mxch-nav-sub {
+.chatbliss-nav-item.expanded .chatbliss-nav-sub {
     display: block;
 }
 
-.mxch-nav-sub-link {
+.chatbliss-nav-sub-link {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
-    padding: 8px var(--mxch-spacing-lg) 8px 52px;
-    color: var(--mxch-sidebar-text);
+    gap: var(--chatbliss-spacing-sm);
+    padding: 8px var(--chatbliss-spacing-lg) 8px 52px;
+    color: var(--chatbliss-sidebar-text);
     text-decoration: none;
     font-size: 13px;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
     cursor: pointer;
     border: none;
     background: none;
@@ -327,17 +327,17 @@
     text-align: left;
 }
 
-.mxch-nav-sub-link:hover {
-    color: var(--mxch-sidebar-text-hover);
+.chatbliss-nav-sub-link:hover {
+    color: var(--chatbliss-sidebar-text-hover);
     background: rgba(255, 255, 255, 0.03);
 }
 
-.mxch-nav-sub-link.active {
-    color: var(--mxch-primary);
+.chatbliss-nav-sub-link.active {
+    color: var(--chatbliss-primary);
     background: rgba(120, 115, 245, 0.1);
 }
 
-.mxch-nav-sub-link::before {
+.chatbliss-nav-sub-link::before {
     content: '';
     width: 6px;
     height: 6px;
@@ -346,19 +346,19 @@
     opacity: 0.4;
 }
 
-.mxch-nav-sub-link.active::before {
+.chatbliss-nav-sub-link.active::before {
     opacity: 1;
-    background: var(--mxch-primary);
+    background: var(--chatbliss-primary);
 }
 
 /* Sidebar Footer - Pro Upgrade CTA */
-.mxch-sidebar-footer {
-    padding: var(--mxch-spacing-md) var(--mxch-spacing-lg);
+.chatbliss-sidebar-footer {
+    padding: var(--chatbliss-spacing-md) var(--chatbliss-spacing-lg);
     position: relative;
     z-index: 1;
 }
 
-.mxch-sidebar-upgrade {
+.chatbliss-sidebar-upgrade {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -366,8 +366,8 @@
     padding: 12px 16px;
     background: transparent;
     border: 1px solid rgba(120, 115, 245, 0.4);
-    border-radius: var(--mxch-radius-md);
-    color: var(--mxch-sidebar-text);
+    border-radius: var(--chatbliss-radius-md);
+    color: var(--chatbliss-sidebar-text);
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
@@ -376,7 +376,7 @@
     overflow: hidden;
 }
 
-.mxch-sidebar-upgrade::before {
+.chatbliss-sidebar-upgrade::before {
     content: '';
     position: absolute;
     inset: -1px;
@@ -391,98 +391,98 @@
     transition: opacity 0.3s ease;
 }
 
-.mxch-sidebar-upgrade:hover::before {
+.chatbliss-sidebar-upgrade:hover::before {
     opacity: 1;
 }
 
-.mxch-sidebar-upgrade:hover {
+.chatbliss-sidebar-upgrade:hover {
     color: white;
     background: linear-gradient(135deg, rgba(120, 115, 245, 0.15) 0%, rgba(167, 139, 250, 0.15) 50%, rgba(244, 114, 182, 0.1) 100%);
     border-color: transparent;
     box-shadow: 0 0 20px rgba(120, 115, 245, 0.3), 0 0 40px rgba(167, 139, 250, 0.15);
 }
 
-.mxch-sidebar-upgrade svg {
+.chatbliss-sidebar-upgrade svg {
     width: 16px;
     height: 16px;
     opacity: 0.7;
     transition: opacity 0.3s ease;
 }
 
-.mxch-sidebar-upgrade:hover svg {
+.chatbliss-sidebar-upgrade:hover svg {
     opacity: 1;
 }
 
-.mxch-sidebar-upgrade-text {
+.chatbliss-sidebar-upgrade-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     line-height: 1.2;
 }
 
-.mxch-sidebar-upgrade-label {
+.chatbliss-sidebar-upgrade-label {
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     opacity: 0.6;
 }
 
-.mxch-sidebar-upgrade-title {
+.chatbliss-sidebar-upgrade-title {
     font-weight: 600;
 }
 
 /* ==========================================================================
    Main Content Area
    ========================================================================== */
-.mxch-content {
+.chatbliss-content {
     flex: 1;
-    padding: var(--mxch-spacing-xl);
+    padding: var(--chatbliss-spacing-xl);
     overflow-y: auto;
     overflow-x: hidden;
     min-height: 0; /* Important for flex child scrolling */
 }
 
-.mxch-content::after {
+.chatbliss-content::after {
     content: '';
     display: block;
     height: 120px; /* Extra space at bottom for scrolling */
 }
 
 /* Content Header */
-.mxch-content-header {
-    margin-bottom: var(--mxch-spacing-xl);
+.chatbliss-content-header {
+    margin-bottom: var(--chatbliss-spacing-xl);
 }
 
-.mxch-content-title {
+.chatbliss-content-title {
     font-size: 24px;
     font-weight: 700;
-    color: var(--mxch-text-primary);
-    margin: 0 0 var(--mxch-spacing-xs) 0;
+    color: var(--chatbliss-text-primary);
+    margin: 0 0 var(--chatbliss-spacing-xs) 0;
 }
 
-.mxch-content-subtitle {
+.chatbliss-content-subtitle {
     font-size: 14px;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     margin: 0;
 }
 
 /* Pro Banner - Clean, Professional Design */
-.mxch-pro-banner {
+.chatbliss-pro-banner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-lg);
     padding: 16px 24px;
-    background: var(--mxch-card-bg);
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-lg);
-    margin-bottom: var(--mxch-spacing-xl);
+    background: var(--chatbliss-card-bg);
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-lg);
+    margin-bottom: var(--chatbliss-spacing-xl);
     position: relative;
     overflow: hidden;
 }
 
 /* Subtle gradient accent on left edge */
-.mxch-pro-banner::before {
+.chatbliss-pro-banner::before {
     content: '';
     position: absolute;
     left: 0;
@@ -492,42 +492,42 @@
     background: linear-gradient(180deg, #7873f5 0%, #a78bfa 50%, #f472b6 100%);
 }
 
-.mxch-pro-banner-content {
+.chatbliss-pro-banner-content {
     flex: 1;
     min-width: 0;
 }
 
-.mxch-pro-banner-title {
+.chatbliss-pro-banner-title {
     font-size: 14px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     margin: 0 0 4px 0;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.mxch-pro-banner-title::before {
+.chatbliss-pro-banner-title::before {
     content: '✨';
     font-size: 12px;
 }
 
-.mxch-pro-banner-text {
+.chatbliss-pro-banner-text {
     font-size: 13px;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     margin: 0;
     line-height: 1.5;
 }
 
-.mxch-pro-banner-btn {
+.chatbliss-pro-banner-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 10px 20px;
     background: transparent;
-    color: var(--mxch-primary);
-    border: 1px solid var(--mxch-primary);
-    border-radius: var(--mxch-radius-md);
+    color: var(--chatbliss-primary);
+    border: 1px solid var(--chatbliss-primary);
+    border-radius: var(--chatbliss-radius-md);
     text-decoration: none;
     font-weight: 600;
     font-size: 13px;
@@ -537,7 +537,7 @@
     overflow: hidden;
 }
 
-.mxch-pro-banner-btn::before {
+.chatbliss-pro-banner-btn::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -546,24 +546,24 @@
     transition: opacity 0.25s ease;
 }
 
-.mxch-pro-banner-btn span {
+.chatbliss-pro-banner-btn span {
     position: relative;
     z-index: 1;
 }
 
-.mxch-pro-banner-btn:hover {
+.chatbliss-pro-banner-btn:hover {
     color: white;
     border-color: transparent;
     box-shadow: 0 4px 15px rgba(120, 115, 245, 0.35);
     transform: translateY(-1px);
 }
 
-.mxch-pro-banner-btn:hover::before {
+.chatbliss-pro-banner-btn:hover::before {
     opacity: 1;
 }
 
 /* Dismissible banner close button */
-.mxch-pro-banner-close {
+.chatbliss-pro-banner-close {
     position: absolute;
     top: 8px;
     right: 8px;
@@ -574,212 +574,212 @@
     justify-content: center;
     background: transparent;
     border: none;
-    color: var(--mxch-text-muted);
+    color: var(--chatbliss-text-muted);
     cursor: pointer;
     border-radius: 4px;
     transition: all 0.2s ease;
     opacity: 0;
 }
 
-.mxch-pro-banner:hover .mxch-pro-banner-close {
+.chatbliss-pro-banner:hover .chatbliss-pro-banner-close {
     opacity: 1;
 }
 
-.mxch-pro-banner-close:hover {
+.chatbliss-pro-banner-close:hover {
     background: rgba(0, 0, 0, 0.05);
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
 }
 
 /* ==========================================================================
    Settings Cards
    ========================================================================== */
-.mxch-card {
-    background: var(--mxch-card-bg);
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-lg);
-    box-shadow: var(--mxch-card-shadow);
-    margin-bottom: var(--mxch-spacing-lg);
+.chatbliss-card {
+    background: var(--chatbliss-card-bg);
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-lg);
+    box-shadow: var(--chatbliss-card-shadow);
+    margin-bottom: var(--chatbliss-spacing-lg);
     overflow: hidden;
 }
 
-.mxch-card-header {
+.chatbliss-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--mxch-spacing-md) var(--mxch-spacing-lg);
-    border-bottom: 1px solid var(--mxch-card-border);
-    background: var(--mxch-primary-lighter);
+    padding: var(--chatbliss-spacing-md) var(--chatbliss-spacing-lg);
+    border-bottom: 1px solid var(--chatbliss-card-border);
+    background: var(--chatbliss-primary-lighter);
 }
 
-.mxch-card-title {
+.chatbliss-card-title {
     font-size: 15px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     margin: 0;
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
 }
 
-.mxch-card-title-icon {
+.chatbliss-card-title-icon {
     width: 20px;
     height: 20px;
-    color: var(--mxch-primary);
+    color: var(--chatbliss-primary);
 }
 
-.mxch-card-body {
-    padding: var(--mxch-spacing-lg);
+.chatbliss-card-body {
+    padding: var(--chatbliss-spacing-lg);
 }
 
-.mxch-card-footer {
-    padding: var(--mxch-spacing-md) var(--mxch-spacing-lg);
-    border-top: 1px solid var(--mxch-card-border);
+.chatbliss-card-footer {
+    padding: var(--chatbliss-spacing-md) var(--chatbliss-spacing-lg);
+    border-top: 1px solid var(--chatbliss-card-border);
     background: #fafbfc;
 }
 
 /* ==========================================================================
    Form Fields
    ========================================================================== */
-.mxch-field {
-    margin-bottom: var(--mxch-spacing-lg);
+.chatbliss-field {
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-field:last-child {
+.chatbliss-field:last-child {
     margin-bottom: 0;
 }
 
-.mxch-field-row {
+.chatbliss-field-row {
     display: flex;
     align-items: flex-start;
-    gap: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-lg);
 }
 
-.mxch-field-label {
+.chatbliss-field-label {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     font-size: 14px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
-    margin-bottom: var(--mxch-spacing-sm);
+    color: var(--chatbliss-text-primary);
+    margin-bottom: var(--chatbliss-spacing-sm);
 }
 
-.mxch-field-label-required {
-    color: var(--mxch-error);
+.chatbliss-field-label-required {
+    color: var(--chatbliss-error);
 }
 
-.mxch-field-description {
+.chatbliss-field-description {
     font-size: 13px;
-    color: var(--mxch-text-secondary);
-    margin-top: var(--mxch-spacing-xs);
+    color: var(--chatbliss-text-secondary);
+    margin-top: var(--chatbliss-spacing-xs);
     line-height: 1.5;
 }
 
-.mxch-field-hint {
+.chatbliss-field-hint {
     font-size: 12px;
-    color: var(--mxch-text-muted);
-    margin-top: var(--mxch-spacing-xs);
+    color: var(--chatbliss-text-muted);
+    margin-top: var(--chatbliss-spacing-xs);
 }
 
 /* Input Fields */
-.mxch-input {
+.chatbliss-input {
     width: 100%;
     padding: 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg);
-    color: var(--mxch-text-primary);
-    transition: all var(--mxch-transition-fast);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg);
+    color: var(--chatbliss-text-primary);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-input:focus {
+.chatbliss-input:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
-.mxch-input::placeholder {
-    color: var(--mxch-text-muted);
+.chatbliss-input::placeholder {
+    color: var(--chatbliss-text-muted);
 }
 
-.mxch-input-sm {
+.chatbliss-input-sm {
     padding: 6px 10px;
     font-size: 13px;
 }
 
-.mxch-input-lg {
+.chatbliss-input-lg {
     padding: 12px 16px;
     font-size: 15px;
 }
 
 /* Textarea */
-.mxch-textarea {
+.chatbliss-textarea {
     width: 100%;
     padding: 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg);
-    color: var(--mxch-text-primary);
-    transition: all var(--mxch-transition-fast);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg);
+    color: var(--chatbliss-text-primary);
+    transition: all var(--chatbliss-transition-fast);
     resize: vertical;
     min-height: 100px;
     font-family: inherit;
 }
 
-.mxch-textarea:focus {
+.chatbliss-textarea:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
 /* Select */
-.mxch-select {
+.chatbliss-select {
     width: 100%;
     padding: 10px 36px 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
-    color: var(--mxch-text-primary);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--chatbliss-text-primary);
     cursor: pointer;
     appearance: none;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-select:focus {
+.chatbliss-select:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
 /* Toggle Switch */
-.mxch-toggle {
+.chatbliss-toggle {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     cursor: pointer;
 }
 
-.mxch-toggle-input {
+.chatbliss-toggle-input {
     position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
 }
 
-.mxch-toggle-switch {
+.chatbliss-toggle-switch {
     position: relative;
     width: 44px;
     height: 24px;
     background: #cbd5e1;
     border-radius: 12px;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-toggle-switch::before {
+.chatbliss-toggle-switch::before {
     content: '';
     position: absolute;
     top: 2px;
@@ -789,229 +789,229 @@
     background: white;
     border-radius: 50%;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-toggle-input:checked + .mxch-toggle-switch {
-    background: var(--mxch-primary);
+.chatbliss-toggle-input:checked + .chatbliss-toggle-switch {
+    background: var(--chatbliss-primary);
 }
 
-.mxch-toggle-input:checked + .mxch-toggle-switch::before {
+.chatbliss-toggle-input:checked + .chatbliss-toggle-switch::before {
     transform: translateX(20px);
 }
 
-.mxch-toggle-input:focus + .mxch-toggle-switch {
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+.chatbliss-toggle-input:focus + .chatbliss-toggle-switch {
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
-.mxch-toggle-label {
+.chatbliss-toggle-label {
     font-size: 14px;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
 }
 
 /* API Key Input */
-.mxch-api-key-wrapper {
+.chatbliss-api-key-wrapper {
     display: flex;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
 }
 
-.mxch-api-key-wrapper .mxch-input {
+.chatbliss-api-key-wrapper .chatbliss-input {
     flex: 1;
     font-family: monospace;
 }
 
-.mxch-api-key-toggle {
+.chatbliss-api-key-toggle {
     padding: 10px 14px;
     background: #f1f5f9;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    color: var(--mxch-text-secondary);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    color: var(--chatbliss-text-secondary);
     cursor: pointer;
     font-size: 13px;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-api-key-toggle:hover {
+.chatbliss-api-key-toggle:hover {
     background: #e2e8f0;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
 }
 
-.mxch-api-key-status {
+.chatbliss-api-key-status {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-xs);
+    gap: var(--chatbliss-spacing-xs);
     font-size: 12px;
-    margin-top: var(--mxch-spacing-xs);
+    margin-top: var(--chatbliss-spacing-xs);
 }
 
-.mxch-api-key-status.detected {
-    color: var(--mxch-success);
+.chatbliss-api-key-status.detected {
+    color: var(--chatbliss-success);
 }
 
-.mxch-api-key-status.missing {
-    color: var(--mxch-text-muted);
+.chatbliss-api-key-status.missing {
+    color: var(--chatbliss-text-muted);
 }
 
 /* ==========================================================================
    WordPress Form Table Styling (for do_settings_fields output)
    ========================================================================== */
-.mxch-card-body .form-table {
+.chatbliss-card-body .form-table {
     margin: 0;
     border-collapse: collapse;
     width: 100%;
 }
 
-.mxch-card-body .form-table th,
-.mxch-card-body .form-table td {
+.chatbliss-card-body .form-table th,
+.chatbliss-card-body .form-table td {
     padding: 0;
     vertical-align: top;
     border: none;
 }
 
-.mxch-card-body .form-table tr {
+.chatbliss-card-body .form-table tr {
     display: flex;
     flex-direction: column;
-    margin-bottom: var(--mxch-spacing-lg);
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-card-body .form-table tr:last-child {
+.chatbliss-card-body .form-table tr:last-child {
     margin-bottom: 0;
 }
 
-.mxch-card-body .form-table th {
+.chatbliss-card-body .form-table th {
     display: block;
     width: 100%;
     font-size: 14px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
-    padding-bottom: var(--mxch-spacing-sm);
+    color: var(--chatbliss-text-primary);
+    padding-bottom: var(--chatbliss-spacing-sm);
     text-align: left;
 }
 
-.mxch-card-body .form-table th label {
+.chatbliss-card-body .form-table th label {
     font-weight: 600;
 }
 
-.mxch-card-body .form-table td {
+.chatbliss-card-body .form-table td {
     display: block;
     width: 100%;
 }
 
 /* Style WordPress default inputs inside form-table */
-.mxch-card-body .form-table input[type="text"],
-.mxch-card-body .form-table input[type="password"],
-.mxch-card-body .form-table input[type="email"],
-.mxch-card-body .form-table input[type="url"],
-.mxch-card-body .form-table input[type="number"] {
+.chatbliss-card-body .form-table input[type="text"],
+.chatbliss-card-body .form-table input[type="password"],
+.chatbliss-card-body .form-table input[type="email"],
+.chatbliss-card-body .form-table input[type="url"],
+.chatbliss-card-body .form-table input[type="number"] {
     width: 100%;
     max-width: 100%;
     padding: 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg);
-    color: var(--mxch-text-primary);
-    transition: all var(--mxch-transition-fast);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg);
+    color: var(--chatbliss-text-primary);
+    transition: all var(--chatbliss-transition-fast);
     box-sizing: border-box;
 }
 
-.mxch-card-body .form-table input[type="text"]:focus,
-.mxch-card-body .form-table input[type="password"]:focus,
-.mxch-card-body .form-table input[type="email"]:focus,
-.mxch-card-body .form-table input[type="url"]:focus,
-.mxch-card-body .form-table input[type="number"]:focus {
+.chatbliss-card-body .form-table input[type="text"]:focus,
+.chatbliss-card-body .form-table input[type="password"]:focus,
+.chatbliss-card-body .form-table input[type="email"]:focus,
+.chatbliss-card-body .form-table input[type="url"]:focus,
+.chatbliss-card-body .form-table input[type="number"]:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
-.mxch-card-body .form-table .regular-text {
+.chatbliss-card-body .form-table .regular-text {
     width: 100%;
     max-width: 100%;
 }
 
-.mxch-card-body .form-table select {
+.chatbliss-card-body .form-table select {
     width: 100%;
     max-width: 100%;
     padding: 10px 36px 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
-    color: var(--mxch-text-primary);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--chatbliss-text-primary);
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-card-body .form-table select:focus {
+.chatbliss-card-body .form-table select:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
-.mxch-card-body .form-table textarea {
+.chatbliss-card-body .form-table textarea {
     width: 100%;
     max-width: 100%;
     padding: 10px 14px;
     font-size: 14px;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    background: var(--mxch-input-bg);
-    color: var(--mxch-text-primary);
-    transition: all var(--mxch-transition-fast);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    background: var(--chatbliss-input-bg);
+    color: var(--chatbliss-text-primary);
+    transition: all var(--chatbliss-transition-fast);
     resize: vertical;
     min-height: 100px;
     font-family: inherit;
     box-sizing: border-box;
 }
 
-.mxch-card-body .form-table textarea:focus {
+.chatbliss-card-body .form-table textarea:focus {
     outline: none;
-    border-color: var(--mxch-input-focus);
-    box-shadow: 0 0 0 3px var(--mxch-primary-light);
+    border-color: var(--chatbliss-input-focus);
+    box-shadow: 0 0 0 3px var(--chatbliss-primary-light);
 }
 
 /* Style descriptions in form-table */
-.mxch-card-body .form-table p.description,
-.mxch-card-body .form-table .description {
+.chatbliss-card-body .form-table p.description,
+.chatbliss-card-body .form-table .description {
     font-size: 13px;
-    color: var(--mxch-text-secondary);
-    margin-top: var(--mxch-spacing-xs);
+    color: var(--chatbliss-text-secondary);
+    margin-top: var(--chatbliss-spacing-xs);
     line-height: 1.5;
 }
 
 /* API Key wrappers inside form-table */
-.mxch-card-body .form-table .api-key-wrapper {
+.chatbliss-card-body .form-table .api-key-wrapper {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto auto;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     align-items: center;
 }
 
-.mxch-card-body .form-table .api-key-wrapper input {
+.chatbliss-card-body .form-table .api-key-wrapper input {
     grid-column: 1;
     grid-row: 1;
     font-family: monospace;
     width: 100%;
 }
 
-.mxch-admin-wrapper .mxch-card-body .form-table .api-key-wrapper button,
-.mxch-admin-wrapper .mxch-card-body .api-key-wrapper button,
-.mxch-admin-wrapper .mxch-section .api-key-wrapper button {
+.chatbliss-admin-wrapper .chatbliss-card-body .form-table .api-key-wrapper button,
+.chatbliss-admin-wrapper .chatbliss-card-body .api-key-wrapper button,
+.chatbliss-admin-wrapper .chatbliss-section .api-key-wrapper button {
     grid-column: 2;
     grid-row: 1;
     padding: 10px 16px;
     background: #f1f5f9;
-    border: 1px solid var(--mxch-input-border);
-    border-radius: var(--mxch-radius-md);
-    color: var(--mxch-text-secondary);
+    border: 1px solid var(--chatbliss-input-border);
+    border-radius: var(--chatbliss-radius-md);
+    color: var(--chatbliss-text-secondary);
     cursor: pointer;
     font-size: 13px;
     font-weight: 500;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
     white-space: nowrap;
     min-width: 70px;
     text-align: center;
@@ -1019,138 +1019,138 @@
     line-height: 1.4;
 }
 
-.mxch-admin-wrapper .mxch-card-body .form-table .api-key-wrapper button:hover,
-.mxch-admin-wrapper .mxch-card-body .api-key-wrapper button:hover,
-.mxch-admin-wrapper .mxch-section .api-key-wrapper button:hover {
-    background: var(--mxch-primary);
-    border-color: var(--mxch-primary);
+.chatbliss-admin-wrapper .chatbliss-card-body .form-table .api-key-wrapper button:hover,
+.chatbliss-admin-wrapper .chatbliss-card-body .api-key-wrapper button:hover,
+.chatbliss-admin-wrapper .chatbliss-section .api-key-wrapper button:hover {
+    background: var(--chatbliss-primary);
+    border-color: var(--chatbliss-primary);
     color: white;
 }
 
 /* Description inside api-key-wrapper needs to be on its own line */
-.mxch-card-body .form-table .api-key-wrapper p.description,
-.mxch-card-body .form-table .api-key-wrapper .description {
+.chatbliss-card-body .form-table .api-key-wrapper p.description,
+.chatbliss-card-body .form-table .api-key-wrapper .description {
     grid-column: 1 / -1;
     grid-row: 2;
     margin: 0;
 }
 
 /* Checkbox styling */
-.mxch-card-body .form-table input[type="checkbox"] {
+.chatbliss-card-body .form-table input[type="checkbox"] {
     width: 18px;
     height: 18px;
     margin: 0;
     cursor: pointer;
-    accent-color: var(--mxch-primary);
+    accent-color: var(--chatbliss-primary);
 }
 
 /* Toggle switches (if using class-based toggles) */
-.mxch-card-body .form-table .chatbliss-toggle-wrapper {
+.chatbliss-card-body .form-table .chatbliss-toggle-wrapper {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
 }
 
 /* Button styling inside form-table */
-.mxch-card-body .form-table .button {
+.chatbliss-card-body .form-table .button {
     padding: 8px 16px;
     font-size: 13px;
-    border-radius: var(--mxch-radius-md);
-    transition: all var(--mxch-transition-fast);
+    border-radius: var(--chatbliss-radius-md);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-card-body .form-table .button-primary {
-    background: var(--mxch-primary);
-    border-color: var(--mxch-primary);
+.chatbliss-card-body .form-table .button-primary {
+    background: var(--chatbliss-primary);
+    border-color: var(--chatbliss-primary);
     color: white;
 }
 
-.mxch-card-body .form-table .button-primary:hover {
-    background: var(--mxch-primary-hover);
-    border-color: var(--mxch-primary-hover);
+.chatbliss-card-body .form-table .button-primary:hover {
+    background: var(--chatbliss-primary-hover);
+    border-color: var(--chatbliss-primary-hover);
 }
 
 /* ==========================================================================
    Rate Limits - Collapsible Accordion
    ========================================================================== */
-.mxch-rate-limits {
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-lg);
+.chatbliss-rate-limits {
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-lg);
     overflow: hidden;
 }
 
-.mxch-rate-limit-item {
-    border-bottom: 1px solid var(--mxch-card-border);
+.chatbliss-rate-limit-item {
+    border-bottom: 1px solid var(--chatbliss-card-border);
 }
 
-.mxch-rate-limit-item:last-child {
+.chatbliss-rate-limit-item:last-child {
     border-bottom: none;
 }
 
-.mxch-rate-limit-header {
+.chatbliss-rate-limit-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--mxch-spacing-md) var(--mxch-spacing-lg);
+    padding: var(--chatbliss-spacing-md) var(--chatbliss-spacing-lg);
     background: #fafbfc;
     cursor: pointer;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-rate-limit-header:hover {
+.chatbliss-rate-limit-header:hover {
     background: #f1f5f9;
 }
 
-.mxch-rate-limit-role {
+.chatbliss-rate-limit-role {
     font-weight: 600;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     font-size: 14px;
 }
 
-.mxch-rate-limit-summary {
+.chatbliss-rate-limit-summary {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-md);
+    gap: var(--chatbliss-spacing-md);
 }
 
-.mxch-rate-limit-badge {
+.chatbliss-rate-limit-badge {
     padding: 4px 10px;
-    background: var(--mxch-primary-light);
-    color: var(--mxch-primary);
+    background: var(--chatbliss-primary-light);
+    color: var(--chatbliss-primary);
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
 }
 
-.mxch-rate-limit-arrow {
+.chatbliss-rate-limit-arrow {
     width: 20px;
     height: 20px;
-    color: var(--mxch-text-muted);
-    transition: transform var(--mxch-transition-fast);
+    color: var(--chatbliss-text-muted);
+    transition: transform var(--chatbliss-transition-fast);
 }
 
-.mxch-rate-limit-item.expanded .mxch-rate-limit-arrow {
+.chatbliss-rate-limit-item.expanded .chatbliss-rate-limit-arrow {
     transform: rotate(180deg);
 }
 
-.mxch-rate-limit-body {
+.chatbliss-rate-limit-body {
     display: none;
-    padding: var(--mxch-spacing-lg);
+    padding: var(--chatbliss-spacing-lg);
     background: white;
-    border-top: 1px solid var(--mxch-card-border);
+    border-top: 1px solid var(--chatbliss-card-border);
 }
 
-.mxch-rate-limit-item.expanded .mxch-rate-limit-body {
+.chatbliss-rate-limit-item.expanded .chatbliss-rate-limit-body {
     display: block;
 }
 
-.mxch-rate-limit-controls {
+.chatbliss-rate-limit-controls {
     display: flex;
-    gap: var(--mxch-spacing-lg);
-    margin-bottom: var(--mxch-spacing-md);
+    gap: var(--chatbliss-spacing-lg);
+    margin-bottom: var(--chatbliss-spacing-md);
 }
 
-.mxch-rate-limit-controls .mxch-field {
+.chatbliss-rate-limit-controls .chatbliss-field {
     flex: 1;
     margin-bottom: 0;
 }
@@ -1158,65 +1158,65 @@
 /* ==========================================================================
    Buttons
    ========================================================================== */
-.mxch-btn {
+.chatbliss-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
     padding: 10px 18px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: var(--mxch-radius-md);
+    border-radius: var(--chatbliss-radius-md);
     cursor: pointer;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
     text-decoration: none;
     border: none;
 }
 
-.mxch-btn-primary {
-    background: var(--mxch-primary);
+.chatbliss-btn-primary {
+    background: var(--chatbliss-primary);
     color: white;
 }
 
-.mxch-btn-primary:hover {
-    background: var(--mxch-primary-hover);
+.chatbliss-btn-primary:hover {
+    background: var(--chatbliss-primary-hover);
     color: white;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(120, 115, 245, 0.3);
 }
 
-.mxch-btn-secondary {
+.chatbliss-btn-secondary {
     background: white;
-    color: var(--mxch-text-primary);
-    border: 1px solid var(--mxch-input-border);
+    color: var(--chatbliss-text-primary);
+    border: 1px solid var(--chatbliss-input-border);
 }
 
-.mxch-btn-secondary:hover {
+.chatbliss-btn-secondary:hover {
     background: #f8fafc;
     border-color: #c7c7c7;
 }
 
-.mxch-btn-ghost {
+.chatbliss-btn-ghost {
     background: transparent;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
 }
 
-.mxch-btn-ghost:hover {
+.chatbliss-btn-ghost:hover {
     background: #f1f5f9;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
 }
 
-.mxch-btn-sm {
+.chatbliss-btn-sm {
     padding: 6px 12px;
     font-size: 13px;
 }
 
-.mxch-btn-lg {
+.chatbliss-btn-lg {
     padding: 12px 24px;
     font-size: 15px;
 }
 
-.mxch-btn-icon {
+.chatbliss-btn-icon {
     width: 18px;
     height: 18px;
 }
@@ -1224,11 +1224,11 @@
 /* ==========================================================================
    Content Sections (hidden by default, shown when active)
    ========================================================================== */
-.mxch-section {
+.chatbliss-section {
     display: none;
 }
 
-.mxch-section.active {
+.chatbliss-section.active {
     display: block;
     animation: mxcFadeIn 0.2s ease;
 }
@@ -1247,42 +1247,42 @@
 /* ==========================================================================
    Info Notices
    ========================================================================== */
-.mxch-notice {
+.chatbliss-notice {
     display: flex;
     align-items: flex-start;
-    gap: var(--mxch-spacing-sm);
-    padding: var(--mxch-spacing-md);
-    border-radius: var(--mxch-radius-md);
+    gap: var(--chatbliss-spacing-sm);
+    padding: var(--chatbliss-spacing-md);
+    border-radius: var(--chatbliss-radius-md);
     font-size: 13px;
     line-height: 1.5;
 }
 
-.mxch-notice-icon {
+.chatbliss-notice-icon {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
     margin-top: 1px;
 }
 
-.mxch-notice-info {
+.chatbliss-notice-info {
     background: #eff6ff;
     color: #1e40af;
     border: 1px solid #bfdbfe;
 }
 
-.mxch-notice-warning {
+.chatbliss-notice-warning {
     background: #fffbeb;
     color: #92400e;
     border: 1px solid #fde68a;
 }
 
-.mxch-notice-success {
+.chatbliss-notice-success {
     background: #ecfdf5;
     color: #065f46;
     border: 1px solid #a7f3d0;
 }
 
-.mxch-notice-error {
+.chatbliss-notice-error {
     background: #fef2f2;
     color: #991b1b;
     border: 1px solid #fecaca;
@@ -1291,140 +1291,140 @@
 /* ==========================================================================
    Quick Questions List
    ========================================================================== */
-.mxch-quick-questions {
+.chatbliss-quick-questions {
     display: flex;
     flex-direction: column;
-    gap: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
 }
 
-.mxch-quick-question-item {
+.chatbliss-quick-question-item {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-sm);
-    padding: var(--mxch-spacing-sm);
+    gap: var(--chatbliss-spacing-sm);
+    padding: var(--chatbliss-spacing-sm);
     background: #f8fafc;
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-md);
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-md);
 }
 
-.mxch-quick-question-item .mxch-input {
+.chatbliss-quick-question-item .chatbliss-input {
     flex: 1;
     background: white;
 }
 
-.mxch-quick-question-remove {
+.chatbliss-quick-question-remove {
     padding: 6px;
     background: none;
     border: none;
-    color: var(--mxch-text-muted);
+    color: var(--chatbliss-text-muted);
     cursor: pointer;
-    border-radius: var(--mxch-radius-sm);
-    transition: all var(--mxch-transition-fast);
+    border-radius: var(--chatbliss-radius-sm);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-quick-question-remove:hover {
+.chatbliss-quick-question-remove:hover {
     background: #fee2e2;
-    color: var(--mxch-error);
+    color: var(--chatbliss-error);
 }
 
-.mxch-quick-question-add {
+.chatbliss-quick-question-add {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--mxch-spacing-xs);
-    padding: var(--mxch-spacing-sm);
-    border: 2px dashed var(--mxch-card-border);
-    border-radius: var(--mxch-radius-md);
-    color: var(--mxch-text-muted);
+    gap: var(--chatbliss-spacing-xs);
+    padding: var(--chatbliss-spacing-sm);
+    border: 2px dashed var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-md);
+    color: var(--chatbliss-text-muted);
     background: none;
     cursor: pointer;
     font-size: 13px;
-    transition: all var(--mxch-transition-fast);
+    transition: all var(--chatbliss-transition-fast);
 }
 
-.mxch-quick-question-add:hover {
-    border-color: var(--mxch-primary);
-    color: var(--mxch-primary);
-    background: var(--mxch-primary-lighter);
+.chatbliss-quick-question-add:hover {
+    border-color: var(--chatbliss-primary);
+    color: var(--chatbliss-primary);
+    background: var(--chatbliss-primary-lighter);
 }
 
 /* ==========================================================================
    Tutorials Grid (for YouTube Tutorials section)
    ========================================================================== */
-.mxch-tutorials-grid {
+.chatbliss-tutorials-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--mxch-spacing-lg);
+    gap: var(--chatbliss-spacing-lg);
 }
 
-.mxch-tutorial-card {
+.chatbliss-tutorial-card {
     background: white;
-    border: 1px solid var(--mxch-card-border);
-    border-radius: var(--mxch-radius-lg);
+    border: 1px solid var(--chatbliss-card-border);
+    border-radius: var(--chatbliss-radius-lg);
     overflow: hidden;
-    transition: all var(--mxch-transition);
+    transition: all var(--chatbliss-transition);
 }
 
-.mxch-tutorial-card:hover {
-    box-shadow: var(--mxch-card-shadow-hover);
+.chatbliss-tutorial-card:hover {
+    box-shadow: var(--chatbliss-card-shadow-hover);
     transform: translateY(-2px);
 }
 
-.mxch-tutorial-content {
-    padding: var(--mxch-spacing-md);
+.chatbliss-tutorial-content {
+    padding: var(--chatbliss-spacing-md);
 }
 
-.mxch-tutorial-title {
+.chatbliss-tutorial-title {
     font-size: 15px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
-    margin: 0 0 var(--mxch-spacing-sm) 0;
+    color: var(--chatbliss-text-primary);
+    margin: 0 0 var(--chatbliss-spacing-sm) 0;
 }
 
-.mxch-tutorial-description {
+.chatbliss-tutorial-description {
     font-size: 13px;
-    color: var(--mxch-text-secondary);
-    margin: 0 0 var(--mxch-spacing-md) 0;
+    color: var(--chatbliss-text-secondary);
+    margin: 0 0 var(--chatbliss-spacing-md) 0;
     line-height: 1.5;
 }
 
-.mxch-tutorial-link {
+.chatbliss-tutorial-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--mxch-spacing-xs);
-    color: var(--mxch-primary);
+    gap: var(--chatbliss-spacing-xs);
+    color: var(--chatbliss-primary);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
 
-.mxch-tutorial-link:hover {
+.chatbliss-tutorial-link:hover {
     text-decoration: underline;
 }
 
 /* ==========================================================================
    Autosave Indicator
    ========================================================================== */
-.mxch-autosave-indicator {
+.chatbliss-autosave-indicator {
     display: flex;
     align-items: center;
-    gap: var(--mxch-spacing-xs);
+    gap: var(--chatbliss-spacing-xs);
     font-size: 12px;
-    color: var(--mxch-text-muted);
-    padding: var(--mxch-spacing-xs) var(--mxch-spacing-sm);
+    color: var(--chatbliss-text-muted);
+    padding: var(--chatbliss-spacing-xs) var(--chatbliss-spacing-sm);
     background: #f1f5f9;
     border-radius: 20px;
 }
 
-.mxch-autosave-indicator.saving {
-    color: var(--mxch-warning);
+.chatbliss-autosave-indicator.saving {
+    color: var(--chatbliss-warning);
 }
 
-.mxch-autosave-indicator.saved {
-    color: var(--mxch-success);
+.chatbliss-autosave-indicator.saved {
+    color: var(--chatbliss-success);
 }
 
-.mxch-autosave-dot {
+.chatbliss-autosave-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -1434,21 +1434,21 @@
 /* ==========================================================================
    Mobile Header (Hidden on Desktop)
    ========================================================================== */
-.mxch-mobile-header {
+.chatbliss-mobile-header {
     display: none;
 }
 
 /* ==========================================================================
    Mobile Menu Overlay
    ========================================================================== */
-.mxch-mobile-overlay {
+.chatbliss-mobile-overlay {
     display: none;
 }
 
 /* ==========================================================================
    Mobile Menu Modal
    ========================================================================== */
-.mxch-mobile-menu {
+.chatbliss-mobile-menu {
     display: none;
 }
 
@@ -1456,29 +1456,29 @@
    Responsive Design
    ========================================================================== */
 @media screen and (max-width: 1200px) {
-    .mxch-sidebar {
+    .chatbliss-sidebar {
         width: 220px;
         min-width: 220px;
     }
 
-    .mxch-content {
-        padding: var(--mxch-spacing-lg);
+    .chatbliss-content {
+        padding: var(--chatbliss-spacing-lg);
     }
 }
 
 @media screen and (max-width: 960px) {
     /* Hide desktop sidebar on mobile */
-    .mxch-sidebar {
+    .chatbliss-sidebar {
         display: none;
     }
 
     /* Show mobile header */
-    .mxch-mobile-header {
+    .chatbliss-mobile-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 12px 16px;
-        background: var(--mxch-sidebar-bg);
+        background: var(--chatbliss-sidebar-bg);
         position: sticky;
         top: 0;
         z-index: 100;
@@ -1488,7 +1488,7 @@
         border-image-slice: 1;
     }
 
-    .mxch-mobile-header::before {
+    .chatbliss-mobile-header::before {
         content: '';
         position: absolute;
         top: 0;
@@ -1499,33 +1499,33 @@
         z-index: -1;
     }
 
-    .mxch-mobile-logo {
+    .chatbliss-mobile-logo {
         display: flex;
         align-items: center;
         gap: 8px;
         text-decoration: none;
     }
 
-    .mxch-mobile-logo-icon {
+    .chatbliss-mobile-logo-icon {
         width: 28px;
         height: 28px;
         flex-shrink: 0;
     }
 
-    .mxch-mobile-logo-icon img {
+    .chatbliss-mobile-logo-icon img {
         width: 100%;
         height: 100%;
         object-fit: contain;
     }
 
-    .mxch-mobile-logo-text {
+    .chatbliss-mobile-logo-text {
         font-size: 18px;
         font-weight: 700;
         color: #ffffff;
         letter-spacing: -0.5px;
     }
 
-    .mxch-mobile-menu-btn {
+    .chatbliss-mobile-menu-btn {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1539,12 +1539,12 @@
         transition: background 0.15s ease;
     }
 
-    .mxch-mobile-menu-btn:hover {
+    .chatbliss-mobile-menu-btn:hover {
         background: rgba(255, 255, 255, 0.15);
     }
 
     /* Mobile Overlay */
-    .mxch-mobile-overlay {
+    .chatbliss-mobile-overlay {
         display: block;
         position: fixed;
         top: 46px; /* Account for WordPress admin bar on mobile (46px on smaller screens) */
@@ -1558,13 +1558,13 @@
         transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    .mxch-mobile-overlay.open {
+    .chatbliss-mobile-overlay.open {
         opacity: 1;
         visibility: visible;
     }
 
     /* Mobile Menu Modal */
-    .mxch-mobile-menu {
+    .chatbliss-mobile-menu {
         display: flex;
         flex-direction: column;
         position: fixed;
@@ -1573,7 +1573,7 @@
         bottom: 0;
         width: 300px;
         max-width: 85vw;
-        background: var(--mxch-sidebar-bg);
+        background: var(--chatbliss-sidebar-bg);
         z-index: 999;
         transform: translateX(100%);
         transition: transform 0.3s ease;
@@ -1582,7 +1582,7 @@
         box-sizing: border-box;
     }
 
-    .mxch-mobile-menu::before {
+    .chatbliss-mobile-menu::before {
         content: '';
         position: absolute;
         top: 0;
@@ -1594,11 +1594,11 @@
         pointer-events: none;
     }
 
-    .mxch-mobile-menu.open {
+    .chatbliss-mobile-menu.open {
         transform: translateX(0);
     }
 
-    .mxch-mobile-menu-header {
+    .chatbliss-mobile-menu-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1610,13 +1610,13 @@
         z-index: 1;
     }
 
-    .mxch-mobile-menu-title {
+    .chatbliss-mobile-menu-title {
         font-size: 16px;
         font-weight: 600;
         color: #ffffff;
     }
 
-    .mxch-mobile-menu-close {
+    .chatbliss-mobile-menu-close {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1630,11 +1630,11 @@
         transition: background 0.15s ease;
     }
 
-    .mxch-mobile-menu-close:hover {
+    .chatbliss-mobile-menu-close:hover {
         background: rgba(255, 255, 255, 0.15);
     }
 
-    .mxch-mobile-menu-nav {
+    .chatbliss-mobile-menu-nav {
         flex: 1;
         overflow-y: auto;
         padding: 16px 0;
@@ -1642,21 +1642,21 @@
         z-index: 1;
     }
 
-    .mxch-mobile-nav-section {
+    .chatbliss-mobile-nav-section {
         margin-bottom: 8px;
     }
 
-    .mxch-mobile-nav-section-title {
+    .chatbliss-mobile-nav-section-title {
         font-size: 11px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: var(--mxch-sidebar-text);
+        color: var(--chatbliss-sidebar-text);
         padding: 12px 20px 8px;
         opacity: 0.7;
     }
 
-    .mxch-mobile-nav-link {
+    .chatbliss-mobile-nav-link {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -1664,7 +1664,7 @@
         padding: 12px 20px;
         background: none;
         border: none;
-        color: var(--mxch-sidebar-text);
+        color: var(--chatbliss-sidebar-text);
         font-size: 14px;
         font-weight: 500;
         text-align: left;
@@ -1672,53 +1672,53 @@
         transition: all 0.15s ease;
     }
 
-    .mxch-mobile-nav-link:hover {
+    .chatbliss-mobile-nav-link:hover {
         background: rgba(255, 255, 255, 0.05);
         color: #ffffff;
     }
 
-    .mxch-mobile-nav-link.active {
-        background: var(--mxch-sidebar-active-bg);
+    .chatbliss-mobile-nav-link.active {
+        background: var(--chatbliss-sidebar-active-bg);
         color: #ffffff;
     }
 
-    .mxch-mobile-nav-link.expanded {
+    .chatbliss-mobile-nav-link.expanded {
         background: rgba(255, 255, 255, 0.05);
         color: #ffffff;
     }
 
-    .mxch-mobile-nav-link span {
+    .chatbliss-mobile-nav-link span {
         flex: 1;
     }
 
     /* Prevent addon status dot from expanding - override flex: 1 from above */
-    .mxch-mobile-nav-link .mxch-addon-status-dot {
+    .chatbliss-mobile-nav-link .chatbliss-addon-status-dot {
         flex: 0 0 8px;
         width: 8px;
         height: 8px;
     }
 
-    .mxch-mobile-nav-arrow {
+    .chatbliss-mobile-nav-arrow {
         opacity: 0.5;
         transition: transform 0.2s ease;
     }
 
-    .mxch-mobile-nav-link.expanded .mxch-mobile-nav-arrow {
+    .chatbliss-mobile-nav-link.expanded .chatbliss-mobile-nav-arrow {
         transform: rotate(90deg);
         opacity: 1;
     }
 
     /* Mobile Sub Navigation */
-    .mxch-mobile-nav-sub {
+    .chatbliss-mobile-nav-sub {
         display: none;
         background: rgba(0, 0, 0, 0.2);
     }
 
-    .mxch-mobile-nav-sub.expanded {
+    .chatbliss-mobile-nav-sub.expanded {
         display: block;
     }
 
-    .mxch-mobile-nav-sub-link {
+    .chatbliss-mobile-nav-sub-link {
         display: flex;
         align-items: center;
         gap: 8px;
@@ -1726,14 +1726,14 @@
         padding: 10px 20px 10px 52px;
         background: none;
         border: none;
-        color: var(--mxch-sidebar-text);
+        color: var(--chatbliss-sidebar-text);
         font-size: 13px;
         text-align: left;
         cursor: pointer;
         transition: all 0.15s ease;
     }
 
-    .mxch-mobile-nav-sub-link::before {
+    .chatbliss-mobile-nav-sub-link::before {
         content: '';
         width: 6px;
         height: 6px;
@@ -1742,23 +1742,23 @@
         opacity: 0.4;
     }
 
-    .mxch-mobile-nav-sub-link:hover {
+    .chatbliss-mobile-nav-sub-link:hover {
         background: rgba(255, 255, 255, 0.03);
         color: #ffffff;
     }
 
-    .mxch-mobile-nav-sub-link.active {
-        color: var(--mxch-primary);
+    .chatbliss-mobile-nav-sub-link.active {
+        color: var(--chatbliss-primary);
         background: rgba(120, 115, 245, 0.1);
     }
 
-    .mxch-mobile-nav-sub-link.active::before {
+    .chatbliss-mobile-nav-sub-link.active::before {
         opacity: 1;
-        background: var(--mxch-primary);
+        background: var(--chatbliss-primary);
     }
 
     /* Mobile Menu Footer */
-    .mxch-mobile-menu-footer {
+    .chatbliss-mobile-menu-footer {
         padding: 16px 20px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         position: relative;
@@ -1768,14 +1768,14 @@
         overflow: hidden;
     }
 
-    .mxch-mobile-upgrade-btn {
+    .chatbliss-mobile-upgrade-btn {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
         width: 100%;
         padding: 12px 16px;
-        background: linear-gradient(135deg, var(--mxch-primary), #a78bfa);
+        background: linear-gradient(135deg, var(--chatbliss-primary), #a78bfa);
         border-radius: 8px;
         color: white;
         text-decoration: none;
@@ -1786,14 +1786,14 @@
         max-width: 100%;
     }
 
-    .mxch-mobile-upgrade-btn:hover {
+    .chatbliss-mobile-upgrade-btn:hover {
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(120, 115, 245, 0.4);
         color: white;
     }
 
     /* Adjust main layout for mobile */
-    .mxch-admin-wrapper {
+    .chatbliss-admin-wrapper {
         flex-direction: column;
         position: fixed;
         left: 0;
@@ -1801,57 +1801,57 @@
         overflow: auto;
     }
 
-    .mxch-content {
+    .chatbliss-content {
         height: auto;
         overflow: visible;
-        padding: var(--mxch-spacing-lg);
+        padding: var(--chatbliss-spacing-lg);
         width: 100%;
         box-sizing: border-box;
     }
 
     /* Center content sections on mobile */
-    .mxch-content-section {
+    .chatbliss-content-section {
         max-width: 100%;
         margin-left: auto;
         margin-right: auto;
     }
 
-    .mxch-rate-limit-controls {
+    .chatbliss-rate-limit-controls {
         flex-direction: column;
     }
 
     /* Card headers stack on mobile */
-    .mxch-card-header {
+    .chatbliss-card-header {
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
     }
 
     /* Content header adjustments */
-    .mxch-content-header {
-        margin-bottom: var(--mxch-spacing-md);
+    .chatbliss-content-header {
+        margin-bottom: var(--chatbliss-spacing-md);
     }
 
-    .mxch-content-title {
+    .chatbliss-content-title {
         font-size: 20px;
     }
 }
 
 @media screen and (max-width: 600px) {
-    .mxch-content {
-        padding: var(--mxch-spacing-md);
+    .chatbliss-content {
+        padding: var(--chatbliss-spacing-md);
     }
 
-    .mxch-card-body {
-        padding: var(--mxch-spacing-md);
+    .chatbliss-card-body {
+        padding: var(--chatbliss-spacing-md);
     }
 
-    .mxch-card {
+    .chatbliss-card {
         margin-left: 0;
         margin-right: 0;
     }
 
-    .mxch-pro-banner {
+    .chatbliss-pro-banner {
         flex-direction: column;
         text-align: center;
         padding: 16px;
@@ -1861,20 +1861,20 @@
         box-sizing: border-box;
     }
 
-    .mxch-pro-banner-content {
+    .chatbliss-pro-banner-content {
         max-width: 100%;
     }
 
-    .mxch-pro-banner-title {
+    .chatbliss-pro-banner-title {
         justify-content: center;
         font-size: 13px;
     }
 
-    .mxch-pro-banner-text {
+    .chatbliss-pro-banner-text {
         font-size: 12px;
     }
 
-    .mxch-pro-banner-btn {
+    .chatbliss-pro-banner-btn {
         width: auto;
         max-width: 100%;
         padding: 10px 16px;
@@ -1883,15 +1883,15 @@
         box-sizing: border-box;
     }
 
-    .mxch-field-row {
+    .chatbliss-field-row {
         flex-direction: column;
     }
 
-    .mxch-api-key-wrapper {
+    .chatbliss-api-key-wrapper {
         flex-direction: column;
     }
 
-    .mxch-mobile-menu {
+    .chatbliss-mobile-menu {
         width: 100%;
         max-width: 100%;
     }
@@ -1900,32 +1900,32 @@
 /* ==========================================================================
    WordPress Admin Overrides
    ========================================================================== */
-.mxch-admin-wrapper .form-table {
+.chatbliss-admin-wrapper .form-table {
     margin: 0;
 }
 
-.mxch-admin-wrapper .form-table th {
+.chatbliss-admin-wrapper .form-table th {
     padding: 0;
     width: auto;
 }
 
-.mxch-admin-wrapper .form-table td {
+.chatbliss-admin-wrapper .form-table td {
     padding: 0;
 }
 
-.mxch-admin-wrapper .form-table tr {
+.chatbliss-admin-wrapper .form-table tr {
     display: block;
-    margin-bottom: var(--mxch-spacing-lg);
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-admin-wrapper .form-table tr:last-child {
+.chatbliss-admin-wrapper .form-table tr:last-child {
     margin-bottom: 0;
 }
 
 /* ==========================================================================
    Autosave Feedback Indicators
    ========================================================================== */
-.mxch-admin-wrapper .feedback-container {
+.chatbliss-admin-wrapper .feedback-container {
     display: inline-flex;
     align-items: center;
     margin-left: 10px;
@@ -1934,18 +1934,18 @@
     vertical-align: middle;
 }
 
-.mxch-admin-wrapper .saving-spinner {
+.chatbliss-admin-wrapper .saving-spinner {
     width: 16px;
     height: 16px;
     border: 2px solid #e2e8f0;
-    border-top-color: var(--mxch-primary);
+    border-top-color: var(--chatbliss-primary);
     border-radius: 50%;
     animation: mxcSpin 0.6s linear infinite;
 }
 
-.mxch-admin-wrapper .success-icon {
+.chatbliss-admin-wrapper .success-icon {
     display: none;
-    color: var(--mxch-success);
+    color: var(--chatbliss-success);
     font-size: 16px;
     font-weight: bold;
     margin-left: 5px;
@@ -1958,17 +1958,17 @@
 }
 
 /* Ensure feedback container appears inline with toggles */
-.mxch-admin-wrapper .toggle-switch + .feedback-container,
-.mxch-admin-wrapper .chatbliss-toggle-switch + .feedback-container,
-.mxch-admin-wrapper label.toggle-switch ~ .feedback-container {
+.chatbliss-admin-wrapper .toggle-switch + .feedback-container,
+.chatbliss-admin-wrapper .chatbliss-toggle-switch + .feedback-container,
+.chatbliss-admin-wrapper label.toggle-switch ~ .feedback-container {
     display: inline-flex;
     vertical-align: middle;
 }
 
 /* Position feedback near inputs - use inline for form-table context */
-.mxch-admin-wrapper .form-table input + .feedback-container,
-.mxch-admin-wrapper .form-table select + .feedback-container,
-.mxch-admin-wrapper .form-table textarea + .feedback-container {
+.chatbliss-admin-wrapper .form-table input + .feedback-container,
+.chatbliss-admin-wrapper .form-table select + .feedback-container,
+.chatbliss-admin-wrapper .form-table textarea + .feedback-container {
     position: relative;
     display: inline-flex;
     vertical-align: middle;
@@ -1979,9 +1979,9 @@
 }
 
 /* Position feedback near inputs - absolute for card layouts with field-control */
-.mxch-admin-wrapper .mxch-field-control input + .feedback-container,
-.mxch-admin-wrapper .mxch-field-control select + .feedback-container,
-.mxch-admin-wrapper .mxch-field-control textarea + .feedback-container {
+.chatbliss-admin-wrapper .chatbliss-field-control input + .feedback-container,
+.chatbliss-admin-wrapper .chatbliss-field-control select + .feedback-container,
+.chatbliss-admin-wrapper .chatbliss-field-control textarea + .feedback-container {
     position: absolute;
     right: -30px;
     top: 50%;
@@ -1989,12 +1989,12 @@
 }
 
 /* Make input containers relative for absolute positioning */
-.mxch-admin-wrapper .mxch-field-control {
+.chatbliss-admin-wrapper .chatbliss-field-control {
     position: relative;
 }
 
 /* Feedback inside slider container */
-.mxch-admin-wrapper .slider-container + .feedback-container {
+.chatbliss-admin-wrapper .slider-container + .feedback-container {
     margin-left: 15px;
 }
 
@@ -2025,11 +2025,11 @@
 
 @keyframes chatblissCountPulse {
     0% {
-        color: var(--mxch-primary);
+        color: var(--chatbliss-primary);
         transform: scale(1.2);
     }
     100% {
-        color: var(--mxch-text-secondary);
+        color: var(--chatbliss-text-secondary);
         transform: scale(1);
     }
 }
@@ -2042,11 +2042,11 @@
 @keyframes chatblissSidebarCountPulse {
     0% {
         transform: scale(1.3);
-        background: var(--mxch-success);
+        background: var(--chatbliss-success);
     }
     100% {
         transform: scale(1);
-        background: var(--mxch-primary);
+        background: var(--chatbliss-primary);
     }
 }
 
@@ -2055,7 +2055,7 @@
    ========================================================================== */
 
 /* Sidebar Upgrade Button - v2 (Concise) */
-.mxch-sidebar-upgrade-v2 {
+.chatbliss-sidebar-upgrade-v2 {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2063,7 +2063,7 @@
     padding: 10px 16px;
     background: rgba(120, 115, 245, 0.1);
     border: 1px solid rgba(120, 115, 245, 0.25);
-    border-radius: var(--mxch-radius-md);
+    border-radius: var(--chatbliss-radius-md);
     color: #c4c1ff;
     text-decoration: none;
     font-size: 13px;
@@ -2072,31 +2072,31 @@
     position: relative;
 }
 
-.mxch-sidebar-upgrade-v2:hover {
+.chatbliss-sidebar-upgrade-v2:hover {
     background: rgba(120, 115, 245, 0.2);
     border-color: rgba(120, 115, 245, 0.5);
     color: #ffffff;
     text-decoration: none;
 }
 
-.mxch-sidebar-upgrade-v2:focus {
+.chatbliss-sidebar-upgrade-v2:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(120, 115, 245, 0.4);
 }
 
-.mxch-sidebar-upgrade-v2 svg {
+.chatbliss-sidebar-upgrade-v2 svg {
     width: 14px;
     height: 14px;
     opacity: 0.8;
     flex-shrink: 0;
 }
 
-.mxch-sidebar-upgrade-v2:hover svg {
+.chatbliss-sidebar-upgrade-v2:hover svg {
     opacity: 1;
 }
 
 /* Pro Banner - v2 (Clean & Minimal) */
-.mxch-pro-banner-v2 {
+.chatbliss-pro-banner-v2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2104,11 +2104,11 @@
     padding: 14px 20px;
     background: linear-gradient(135deg, rgba(120, 115, 245, 0.08) 0%, rgba(167, 139, 250, 0.06) 100%);
     border: 1px solid rgba(120, 115, 245, 0.15);
-    border-radius: var(--mxch-radius-md);
-    margin-bottom: var(--mxch-spacing-lg);
+    border-radius: var(--chatbliss-radius-md);
+    margin-bottom: var(--chatbliss-spacing-lg);
 }
 
-.mxch-pro-banner-v2-content {
+.chatbliss-pro-banner-v2-content {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -2116,48 +2116,48 @@
     min-width: 0;
 }
 
-.mxch-pro-banner-v2-icon {
+.chatbliss-pro-banner-v2-icon {
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--mxch-primary) 0%, #a78bfa 100%);
+    background: linear-gradient(135deg, var(--chatbliss-primary) 0%, #a78bfa 100%);
     border-radius: 8px;
     flex-shrink: 0;
 }
 
-.mxch-pro-banner-v2-icon svg {
+.chatbliss-pro-banner-v2-icon svg {
     width: 16px;
     height: 16px;
     color: white;
 }
 
-.mxch-pro-banner-v2-text {
+.chatbliss-pro-banner-v2-text {
     flex: 1;
     min-width: 0;
 }
 
-.mxch-pro-banner-v2-title {
+.chatbliss-pro-banner-v2-title {
     font-size: 14px;
     font-weight: 600;
-    color: var(--mxch-text-primary);
+    color: var(--chatbliss-text-primary);
     margin: 0 0 2px 0;
 }
 
-.mxch-pro-banner-v2-desc {
+.chatbliss-pro-banner-v2-desc {
     font-size: 12px;
-    color: var(--mxch-text-secondary);
+    color: var(--chatbliss-text-secondary);
     margin: 0;
     line-height: 1.4;
 }
 
-.mxch-pro-banner-v2-btn {
+.chatbliss-pro-banner-v2-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 8px 16px;
-    background: var(--mxch-primary);
+    background: var(--chatbliss-primary);
     color: white;
     font-size: 13px;
     font-weight: 500;
@@ -2168,38 +2168,38 @@
     flex-shrink: 0;
 }
 
-.mxch-pro-banner-v2-btn:hover {
-    background: var(--mxch-primary-hover);
+.chatbliss-pro-banner-v2-btn:hover {
+    background: var(--chatbliss-primary-hover);
     color: white;
     text-decoration: none;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(120, 115, 245, 0.3);
 }
 
-.mxch-pro-banner-v2-btn:focus {
+.chatbliss-pro-banner-v2-btn:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(120, 115, 245, 0.3);
 }
 
-.mxch-pro-banner-v2-btn svg {
+.chatbliss-pro-banner-v2-btn svg {
     width: 14px;
     height: 14px;
 }
 
 /* Mobile responsive for v2 banner */
 @media screen and (max-width: 600px) {
-    .mxch-pro-banner-v2 {
+    .chatbliss-pro-banner-v2 {
         flex-direction: column;
         text-align: center;
         padding: 16px;
         gap: 12px;
     }
 
-    .mxch-pro-banner-v2-content {
+    .chatbliss-pro-banner-v2-content {
         flex-direction: column;
     }
 
-    .mxch-pro-banner-v2-btn {
+    .chatbliss-pro-banner-v2-btn {
         width: 100%;
         justify-content: center;
     }
@@ -2231,7 +2231,7 @@
     max-height: 400px;
     overflow-y: auto;
     background: #f8fafc;
-    border: 1px solid var(--mxch-card-border, #e2e4e9);
+    border: 1px solid var(--chatbliss-card-border, #e2e4e9);
     border-radius: 8px;
     padding: 0;
 }
@@ -2335,13 +2335,13 @@
 }
 
 /* Settings Tools Grid */
-.mxch-tools-grid {
+.chatbliss-tools-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
 }
 
-.mxch-tool-item {
+.chatbliss-tool-item {
     display: flex;
     gap: 16px;
     padding: 20px;
@@ -2351,21 +2351,21 @@
     transition: all 0.2s ease;
 }
 
-.mxch-tool-item:hover {
-    border-color: var(--mxch-primary, #7873f5);
+.chatbliss-tool-item:hover {
+    border-color: var(--chatbliss-primary, #7873f5);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.mxch-tool-item-danger {
+.chatbliss-tool-item-danger {
     border-color: #fecaca;
     background: #fef2f2;
 }
 
-.mxch-tool-item-danger:hover {
+.chatbliss-tool-item-danger:hover {
     border-color: #ef4444;
 }
 
-.mxch-tool-icon {
+.chatbliss-tool-icon {
     flex-shrink: 0;
     width: 48px;
     height: 48px;
@@ -2374,22 +2374,22 @@
     justify-content: center;
     background: #ffffff;
     border-radius: 10px;
-    color: var(--mxch-primary, #7873f5);
+    color: var(--chatbliss-primary, #7873f5);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.mxch-tool-item-danger .mxch-tool-icon {
+.chatbliss-tool-item-danger .chatbliss-tool-icon {
     color: #ef4444;
 }
 
-.mxch-tool-content h4 {
+.chatbliss-tool-content h4 {
     margin: 0 0 6px;
     font-size: 15px;
     font-weight: 600;
     color: #1e293b;
 }
 
-.mxch-tool-content p {
+.chatbliss-tool-content p {
     margin: 0 0 12px;
     font-size: 13px;
     color: #64748b;
@@ -2397,19 +2397,19 @@
 }
 
 /* Danger Button */
-.mxch-btn-danger {
+.chatbliss-btn-danger {
     background: #ef4444 !important;
     color: #ffffff !important;
     border-color: #ef4444 !important;
 }
 
-.mxch-btn-danger:hover {
+.chatbliss-btn-danger:hover {
     background: #dc2626 !important;
     border-color: #dc2626 !important;
 }
 
 /* Badge Styles */
-.mxch-badge {
+.chatbliss-badge {
     display: inline-flex;
     align-items: center;
     padding: 4px 10px;
@@ -2420,23 +2420,23 @@
     color: #475569;
 }
 
-.mxch-badge-warning {
+.chatbliss-badge-warning {
     background: #fef3c7;
     color: #92400e;
 }
 
-.mxch-badge-success {
+.chatbliss-badge-success {
     background: #d1fae5;
     color: #065f46;
 }
 
-.mxch-badge-error {
+.chatbliss-badge-error {
     background: #fee2e2;
     color: #991b1b;
 }
 
 /* Modal Styles */
-.mxch-modal {
+.chatbliss-modal {
     position: fixed;
     top: 0;
     left: 0;
@@ -2448,7 +2448,7 @@
     justify-content: center;
 }
 
-.mxch-modal-backdrop {
+.chatbliss-modal-backdrop {
     position: absolute;
     top: 0;
     left: 0;
@@ -2457,7 +2457,7 @@
     background: rgba(0, 0, 0, 0.5);
 }
 
-.mxch-modal-content {
+.chatbliss-modal-content {
     position: relative;
     width: 100%;
     max-width: 480px;
@@ -2467,7 +2467,7 @@
     margin: 20px;
 }
 
-.mxch-modal-header {
+.chatbliss-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2475,14 +2475,14 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
-.mxch-modal-header h3 {
+.chatbliss-modal-header h3 {
     margin: 0;
     font-size: 18px;
     font-weight: 600;
     color: #1e293b;
 }
 
-.mxch-modal-close {
+.chatbliss-modal-close {
     width: 32px;
     height: 32px;
     display: flex;
@@ -2497,16 +2497,16 @@
     transition: all 0.2s ease;
 }
 
-.mxch-modal-close:hover {
+.chatbliss-modal-close:hover {
     background: #f1f5f9;
     color: #1e293b;
 }
 
-.mxch-modal-body {
+.chatbliss-modal-body {
     padding: 24px;
 }
 
-.mxch-modal-footer {
+.chatbliss-modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
@@ -2517,7 +2517,7 @@
 }
 
 /* Input in modal */
-.mxch-input {
+.chatbliss-input {
     width: 100%;
     padding: 10px 14px;
     font-size: 14px;
@@ -2526,24 +2526,24 @@
     transition: all 0.2s ease;
 }
 
-.mxch-input:focus {
+.chatbliss-input:focus {
     outline: none;
-    border-color: var(--mxch-primary, #7873f5);
+    border-color: var(--chatbliss-primary, #7873f5);
     box-shadow: 0 0 0 3px rgba(120, 115, 245, 0.1);
 }
 
 /* Responsive adjustments for tools */
 @media screen and (max-width: 768px) {
-    .mxch-tools-grid {
+    .chatbliss-tools-grid {
         grid-template-columns: 1fr;
     }
 
-    .mxch-tool-item {
+    .chatbliss-tool-item {
         flex-direction: column;
         text-align: center;
     }
 
-    .mxch-tool-icon {
+    .chatbliss-tool-icon {
         margin: 0 auto;
     }
 
@@ -2551,7 +2551,7 @@
         max-height: 300px;
     }
 
-    .mxch-modal-content {
+    .chatbliss-modal-content {
         margin: 10px;
     }
 }

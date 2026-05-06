@@ -1080,7 +1080,7 @@ public function chatbliss_handle_chat_request() {
     // This allows actions/forms to return JSON responses without header conflicts
 
     // Check if MX Chat Moderation is active
-    if (class_exists('MX_Chat_Moderation')) {
+    if (class_exists('ChatBliss_Moderation')) {
         // Get user email and IP
         $user_email = '';
         $user_ip = $_SERVER['REMOTE_ADDR'];
@@ -1092,7 +1092,7 @@ public function chatbliss_handle_chat_request() {
         }
 
         // Create ban handler instance
-        $ban_handler = new MX_Chat_Ban_Handler();
+        $ban_handler = new ChatBliss_Ban_Handler();
 
         // Check if user is banned by IP
         if ($ban_handler->check_ban($user_ip, 'ip')) {
