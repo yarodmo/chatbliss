@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node
+node_modules/
+npm-debug.log
+
+# WordPress
+*.log
+*.bak
+*.tmp
+
+# Secrets / env
+.env
+*.env
+secrets.php
