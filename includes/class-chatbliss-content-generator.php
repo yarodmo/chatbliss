@@ -586,7 +586,7 @@ class ChatBliss_Content_Generator {
         $current_css     = get_post_meta($post_id, '_chatbliss_content_css', true);
 
         // Build the edit prompt — send both CSS and HTML so AI can edit either
-        $system_prompt = "You are a content editor. You have an existing page that uses a CSS-first approach: a <style> block with mxg- prefixed classes followed by clean HTML.\n\nApply ONLY the requested change and return the complete updated output. Do not add commentary — return ONLY the updated <style> block + HTML.\n\nIMPORTANT RULES:\n- Keep the same overall structure\n- Only change what the user specifically asks for\n- Return the complete output (not just the changed part)\n- If the user asks to change the title, update the <h1> in the HTML\n- Maintain the <style> block — update CSS rules if the edit requires style changes\n- ALL class names must use the mxg- prefix\n- Do NOT add inline styles — all styling stays in the <style> block\n- Do NOT include HTML comments\n- Do NOT generate a <header>, <footer>, or <nav>";
+        $system_prompt = "You are a content editor. You have an existing page that uses a CSS-first approach: a <style> block with cbg- prefixed classes followed by clean HTML.\n\nApply ONLY the requested change and return the complete updated output. Do not add commentary — return ONLY the updated <style> block + HTML.\n\nIMPORTANT RULES:\n- Keep the same overall structure\n- Only change what the user specifically asks for\n- Return the complete output (not just the changed part)\n- If the user asks to change the title, update the <h1> in the HTML\n- Maintain the <style> block — update CSS rules if the edit requires style changes\n- ALL class names must use the cbg- prefix\n- Do NOT add inline styles — all styling stays in the <style> block\n- Do NOT include HTML comments\n- Do NOT generate a <header>, <footer>, or <nav>";
 
         // Strip embedded boilerplate CSS from post_content (Layer 1/2 + marker)
         // so the AI only sees the clean AI CSS + HTML
@@ -1530,7 +1530,7 @@ class ChatBliss_Content_Generator {
     /**
      * System prompt optimized for landing page generation (CSS-first approach).
      *
-     * The AI outputs a <style> block with ALL CSS using mxg- prefixed classes,
+     * The AI outputs a <style> block with ALL CSS using cbg- prefixed classes,
      * followed by clean semantic HTML referencing those classes. No inline styles.
      */
     private function get_landing_page_prompt($has_images = false) {
@@ -1540,7 +1540,7 @@ class ChatBliss_Content_Generator {
 - You MUST use ONLY those exact image URLs — copy them character for character into your <img> tags
 - NEVER invent, guess, or fabricate ANY image URLs
 - If a section has no image_url, do NOT add an image for that section
-- Format: <img class="mxg-img" src="EXACT_URL_FROM_PLAN" alt="descriptive alt text">'
+- Format: <img class="cbg-img" src="EXACT_URL_FROM_PLAN" alt="descriptive alt text">'
             : 'IMAGES:
 - Do NOT include any <img> tags at all
 - Do NOT add any images, placeholders, or image URLs
@@ -1555,42 +1555,42 @@ YOUR OUTPUT FORMAT — you MUST follow this exactly:
 3. Return ONLY the <style> block followed by the HTML — no markdown, no code fences, no commentary
 
 CSS RULES:
-- ALL class names MUST start with "mxg-" prefix (e.g. mxg-hero, mxg-card, mxg-btn-primary)
+- ALL class names MUST start with "cbg-" prefix (e.g. cbg-hero, cbg-card, cbg-btn-primary)
 - Do NOT use any inline styles on HTML elements — put ALL styling in the <style> block
 - Do NOT set font-family on anything (inherit from the WordPress theme)
 - Include responsive @media queries inside your <style> block:
   - @media (max-width: 768px) — tablet breakpoint (stack columns, reduce font sizes, adjust padding)
   - @media (max-width: 480px) — mobile breakpoint (further reduce sizes)
 - Use these required class names (we add responsive overrides for them):
-  - mxg-container — inner content wrapper (max-width: 1200px; margin: 0 auto)
-  - mxg-row — flex row for side-by-side layouts
-  - mxg-col — each column in an mxg-row
-  - mxg-grid — flex-wrap grid for cards
-  - mxg-card — each card in an mxg-grid
-  - mxg-hero-heading — the main h1 in the hero section
-  - mxg-section-heading — h2 section headings
-- You may create additional mxg- classes as needed (e.g. mxg-hero, mxg-cta-section, mxg-btn-primary, mxg-subtitle, mxg-features)
+  - cbg-container — inner content wrapper (max-width: 1200px; margin: 0 auto)
+  - cbg-row — flex row for side-by-side layouts
+  - cbg-col — each column in an cbg-row
+  - cbg-grid — flex-wrap grid for cards
+  - cbg-card — each card in an cbg-grid
+  - cbg-hero-heading — the main h1 in the hero section
+  - cbg-section-heading — h2 section headings
+- You may create additional cbg- classes as needed (e.g. cbg-hero, cbg-cta-section, cbg-btn-primary, cbg-subtitle, cbg-features)
 
 DESIGN SYSTEM:
-- Wrap everything in <div class="mxg-wrapper">
+- Wrap everything in <div class="cbg-wrapper">
 - Each <section> should be full-width with its own background color/gradient
-- Inside each section: <div class="mxg-container">
-- For side-by-side layouts: <div class="mxg-row"> with <div class="mxg-col"> children
-- For card grids: <div class="mxg-grid"> with <div class="mxg-card"> children
+- Inside each section: <div class="cbg-container">
+- For side-by-side layouts: <div class="cbg-row"> with <div class="cbg-col"> children
+- For card grids: <div class="cbg-grid"> with <div class="cbg-card"> children
 
 HERO SECTION:
 - Full-width dark or gradient background
-- Two-column layout (mxg-row): text column + visual/feature column
-- Large h1 with class="mxg-hero-heading" (3rem+ on desktop)
+- Two-column layout (cbg-row): text column + visual/feature column
+- Large h1 with class="cbg-hero-heading" (3rem+ on desktop)
 - Subheading paragraph
-- CTA buttons (mxg-btn-primary, mxg-btn-secondary)
+- CTA buttons (cbg-btn-primary, cbg-btn-secondary)
 - Generous vertical padding (80px+)
 
 CONTENT SECTIONS:
 - Alternate light (#ffffff) and subtle gray (#f8fafc) backgrounds
 - Two-column layouts alternating content left/right
 - Card grids for features/benefits
-- Each section gets its own mxg- class for unique styling
+- Each section gets its own cbg- class for unique styling
 - Write substantive copy in every section — expand each plan key_point into a full sentence or short paragraph (roughly 80-180 words per content section). Do NOT condense the plan into one-line bullets
 - Vary the structure across sections: paragraphs, feature card grids, numbered steps, stat callouts, testimonial quotes, comparison tables, or FAQ blocks where they fit the content
 
@@ -1609,7 +1609,7 @@ CTA SECTION (final):
 
 CRITICAL RULES:
 - ALL styling goes in the <style> block — ZERO inline styles
-- ALL class names use the mxg- prefix — no unprefixed classes
+- ALL class names use the cbg- prefix — no unprefixed classes
 - The <style> block MUST include @media responsive queries
 - No shortcodes, no WordPress-specific markup, no page builder code
 - Use semantic HTML: section, h1-h3, p, a, div, img, ul, li, strong, em
@@ -1624,7 +1624,7 @@ PROMPT;
     /**
      * System prompt optimized for blog post generation (CSS-first approach).
      *
-     * The AI outputs a <style> block with ALL CSS using mxg- prefixed classes,
+     * The AI outputs a <style> block with ALL CSS using cbg- prefixed classes,
      * followed by clean semantic HTML referencing those classes. No inline styles.
      */
     private function get_blog_post_prompt($has_images = false) {
@@ -1634,7 +1634,7 @@ PROMPT;
 - You MUST use ONLY those exact image URLs — copy them character for character into your <img> tags
 - NEVER invent, guess, or fabricate ANY image URLs
 - If a section has no image_url, do NOT add an image for that section
-- Format: <img class="mxg-img" src="EXACT_URL_FROM_PLAN" alt="descriptive alt text">
+- Format: <img class="cbg-img" src="EXACT_URL_FROM_PLAN" alt="descriptive alt text">
 - Place naturally within the content flow between sections'
             : 'IMAGES:
 - Do NOT include any <img> tags at all
@@ -1650,38 +1650,38 @@ YOUR OUTPUT FORMAT — you MUST follow this exactly:
 3. Return ONLY the <style> block followed by the HTML — no markdown, no code fences, no commentary
 
 CSS RULES:
-- ALL class names MUST start with "mxg-" prefix (e.g. mxg-article, mxg-meta, mxg-blockquote, mxg-takeaway)
+- ALL class names MUST start with "cbg-" prefix (e.g. cbg-article, cbg-meta, cbg-blockquote, cbg-takeaway)
 - Do NOT use any inline styles on HTML elements — put ALL styling in the <style> block
 - Do NOT set font-family on anything (inherit from the WordPress theme)
 - Include responsive @media queries inside your <style> block:
   - @media (max-width: 768px) — tablet breakpoint
   - @media (max-width: 480px) — mobile breakpoint
 - Use these required class names (we add responsive overrides for them):
-  - mxg-container — article wrapper (max-width: 800px; margin: 0 auto)
-  - mxg-hero-heading — the main h1
-  - mxg-section-heading — h2 section headings
-- You may create additional mxg- classes as needed (e.g. mxg-meta, mxg-blockquote, mxg-takeaway, mxg-highlight, mxg-img)
+  - cbg-container — article wrapper (max-width: 800px; margin: 0 auto)
+  - cbg-hero-heading — the main h1
+  - cbg-section-heading — h2 section headings
+- You may create additional cbg- classes as needed (e.g. cbg-meta, cbg-blockquote, cbg-takeaway, cbg-highlight, cbg-img)
 
 LAYOUT:
-- Wrap in <article class="mxg-container">
+- Wrap in <article class="cbg-container">
 - Clean, readable blog layout — single column, generous whitespace
 - max-width: 800px, centered, with comfortable padding
 
 HEADER:
-- <h1 class="mxg-hero-heading"> — large, bold title (2.5rem desktop)
-- Meta line below: <p class="mxg-meta"> — publish date, estimated read time, subtle color
+- <h1 class="cbg-hero-heading"> — large, bold title (2.5rem desktop)
+- Meta line below: <p class="cbg-meta"> — publish date, estimated read time, subtle color
 
 BODY CONTENT:
 - Write 1500-3000 words of genuinely useful, well-researched content
-- <h2 class="mxg-section-heading"> for main sections (1.75rem desktop)
-- H3 subheadings with their own mxg- class
+- <h2 class="cbg-section-heading"> for main sections (1.75rem desktop)
+- H3 subheadings with their own cbg- class
 - Well-spaced paragraphs (1.1rem, line-height 1.8)
 - Varied structures: paragraphs, bullet lists, numbered lists, blockquotes, key takeaway boxes
 
 SPECIAL ELEMENTS:
-- Blockquotes: <blockquote class="mxg-blockquote"> with left accent border, subtle background
-- Key takeaway boxes: <div class="mxg-takeaway"> with gradient background, border, rounded corners, bold heading inside
-- Highlighted stats: <span class="mxg-highlight"> with accent color and bold weight
+- Blockquotes: <blockquote class="cbg-blockquote"> with left accent border, subtle background
+- Key takeaway boxes: <div class="cbg-takeaway"> with gradient background, border, rounded corners, bold heading inside
+- Highlighted stats: <span class="cbg-highlight"> with accent color and bold weight
 
 {$image_rules}
 
@@ -1692,7 +1692,7 @@ CONCLUSION:
 
 CRITICAL RULES:
 - ALL styling goes in the <style> block — ZERO inline styles
-- ALL class names use the mxg- prefix — no unprefixed classes
+- ALL class names use the cbg- prefix — no unprefixed classes
 - The <style> block MUST include @media responsive queries
 - No shortcodes, no WordPress-specific markup
 - Write substantive, expert-level content — not generic filler
@@ -1737,7 +1737,7 @@ PROMPT;
             $css .= $this->get_fullwidth_reset_css();
         }
 
-        // Layer 2: mxg- isolation + responsive overrides
+        // Layer 2: cbg- isolation + responsive overrides
         $css .= $this->get_isolation_css();
 
         // Layer 3: AI-generated CSS
@@ -1930,32 +1930,32 @@ article .entry-content,
     }
 
     /**
-     * Layer 2: CSS isolation + responsive overrides for mxg- classes.
+     * Layer 2: CSS isolation + responsive overrides for cbg- classes.
      */
     private function get_isolation_css() {
         return '/* ChatBliss — CSS Isolation & Responsive Overrides */
-.mxg-wrapper { box-sizing: border-box; }
-.mxg-wrapper *, .mxg-wrapper *::before, .mxg-wrapper *::after { box-sizing: inherit; }
-.mxg-wrapper img { max-width: 100%; height: auto; }
-.mxg-wrapper section { clear: both; }
-.mxg-row { display: flex; flex-wrap: wrap; }
-.mxg-col { min-width: 0; }
-.mxg-grid { display: flex; flex-wrap: wrap; }
-.mxg-container { box-sizing: border-box; width: 100%; }
+.cbg-wrapper { box-sizing: border-box; }
+.cbg-wrapper *, .cbg-wrapper *::before, .cbg-wrapper *::after { box-sizing: inherit; }
+.cbg-wrapper img { max-width: 100%; height: auto; }
+.cbg-wrapper section { clear: both; }
+.cbg-row { display: flex; flex-wrap: wrap; }
+.cbg-col { min-width: 0; }
+.cbg-grid { display: flex; flex-wrap: wrap; }
+.cbg-container { box-sizing: border-box; width: 100%; }
 
 @media (max-width: 768px) {
-    .mxg-row { flex-direction: column !important; gap: 24px !important; }
-    .mxg-col { flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
-    .mxg-hero-heading { font-size: 2.2rem !important; }
-    .mxg-section-heading { font-size: 1.6rem !important; }
-    .mxg-container { padding-left: 20px !important; padding-right: 20px !important; }
-    .mxg-card { flex: 1 1 100% !important; }
-    .mxg-grid { gap: 16px !important; }
+    .cbg-row { flex-direction: column !important; gap: 24px !important; }
+    .cbg-col { flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
+    .cbg-hero-heading { font-size: 2.2rem !important; }
+    .cbg-section-heading { font-size: 1.6rem !important; }
+    .cbg-container { padding-left: 20px !important; padding-right: 20px !important; }
+    .cbg-card { flex: 1 1 100% !important; }
+    .cbg-grid { gap: 16px !important; }
 }
 @media (max-width: 480px) {
-    .mxg-hero-heading { font-size: 1.75rem !important; }
-    .mxg-section-heading { font-size: 1.35rem !important; }
-    .mxg-container { padding-left: 16px !important; padding-right: 16px !important; }
+    .cbg-hero-heading { font-size: 1.75rem !important; }
+    .cbg-section-heading { font-size: 1.35rem !important; }
+    .cbg-container { padding-left: 16px !important; padding-right: 16px !important; }
 }
 ';
     }

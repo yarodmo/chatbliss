@@ -962,62 +962,62 @@ function chatbliss_render_content_page($admin_instance) {
                  ======================================== -->
             <div id="content-templates" class="chatbliss-section">
                 <?php if ($pro_template_generator) : ?>
-                    <div id="mxtpl-container"></div>
+                    <div id="cbtpl-container"></div>
                 <?php else : ?>
                     <style>
-                        .mxtpl-demo-wrap { position: relative; }
-                        .mxtpl-demo-blur { filter: blur(3px); pointer-events: none; user-select: none; opacity: 0.7; padding: 24px; }
-                        .mxtpl-demo-overlay {
+                        .cbtpl-demo-wrap { position: relative; }
+                        .cbtpl-demo-blur { filter: blur(3px); pointer-events: none; user-select: none; opacity: 0.7; padding: 24px; }
+                        .cbtpl-demo-overlay {
                             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
                             z-index: 10; text-align: center; background: rgba(255,255,255,0.95);
                             border-radius: 16px; padding: 40px 48px; box-shadow: 0 8px 40px rgba(120,115,245,0.15);
                             border: 1px solid rgba(120,115,245,0.12); max-width: 460px; width: 90%;
                         }
-                        .mxtpl-demo-overlay h2 { font-size: 22px; font-weight: 700; margin: 0 0 8px; color: #1A202C; }
-                        .mxtpl-demo-overlay p { font-size: 14px; color: #718096; line-height: 1.6; margin: 0 0 20px; }
-                        .mxtpl-demo-badge { display: inline-block; background: linear-gradient(135deg, #fa73e6, #7873f5); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.5px; }
-                        .mxtpl-demo-btn { display: inline-block; background: linear-gradient(135deg, #fa73e6, #7873f5); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 10px; text-decoration: none; box-shadow: 0 4px 14px rgba(120,115,245,0.25); }
-                        .mxtpl-demo-section { margin-bottom: 20px; }
-                        .mxtpl-demo-label { font-size: 14px; font-weight: 700; color: #2D3748; margin-bottom: 8px; }
-                        .mxtpl-demo-textarea { width: 100%; padding: 12px; border: 2px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #4A5568; background: #F7FAFC; resize: none; font-family: inherit; }
-                        .mxtpl-demo-pills { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-                        .mxtpl-demo-pill { background: rgba(120,115,245,0.08); color: #7873f5; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; font-family: monospace; }
-                        .mxtpl-demo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-                        .mxtpl-demo-field { display: flex; flex-direction: column; gap: 4px; }
-                        .mxtpl-demo-field label { font-size: 12px; font-weight: 600; color: #718096; }
-                        .mxtpl-demo-field select, .mxtpl-demo-field input { padding: 8px 10px; border: 2px solid #E2E8F0; border-radius: 6px; font-size: 13px; background: #F7FAFC; }
+                        .cbtpl-demo-overlay h2 { font-size: 22px; font-weight: 700; margin: 0 0 8px; color: #1A202C; }
+                        .cbtpl-demo-overlay p { font-size: 14px; color: #718096; line-height: 1.6; margin: 0 0 20px; }
+                        .cbtpl-demo-badge { display: inline-block; background: linear-gradient(135deg, #fa73e6, #7873f5); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; letter-spacing: 0.5px; }
+                        .cbtpl-demo-btn { display: inline-block; background: linear-gradient(135deg, #fa73e6, #7873f5); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 10px; text-decoration: none; box-shadow: 0 4px 14px rgba(120,115,245,0.25); }
+                        .cbtpl-demo-section { margin-bottom: 20px; }
+                        .cbtpl-demo-label { font-size: 14px; font-weight: 700; color: #2D3748; margin-bottom: 8px; }
+                        .cbtpl-demo-textarea { width: 100%; padding: 12px; border: 2px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #4A5568; background: #F7FAFC; resize: none; font-family: inherit; }
+                        .cbtpl-demo-pills { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+                        .cbtpl-demo-pill { background: rgba(120,115,245,0.08); color: #7873f5; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; font-family: monospace; }
+                        .cbtpl-demo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+                        .cbtpl-demo-field { display: flex; flex-direction: column; gap: 4px; }
+                        .cbtpl-demo-field label { font-size: 12px; font-weight: 600; color: #718096; }
+                        .cbtpl-demo-field select, .cbtpl-demo-field input { padding: 8px 10px; border: 2px solid #E2E8F0; border-radius: 6px; font-size: 13px; background: #F7FAFC; }
                     </style>
-                    <div class="mxtpl-demo-wrap">
-                        <div class="mxtpl-demo-blur">
-                            <div class="mxtpl-demo-section">
-                                <div class="mxtpl-demo-label">1. Upload Data</div>
+                    <div class="cbtpl-demo-wrap">
+                        <div class="cbtpl-demo-blur">
+                            <div class="cbtpl-demo-section">
+                                <div class="cbtpl-demo-label">1. Upload Data</div>
                                 <button style="padding:8px 18px;border:1px solid #E2E8F0;border-radius:8px;background:#F7FAFC;color:#718096;font-size:13px;cursor:default;">Upload CSV</button>
                                 <span style="font-size:12px;color:#10b981;margin-left:8px;">24 rows loaded</span>
                             </div>
-                            <div class="mxtpl-demo-section">
-                                <div class="mxtpl-demo-label">2. Content Source</div>
-                                <div class="mxtpl-demo-pills">
-                                    <span class="mxtpl-demo-pill">{city}</span>
-                                    <span class="mxtpl-demo-pill">{state}</span>
-                                    <span class="mxtpl-demo-pill">{service}</span>
-                                    <span class="mxtpl-demo-pill">{phone}</span>
+                            <div class="cbtpl-demo-section">
+                                <div class="cbtpl-demo-label">2. Content Source</div>
+                                <div class="cbtpl-demo-pills">
+                                    <span class="cbtpl-demo-pill">{city}</span>
+                                    <span class="cbtpl-demo-pill">{state}</span>
+                                    <span class="cbtpl-demo-pill">{service}</span>
+                                    <span class="cbtpl-demo-pill">{phone}</span>
                                 </div>
-                                <textarea class="mxtpl-demo-textarea" rows="3" readonly>Write a {comprehensive|detailed|in-depth} service page about {service} in {city}, {state}. Highlight our expertise and include a call to action with {phone}.</textarea>
+                                <textarea class="cbtpl-demo-textarea" rows="3" readonly>Write a {comprehensive|detailed|in-depth} service page about {service} in {city}, {state}. Highlight our expertise and include a call to action with {phone}.</textarea>
                             </div>
-                            <div class="mxtpl-demo-section">
-                                <div class="mxtpl-demo-label">3. Settings</div>
-                                <div class="mxtpl-demo-grid">
-                                    <div class="mxtpl-demo-field"><label>Content Type</label><select><option>Page</option></select></div>
-                                    <div class="mxtpl-demo-field"><label>Status</label><select><option>Draft</option></select></div>
-                                    <div class="mxtpl-demo-field"><label>Slug Template</label><input type="text" value="{service}-in-{city}" readonly /></div>
+                            <div class="cbtpl-demo-section">
+                                <div class="cbtpl-demo-label">3. Settings</div>
+                                <div class="cbtpl-demo-grid">
+                                    <div class="cbtpl-demo-field"><label>Content Type</label><select><option>Page</option></select></div>
+                                    <div class="cbtpl-demo-field"><label>Status</label><select><option>Draft</option></select></div>
+                                    <div class="cbtpl-demo-field"><label>Slug Template</label><input type="text" value="{service}-in-{city}" readonly /></div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mxtpl-demo-overlay">
-                            <span class="mxtpl-demo-badge">PRO ADD-ON</span>
+                        <div class="cbtpl-demo-overlay">
+                            <span class="cbtpl-demo-badge">PRO ADD-ON</span>
                             <h2>Spintax & Template Generator</h2>
                             <p>Generate bulk pages from CSV data with spintax variations. Create hundreds of unique, AI-written city pages, service pages, and landing pages.</p>
-                            <a href="https://chatbliss.ai/advanced-content-editor/" target="_blank" class="mxtpl-demo-btn">Get Advanced Content Editor</a>
+                            <a href="https://chatbliss.ai/advanced-content-editor/" target="_blank" class="cbtpl-demo-btn">Get Advanced Content Editor</a>
                         </div>
                     </div>
                 <?php endif; ?>
