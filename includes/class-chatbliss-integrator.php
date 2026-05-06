@@ -9478,6 +9478,75 @@ public function chatbliss_enqueue_scripts_styles() {
         CHATBLISS_VERSION
     );
 
+    // --- NEW: Theme Designer CSS ---
+    $dynamic_css = '';
+    
+    if (!empty($this->options['theme_primary_color'])) {
+        $primary = sanitize_hex_color($this->options['theme_primary_color']);
+        $dynamic_css .= "
+            .chatbliss-chatbot .chat-toolbar,
+            .chatbliss-chatbot .chatbot-top-bar,
+            .chatbliss-chatbot .chat-container .input-container .send-button,
+            .chatbliss-chatbot .chat-container .chat-box .bot-message {
+                background-color: {$primary} !important;
+            }
+            .floating-chatbot-button {
+                background-color: {$primary} !important;
+            }
+            .chat-mode-indicator {
+                background-color: {$primary} !important;
+            }
+        ";
+    }
+
+    if (!empty($this->options['theme_text_color'])) {
+        $text_color = sanitize_hex_color($this->options['theme_text_color']);
+        $dynamic_css .= "
+            .chatbliss-chatbot .chat-container .chat-box .user-message {
+                color: {$text_color} !important;
+                border-color: {$text_color} !important;
+            }
+            .chatbliss-chatbot .chat-container .chat-box .user-message * {
+                color: {$text_color} !important;
+            }
+        ";
+    }
+    
+    if (!empty($this->options['theme_font_family']) && $this->options['theme_font_family'] !== 'default') {
+        // Option saves directly as "'Font Name', sans-serif" or similar, just output it directly but sanitized
+        $font_family = sanitize_text_field($this->options['theme_font_family']);
+        $dynamic_css .= "
+            .chatbliss-chatbot,
+            .chatbliss-chatbot *,
+            .floating-chatbot-button {
+                font-family: {$font_family} !important;
+            }
+        ";
+    }
+
+    if (isset($this->options['theme_border_radius']) && $this->options['theme_border_radius'] !== '') {
+        $border_radius = intval($this->options['theme_border_radius']);
+        $dynamic_css .= "
+            .chatbliss-chatbot,
+            .chatbliss-chatbot .chat-container .chat-box .user-message,
+            .chatbliss-chatbot .chat-container .chat-box .bot-message,
+            .chatbliss-chatbot .chat-container .input-container .chat-input,
+            .chatbliss-chatbot .chat-container .input-container .send-button,
+            .floating-chatbot-button {
+                border-radius: {$border_radius}px !important;
+            }
+            .chatbliss-chatbot .chatbot-top-bar {
+                border-top-left-radius: {$border_radius}px !important;
+                border-top-right-radius: {$border_radius}px !important;
+            }
+        ";
+    }
+
+    if (!empty($dynamic_css)) {
+        wp_add_inline_style('chatbliss-chat-css', wp_strip_all_tags($dynamic_css));
+    }
+    // --- END: Theme Designer CSS ---
+
     // Inject user-defined custom CSS from CSS Customization panel
     $custom_css = isset($this->options['custom_css']) ? $this->options['custom_css'] : '';
     if (!empty($custom_css)) {

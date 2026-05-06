@@ -92,6 +92,10 @@ function chatbliss_render_settings_page($admin_instance) {
                 <!-- CSS Customization (Mobile) -->
                 <div class="chatbliss-mobile-nav-section">
                     <div class="chatbliss-mobile-nav-section-title"><?php esc_html_e('Customization', 'chatbliss'); ?></div>
+                    <button class="chatbliss-mobile-nav-link" data-target="theme-designer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.35 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                        <span><?php esc_html_e('Theme Designer', 'chatbliss'); ?></span>
+                    </button>
                     <button class="chatbliss-mobile-nav-link" data-target="css-customization">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                         <span><?php esc_html_e('CSS Customization', 'chatbliss'); ?></span>
@@ -196,6 +200,15 @@ function chatbliss_render_settings_page($admin_instance) {
                 <!-- CSS Customization Section -->
                 <div class="chatbliss-nav-section">
                     <div class="chatbliss-nav-section-title"><?php esc_html_e('Customization', 'chatbliss'); ?></div>
+
+                    <div class="chatbliss-nav-item" data-section="theme-designer">
+                        <button class="chatbliss-nav-link" data-target="theme-designer">
+                            <span class="chatbliss-nav-link-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.35 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                            </span>
+                            <span class="chatbliss-nav-link-text"><?php esc_html_e('Theme Designer', 'chatbliss'); ?></span>
+                        </button>
+                    </div>
 
                     <div class="chatbliss-nav-item" data-section="css-customization">
                         <button class="chatbliss-nav-link" data-target="css-customization">
@@ -930,6 +943,67 @@ function chatbliss_render_settings_page($admin_instance) {
                                 <?php esc_html_e('Enter your Bot Token above and save to generate the registration URL.', 'chatbliss'); ?>
                             </p>
                         <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 THEME DESIGNER
+                 ======================================== -->
+            <div id="theme-designer" class="chatbliss-section">
+                <div class="chatbliss-content-header">
+                    <h1 class="chatbliss-content-title"><?php esc_html_e('Theme Designer', 'chatbliss'); ?></h1>
+                    <p class="chatbliss-content-subtitle"><?php esc_html_e('Customize the visual appearance of your chatbot easily without code.', 'chatbliss'); ?></p>
+                </div>
+
+                <div class="chatbliss-card">
+                    <div class="chatbliss-card-header">
+                        <h3 class="chatbliss-card-title">
+                            <svg class="chatbliss-card-title-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.35 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                            <?php esc_html_e('Visual Settings', 'chatbliss'); ?>
+                        </h3>
+                    </div>
+                    <div class="chatbliss-card-body chatbliss-autosave-section">
+                        <table class="form-table">
+                            <tr class="chatbliss-field">
+                                <th><label class="chatbliss-field-label" for="theme_primary_color"><?php esc_html_e('Primary Color', 'chatbliss'); ?></label></th>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="color" id="theme_primary_color" name="chatbliss_options[theme_primary_color]" value="<?php echo esc_attr($options['theme_primary_color'] ?? '#212121'); ?>" class="chatbliss-color-picker chatbliss-autosave-field" style="width: 50px; height: 35px; padding: 0; border: none; cursor: pointer;">
+                                        <span class="chatbliss-field-description" style="margin: 0;"><?php esc_html_e('Used for headers, bot messages, and primary buttons.', 'chatbliss'); ?></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="chatbliss-field">
+                                <th><label class="chatbliss-field-label" for="theme_text_color"><?php esc_html_e('User Message Text', 'chatbliss'); ?></label></th>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <input type="color" id="theme_text_color" name="chatbliss_options[theme_text_color]" value="<?php echo esc_attr($options['theme_text_color'] ?? '#212121'); ?>" class="chatbliss-color-picker chatbliss-autosave-field" style="width: 50px; height: 35px; padding: 0; border: none; cursor: pointer;">
+                                        <span class="chatbliss-field-description" style="margin: 0;"><?php esc_html_e('Used for user message text and borders.', 'chatbliss'); ?></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="chatbliss-field">
+                                <th><label class="chatbliss-field-label" for="theme_font_family"><?php esc_html_e('Font Family', 'chatbliss'); ?></label></th>
+                                <td>
+                                    <select name="chatbliss_options[theme_font_family]" id="theme_font_family" class="chatbliss-select chatbliss-autosave-field">
+                                        <option value="" <?php selected($options['theme_font_family'] ?? '', ''); ?>><?php esc_html_e('System Default', 'chatbliss'); ?></option>
+                                        <option value="'Inter', sans-serif" <?php selected($options['theme_font_family'] ?? '', "'Inter', sans-serif"); ?>>Inter</option>
+                                        <option value="'Roboto', sans-serif" <?php selected($options['theme_font_family'] ?? '', "'Roboto', sans-serif"); ?>>Roboto</option>
+                                        <option value="'Montserrat', sans-serif" <?php selected($options['theme_font_family'] ?? '', "'Montserrat', sans-serif"); ?>>Montserrat</option>
+                                        <option value="'Open Sans', sans-serif" <?php selected($options['theme_font_family'] ?? '', "'Open Sans', sans-serif"); ?>>Open Sans</option>
+                                        <option value="'Lato', sans-serif" <?php selected($options['theme_font_family'] ?? '', "'Lato', sans-serif"); ?>>Lato</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="chatbliss-field">
+                                <th><label class="chatbliss-field-label" for="theme_border_radius"><?php esc_html_e('Border Radius', 'chatbliss'); ?></label></th>
+                                <td>
+                                    <input type="number" id="theme_border_radius" name="chatbliss_options[theme_border_radius]" value="<?php echo esc_attr($options['theme_border_radius'] ?? '18'); ?>" class="chatbliss-input chatbliss-autosave-field" style="width: 80px;" min="0" max="40"> px
+                                    <p class="chatbliss-field-description"><?php esc_html_e('Adjust the roundness of chat bubbles (Default: 18px).', 'chatbliss'); ?></p>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
             </div>
